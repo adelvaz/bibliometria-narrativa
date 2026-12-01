@@ -1,0 +1,43 @@
+# Bibliometría narrativa para sexenios de investigación
+
+Guía y generador para redactar los indicios de relevancia e impacto de las aportaciones presentadas a la evaluación de la actividad investigadora (sexenios), conforme a los criterios de la CNEAI y al baremo de ANECA.
+
+**Acceso:** https://adelvaz.github.io/bibliometria-narrativa/
+
+> **Aviso.** Este es un recurso formativo de elaboración personal, no una fuente oficial. No sustituye a la convocatoria, a la Resolución de criterios de la CNEAI ni al baremo de ANECA, que son los únicos textos vinculantes. Puede contener errores u omisiones y no garantiza ningún resultado en la evaluación. Úselo con precaución y contraste siempre la normativa vigente: el uso de esta información y de los textos generados es responsabilidad exclusiva de cada persona. Este recurso no tiene vinculación con ANECA ni con ninguna institución.
+
+## Contenido
+
+- **Concepto.** Definición de bibliometría narrativa, principios de la bibliometría evaluativa y reglas de redacción.
+- **Las cinco narrativas.** Posición, contexto, agentes, audiencia y ciencia abierta.
+- **Catálogo de indicadores.** Fichas con qué mide cada indicador, cómo leerlo, sus cautelas y su uso en la narrativa, organizadas según la taxonomía del Apéndice de la Resolución CNEAI; orientaciones según la antigüedad de la aportación y para elegir la fuente única.
+- **Baremo y criterios CNEAI.** Dimensiones y pesos, circunstancias reductoras, requisitos generales, aportaciones ordinarias, extraordinarias y preferentes, y síntesis por campos y subcampos.
+- **Errores frecuentes y casos comentados**, con datos simulados.
+- **Generador.** Compone el «Breve resumen» y los «Indicios de calidad e impacto» en el orden exigido por la convocatoria, con contador de caracteres y revisión automática de problemas habituales. Los borradores se guardan solo en el navegador de cada persona.
+
+## Uso local
+
+La aplicación es un único archivo HTML sin dependencias de servidor. Basta con descargar `index.html` y abrirlo en un navegador. Sin conexión, la página funciona igual con las tipografías del sistema.
+
+## Convocatorias cubiertas
+
+| Convocatoria | Normativa de referencia |
+| --- | --- |
+| 2025 | Resolución de la CNEAI de 10 de diciembre de 2025 (criterios); Resolución de 11 de diciembre de 2025, BOE-A-2025-26119 (convocatoria); baremo de ANECA de diciembre de 2025 |
+
+El recurso se actualizará con cada nueva convocatoria. Consulte el historial de versiones del repositorio para conocer los cambios.
+
+## Fuentes principales
+
+- Torres-Salinas, D.; Orduña-Malea, E.; Delgado-Vázquez, Á.; Arroyo-Machado, W. (2024). *Fundamentos de Bibliometría Narrativa*. https://doi.org/10.5281/zenodo.10512837
+- Torres-Salinas, D. (2023). Entre métricas y narraciones: definición y aplicaciones de la «Bibliometría Narrativa». https://doi.org/10.5281/zenodo.8399905
+- Hicks, D. et al. (2015). The Leiden Manifesto for research metrics. *Nature*, 520, 429–431. https://doi.org/10.1038/520429a
+- Normativa de la convocatoria, guías de uso de indicadores y manuales de bibliometría citados en la propia página.
+
+## Autoría y licencia
+
+© 2025– Ángel M. Delgado-Vázquez ([ORCID 0000-0003-2461-8553](https://orcid.org/0000-0003-2461-8553)).
+
+Distribuido bajo licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Puede compartir y adaptar el material, también con fines comerciales, siempre que reconozca la autoría, enlace a la licencia e indique si ha realizado cambios.
+
+**Cómo citar:** Delgado-Vázquez, Á. M. (2025–). *Bibliometría narrativa para sexenios de investigación* [recurso web]. https://github.com/adelvaz/bibliometria-narrativa

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliometría narrativa para sexenios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, académico, herramienta de trabajo para investigadores y evaluadores.
+   IDEA: el expediente de solicitud de la CNEAI: el baremo como regla que ordena toda la página.
+   PICTURE: la regla del baremo (10/60/10/10/10) a escala, con el orden obligatorio de los indicios.
+   COLOUR and TYPE: azul profundo #003772 y oro #FCC100 sobre blanco; Newsreader + Public Sans.
+   LAYOUT: banda institucional con la regla; navegación fija; secciones de lectura; generador en dos columnas. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1624);--soft:light-dark(#f3f6fa,#122036);--card:light-dark(#ffffff,#101d30);
+--ink:light-dark(#152033,#e7edf5);--muted:light-dark(#566275,#a7b3c4);--line:light-dark(#d8dee7,#26364d);
+--navy:#003772;--navy-ink:light-dark(#003772,#9cc2f0);--gold:#FCC100;--gold-soft:light-dark(#fff6d1,#3a3112);
+--ok:light-dark(#17703a,#6fd39a);--ok-bg:light-dark(#eaf7ef,#11301f);--warn:light-dark(#8a5a00,#f0c45a);--warn-bg:light-dark(#fff5dc,#33290f);
+--bad:light-dark(#b42318,#ff8a80);--bad-bg:light-dark(#fdeceb,#3a1513);
+--serif:'Newsreader',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--navy-ink)}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);color:var(--navy-ink)}
+h3{font-size:21px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.band.alt{background:var(--soft)}
+.lead{font-size:18px;color:var(--muted);max-width:66ch;margin-top:10px}
+.small{font-size:14px;color:var(--muted)}
+/* cabecera */
+.hero{background:var(--navy);color:#fff;padding:clamp(32px,5vw,64px) 0 clamp(28px,4vw,48px);border-bottom:6px solid var(--gold)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:600;max-width:24ch}
+.hero .lead{color:#d6e2f2}
+.hero .org{font-size:15px;color:#c9d7ea;margin-bottom:18px}
+.ruler{margin-top:34px}
+.ruler-bar{display:flex;height:96px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.seg{display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;color:#fff;text-decoration:none;border-right:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);transition:background .2s}
+.seg:last-child{border-right:0}
+.seg:hover,.seg:focus-visible{background:rgba(255,255,255,.2)}
+.seg b{font:700 26px/1 var(--serif)}
+.seg span{font-size:13px;line-height:1.25}
+.seg.big{background:var(--gold);color:#0f2240}
+.seg.big:hover{background:#ffd23f}
+.seg.out{background:transparent;border-left:2px dashed rgba(255,255,255,.5)}
+.ruler-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:14px;color:#d6e2f2}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:26px}
+.fact{border-top:1px solid rgba(255,255,255,.3);padding-top:10px;font-size:14.5px;color:#d6e2f2}
+.fact b{display:block;color:#fff;font:600 22px/1.2 var(--serif)}
+/* navegación */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.nav a{flex:none;padding:14px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--navy-ink);border-bottom-color:var(--gold)}
+@media(max-width:900px){.nav{position:static}}
+/* bloques */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{margin-top:0;font-size:20px;color:var(--navy-ink)}
+.card p:last-child{margin-bottom:0}
+.quote{font:500 clamp(20px,2.2vw,25px)/1.45 var(--serif);border-left:4px solid var(--gold);padding:4px 0 4px 20px;margin:24px 0 8px;max-width:58ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0;counter-reset:s;margin:22px 0}
+.step{padding:18px 20px;border:1px solid var(--line);background:var(--card);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:8px}
+.step b{display:block;font-family:var(--serif);font-size:19px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--muted);margin:0 4px 4px 0}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.navy{background:var(--navy);color:#fff}
+.note{background:var(--gold-soft);border-radius:8px;padding:14px 18px;font-size:15px;margin:18px 0;max-width:80ch}
+dl.kv{margin:10px 0 0;display:grid;gap:6px;font-size:15px}
+dl.kv dt{font-weight:700;color:var(--navy-ink);display:inline}
+dl.kv dd{display:inline;margin:0}
+.ex{background:var(--soft);border-radius:6px;padding:10px 14px;font-size:14.5px;margin-top:12px;font-style:italic}
+/* filtros */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;font:600 15px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--navy-ink)}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
+.hint{font-weight:400;color:var(--muted);font-size:13.5px}
+/* tablas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--navy-ink)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--muted);white-space:normal}.stack td:empty{display:none}}
+/* baremo */
+.weights{display:grid;gap:14px}
+.w-row{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px 12px;align-items:center}
+.w-row .bar{grid-column:1/-1;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.w-row .bar i{display:block;height:100%;background:var(--navy-ink)}
+.w-row.main .bar i{background:var(--gold)}
+.w-row details{grid-column:1/-1;font-size:15px}
+summary{cursor:pointer;color:var(--navy-ink);font-weight:600;min-height:32px}
+/* errores y casos */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:12px}
+.bad-box{background:var(--bad-bg);border-radius:8px;padding:16px 18px}
+.good-box{background:var(--ok-bg);border-radius:8px;padding:16px 18px}
+.bad-box h4,.good-box h4{margin:0 0 8px;font-size:15px}
+.bad-box h4{color:var(--bad)}.good-box h4{color:var(--ok)}
+.txt{white-space:pre-wrap;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--navy-ink);margin-top:18px}
+.tl{padding:14px 16px 0 0;position:relative;font-size:15px}
+.tl::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.tl b{display:block;font:600 20px var(--serif);color:var(--navy-ink);margin:6px 0 4px}
+.tl span{display:block;color:var(--muted)}
+.tl em{display:block;font-style:normal;font-weight:600;margin-top:8px}
+@media(max-width:760px){.timeline{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--navy-ink)}.tl{padding:0 0 18px 22px}.tl::before{top:4px;left:-11px}}
+.audit li.info::before{content:"i";color:var(--navy-ink)}
+.disclaimer{background:var(--gold-soft);border-bottom:1px solid var(--line);font-size:15px}.disclaimer p{margin:0;padding:14px 0;max-width:none}
+/* generador */
+.gen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
+@media(max-width:980px){.gen{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:16px 18px 6px;margin:0 0 16px;background:var(--card)}
+legend{font:600 18px var(--serif);color:var(--navy-ink);padding:0 6px}
+.f{margin-bottom:14px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0 14px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14.5px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;margin:0;cursor:pointer}
+.checks input{width:18px;min-height:0;height:18px;flex:none}
+.inline{display:flex;gap:8px;align-items:center;font-weight:500}
+.inline input{width:18px;height:18px;min-height:0}
+.status{border-radius:8px;padding:10px 14px;font-size:14.5px;margin-bottom:14px}
+.out{position:sticky;top:64px}
+@media(max-width:980px){.out{position:static}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-h h3{margin:0;font-size:18px}
+.panel pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:15px/1.6 var(--sans);max-height:380px;overflow:auto}
+.meter{height:6px;background:var(--soft)}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.meter.over i{background:var(--bad)}
+.count{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--navy-ink);background:var(--navy);color:#fff;font:600 15px var(--sans);cursor:pointer}
+.btn.sec{background:var(--card);color:var(--navy-ink)}
+.btn.gold{background:var(--gold);color:#0f2240;border-color:var(--gold)}
+.audit{list-style:none;margin:0;padding:0;font-size:14.5px}
+.audit li{padding:8px 0 8px 28px;border-top:1px solid var(--line);position:relative}
+.audit li::before{position:absolute;left:4px;top:8px;font-weight:700}
+.audit li.ok::before{content:"✓";color:var(--ok)}.audit li.warn::before{content:"!";color:var(--warn)}.audit li.bad::before{content:"✕";color:var(--bad)}
+.refs li{margin-bottom:8px;font-size:15px}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.ruler-bar{height:auto;flex-wrap:wrap}.seg{flex:1 1 45%!important;min-height:64px;border-bottom:1px solid rgba(255,255,255,.25)}.seg.big{flex-basis:100%!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="org">Ángel M. Delgado-Vázquez</div>
+    <h1>Bibliometría narrativa para sexenios de investigación</h1>
+    <p class="lead">Guía y generador para redactar los indicios de relevancia e impacto de cada aportación conforme a los criterios CNEAI y al baremo ANECA de la convocatoria 2025.</p>
+    <div class="ruler" aria-label="Baremo de cada aportación">
+      <div class="ruler-bar">
+        <a class="seg" style="flex:10" href="#baremo"><b>10 %</b><span>1 · Progreso del conocimiento</span></a>
+        <a class="seg big" style="flex:60" href="#baremo"><b>60 %</b><span>2 · Impacto científico: uso, citas, calidad e impacto del medio</span></a>
+        <a class="seg" style="flex:10" href="#baremo"><b>10 %</b><span>3 · Impacto social</span></a>
+        <a class="seg" style="flex:10" href="#baremo"><b>10 %</b><span>4 · Ciencia abierta</span></a>
+        <a class="seg out" style="flex:10" href="#baremo"><b>10 %</b><span>Aportación preferente</span></a>
+      </div>
+      <div class="ruler-legend"><span>Los bloques 1 a 4 son el orden obligatorio de los indicios (base 5.2.b de la convocatoria).</span><span>La aportación preferente se deriva de la tipología y el campo: no se narra.</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>5 aportaciones</b>+ 2 sustitutorias, cada una puntuada de 0 a 10</div>
+      <div class="fact"><b>30 de 50 puntos</b>para la evaluación positiva; 24 con 4 aportaciones en supuestos de conciliación</div>
+      <div class="fact"><b>2 × 4.000 caracteres</b>«Breve resumen» e «Indicios de calidad e impacto» por aportación</div>
+    </div>
+  </div>
+</header>
+
+<aside class="disclaimer" role="note" aria-label="Aviso de uso">
+  <div class="wrap"><p><strong>Aviso.</strong> Este es un recurso formativo de elaboración personal, no una fuente oficial. No sustituye a la convocatoria, a la Resolución de criterios de la CNEAI ni al baremo de ANECA, que son los únicos textos vinculantes. Puede contener errores u omisiones y no garantiza ningún resultado en la evaluación. Úselo con precaución y contraste siempre la normativa vigente: el uso de esta información y de los textos generados es responsabilidad exclusiva de cada persona.</p></div>
+</aside>
+<nav class="nav" aria-label="Secciones">
+  <div class="wrap" id="navlinks">
+    <a href="#concepto">Concepto</a><a href="#narrativas">Cinco narrativas</a><a href="#indicadores">Indicadores</a><a href="#baremo">Baremo CNEAI 2025</a><a href="#errores">Errores frecuentes</a><a href="#casos">Casos</a><a href="#generador">Generador</a><a href="#fuentes">Fuentes</a>
+  </div>
+</nav>
+
+<main>
+<section id="concepto" class="band">
+  <div class="wrap">
+    <h2>De la evidencia a los indicadores, nunca a la inversa</h2>
+    <blockquote class="quote">«La utilización de indicadores bibliométricos para generar relatos y narrativas que permitan la defensa y exposición de un currículum científico y/o de sus aportaciones individuales en el marco de un proceso de evaluación científica.»</blockquote>
+    <p class="small">Torres-Salinas, Orduña-Malea, Delgado-Vázquez y Arroyo-Machado (2024), <em>Fundamentos de Bibliometría Narrativa</em>, a partir de Torres-Salinas (2023).</p>
+    <p>Es una bibliometría instrumental, subordinada al juicio experto: no produce la valoración, sino que ayuda a quien evalúa a entender por qué una aportación importa. Se enmarca en la bibliometría evaluativa y la propia Resolución CNEAI de 2025 le reconoce esa «función instrumental», con información contextualizada, multidimensional y verificable.</p>
+    <h3>El proceso de redacción</h3>
+    <div class="steps">
+      <div class="step"><b>Evidencia</b>Qué ha cambiado gracias a la aportación: quién la usa, para qué, dónde.</div>
+      <div class="step"><b>Métricas</b>Los indicadores, de una fuente coherente, que capturan esa evidencia.</div>
+      <div class="step"><b>Reconstrucción narrativa</b>Un relato que contextualiza cada dato y lo conecta con el baremo.</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Cinco principios de la bibliometría evaluativa</h3>
+        <dl class="kv"><div><dt>Apoyo a la decisión.</dt> <dd>Los indicadores informan, no deciden.</dd></div><div><dt>Colaboración con expertos.</dt> <dd>Complementan el <em>peer review</em>, no lo sustituyen.</dd></div><div><dt>Respeto de los contextos.</dt> <dd>Disciplina, carrera, idioma y tipo de publicación.</dd></div><div><dt>Multidimensionalidad.</dt> <dd>Impacto académico, social, económico o cultural.</dd></div><div><dt>Verificabilidad.</dt> <dd>Datos transparentes y comprobables por el evaluador.</dd></div></dl>
+      </div>
+      <div class="card"><h3>Cinco reglas de redacción</h3>
+        <dl class="kv"><div><dt>Replicabilidad.</dt> <dd>Fuente, alcance y fecha de consulta declarados.</dd></div><div><dt>Singularidad.</dt> <dd>Cada aportación tiene su defensa; nada de textos clónicos.</dd></div><div><dt>Adaptabilidad.</dt> <dd>Indicadores propios de los hábitos del campo.</dd></div><div><dt>Comparabilidad.</dt> <dd>Méritos propios, sin comparaciones con colegas ni listas autoelaboradas.</dd></div><div><dt>Contextualidad.</dt> <dd>Situar el dato en el debate científico y social.</dd></div></dl>
+      </div>
+      <div class="card"><h3>Qué dice la CNEAI sobre las métricas</h3>
+        <p>La indexación o el impacto de la revista son un «argumento complementario», no una valoración positiva automática. Se recomiendan fuentes de la mayor cobertura posible y, preferentemente, no comerciales; citas sin autocitas y citación normalizada; y se desaconsejan los indicadores compuestos que no sigan estándares de métricas responsables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="narrativas" class="band alt">
+  <div class="wrap">
+    <h2>Las cinco narrativas</h2>
+    <p class="lead">Tipología de <em>Fundamentos de Bibliometría Narrativa</em> (2024). Pueden solaparse y deben combinarse; la columna «Alimenta» indica, de forma orientativa, en qué bloque del baremo encaja cada una.</p>
+    <div class="grid" id="narr"></div>
+  </div>
+</section>
+
+<section id="indicadores" class="band">
+  <div class="wrap">
+    <h2>Catálogo de indicadores</h2>
+    <p class="lead">Organizado según la taxonomía del Apéndice de la Resolución CNEAI de 2025: evidencias de la aportación, del medio de difusión y de ciencia abierta. Cada ficha indica qué mide el indicador, cómo leerlo y cuándo deja de ser fiable.</p>
+    <div class="tools" role="group" aria-label="Filtrar por nivel" id="lvl"></div>
+    <div class="tools" role="group" aria-label="Filtrar por valoración" id="use"></div>
+    <div class="tools" role="group" aria-label="Filtrar por antigüedad de la aportación" id="tmp"></div>
+    <div class="f" style="max-width:420px"><label for="q">Buscar</label><input id="q" type="search" placeholder="percentil, Overton, FAIR, reseñas…"></div>
+    <p class="small" id="ind-count"></p>
+    <div class="grid wide" id="ind"></div>
+
+    <h3 style="margin-top:44px;font-size:clamp(24px,2.6vw,30px);color:var(--navy-ink)">El tiempo importa: qué indicador según la edad de la aportación</h3>
+    <p>Las citas tardan en llegar y llegan a ritmos distintos en cada disciplina. Un indicador correcto para un artículo de 2020 puede ser engañoso para uno de 2025.</p>
+    <div class="timeline" role="list">
+      <div class="tl" role="listitem"><b>Año 0–1</b><span>Universo de comparación aún abierto. Normalizados y percentiles fluctúan o no pueden calcularse.</span><em>Uso, lectores, menciones, adopción temprana</em></div>
+      <div class="tl" role="listitem"><b>Años 2–3</b><span>Las citas empiezan a acumularse. En SciVal, el FWCI cuenta las citas del año de publicación y los tres siguientes.</span><em>Citas en contexto; normalizados con cautela</em></div>
+      <div class="tl" role="listitem"><b>Años 3–5</b><span>En ciencias naturales y de la vida, el máximo de citas llega en el tercer o cuarto año: cinco años es una ventana adecuada.</span><em>Normalizados y percentiles fiables</em></div>
+      <div class="tl" role="listitem"><b>5 años o más</b><span>Ciencias sociales y humanidades acumulan citas mucho más despacio; en humanidades la citación es archivística.</span><em>Citas en libros, reseñas, uso sostenido</em></div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>Indicadores sincrónicos</h3><p>Uso, descargas, lectores y menciones empiezan a acumularse en cuanto la aportación está en línea, recogen a lectores que no publican (estudiantes, profesionales) y muestran interés en áreas que se leen mucho pero se citan poco. La guía de Dialnet CRIS los considera complementarios y, si faltan citas o la obra es reciente, sustitutorios.</p></div>
+      <div class="card"><h3>¿Anticipan las citas?</h3><p>Solo en parte. Los lectores de Mendeley muestran una correlación moderada con las citas posteriores (r ≈ 0,5), mientras que las menciones en redes sociales apenas se relacionan con ellas. Miden impactos relacionados pero distintos: preséntelos como recepción temprana, no como predicción de citas.</p></div>
+      <div class="card"><h3>Promedios y valores extremos</h3><p>Las distribuciones de citas son muy asimétricas: una o dos obras muy citadas alteran los promedios de conjuntos pequeños. Por eso, en una aportación individual, el percentil describe mejor la posición que un promedio, y el impacto medio de la revista no informa sobre el artículo concreto.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px;font-size:clamp(24px,2.6vw,30px);color:var(--navy-ink)">Elegir la fuente única</h3>
+    <p>Ninguna base es neutral: su cobertura determina cuántas citas encuentra. Elija la que mejor represente a su comunidad y declare su alcance. Datos 2015–2024 de Torres-Salinas y Arroyo-Machado (2026).</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Rasgo</th><th style="text-align:right">Web of Science</th><th style="text-align:right">Scopus</th><th style="text-align:right">OpenAlex</th></tr></thead><tbody>
+      <tr><td>Publicaciones de revista</td><td class="num">23,9 M</td><td class="num">27,3 M</td><td class="num">54,1 M</td></tr>
+      <tr><td>Peso de Ciencias Sociales y Humanidades</td><td class="num">9,0 %</td><td class="num">12,1 %</td><td class="num">20,4 %</td></tr>
+      <tr><td>Documentos en español</td><td class="num">0,3 %</td><td class="num">0,4 %</td><td class="num">2,6 %</td></tr>
+      <tr><td>Error medio en el recuento de citas recibidas</td><td class="num">+2,9 %</td><td class="num">+2,8 %</td><td class="num">−23,9 %</td></tr>
+    </tbody></table></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><p><strong>Web of Science y Scopus</strong> ofrecen metadatos depurados, normalizados (CNCI, FWCI) y percentiles, pero infrarrepresentan las ciencias sociales, las humanidades y las lenguas distintas del inglés.</p></div>
+      <div class="card"><p><strong>OpenAlex</strong> es abierta y reproducible, con más cobertura en ciencias sociales, humanidades y otras lenguas, pero subestima las citas recibidas y clasifica peor los tipos documentales: revise el registro antes de citarlo.</p></div>
+      <div class="card"><p><strong>Dialnet Métricas</strong> es la referencia para ciencias sociales, jurídicas y humanidades en español, con citas desde libros. <strong>Google Académico</strong> tiene gran cobertura sin control de calidad: depure duplicados y citas de documentos no académicos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="baremo" class="band alt">
+  <div class="wrap">
+    <h2>Baremo y criterios CNEAI 2025</h2>
+    <p class="lead">Cada aportación se puntúa de 0 a 10. El juicio técnico del comité se basa en la narrativa presentada.</p>
+    <div class="grid" style="align-items:start">
+      <div class="card"><h3>Dimensiones del baremo</h3><div class="weights" id="weights"></div></div>
+      <div>
+        <div class="card"><h3>Circunstancias reductoras</h3>
+          <div class="scroll"><table class="stack"><thead><tr><th>Circunstancia</th><th>Efecto</th></tr></thead><tbody>
+            <tr><td>Reiteración: 3 o más de las 5 aportaciones en el mismo medio, sin justificar</td><td>Exclusión de las reiteradas</td></tr>
+            <tr><td>Conflicto de interés editorial no justificado</td><td>Exclusión</td></tr>
+            <tr><td>Malas prácticas (duplicación, plagio, retractación…)</td><td>Exclusión</td></tr>
+            <tr><td>Revisión por pares no contrastable</td><td>−25 % a −100 %</td></tr>
+            <tr><td>Autoría insuficientemente justificada</td><td>−15 %</td></tr>
+          </tbody></table></div>
+          <p class="small" style="margin-top:10px">La coautoría múltiple se entiende justificada en trabajos experimentales con amplios equipos o en investigación inter o multidisciplinar. La reiteración y el conflicto de interés pueden salvarse justificándolos en la narrativa.</p>
+        </div>
+        <div class="card" style="margin-top:16px"><h3>Requisitos generales que condicionan la narrativa</h3>
+          <dl class="kv">
+            <div><dt>Autoría.</dt> <dd>Contribución concreta en taxonomía CRediT; declarar el uso de IA generativa si afecta al contenido.</dd></div>
+            <div><dt>Ciencia abierta.</dt> <dd>Depósito obligatorio con identificador persistente (art. 37 LCTI; art. 12 LOSU); se admite embargado o solo metadatos. El mero depósito no puntúa: se valora el grado de apertura, datos FAIR y software libre.</dd></div>
+            <div><dt>Lengua.</dt> <dd>Publicar en español, en lenguas cooficiales o en la lengua del país donde se realizó no es demérito (art. 11.5 LOSU; art. 4 LCTI).</dd></div>
+            <div><dt>Conciliación.</dt> <dd>Permisos y excedencias del art. 89.1 TREBEP y bajas de larga duración: prórroga de un año por permiso, o 4 aportaciones con 24 puntos (Resolución ANECA de 28/02/2024; maternidad o paternidad de al menos 16 semanas).</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <h3>Ordinarias, extraordinarias y preferentes</h3>
+    <div class="grid">
+      <div class="card"><p><strong>Ordinarias:</strong> libros, capítulos, artículos y patentes. <strong>Extraordinarias:</strong> informes, trabajos técnicos o artísticos, exposiciones, excavaciones, aportaciones a congresos, datos, software, entre otras; se aceptan en todos los campos con un tope propio.</p></div>
+      <div class="card"><p><strong>Preferente</strong> es la tipología que cada campo señala como tal, ordinaria o extraordinaria. No existe una categoría formal de «no preferente»: la aportación que no lo es obtiene 0 en ese 10 % y compite en el 90 % restante.</p></div>
+    </div>
+    <h3>Campos y subcampos</h3>
+    <div class="f" style="max-width:420px"><label for="campo-f">Mostrar</label><select id="campo-f"></select></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Campo</th><th>Ordinarias preferentes</th><th>Extraordinarias preferentes o admitidas</th><th>Máx. extraord.</th></tr></thead><tbody id="campos"></tbody></table></div>
+    <p class="small" style="margin-top:10px">Síntesis de la Sección II de la Resolución CNEAI de 10/12/2025. Compruebe siempre el texto del campo antes de presentar la solicitud.</p>
+    <div class="note"><strong>Acreditación (ANECA-ACADEMIA).</strong> El RD 678/2023 (art. 21.6) obliga a ANECA a garantizar la coherencia de méritos y criterios entre procedimientos, y su anexo valora publicaciones, datos, código, software, creaciones artísticas, patentes y congresos según calidad, difusión e impacto científico y social. La narrativa de esta guía sirve, por tanto, para defender méritos concretos en ACADEMIA. El baremo específico de acreditación no figura en las fuentes que sustentan esta guía.</div>
+  </div>
+</section>
+
+<section id="errores" class="band">
+  <div class="wrap">
+    <h2>Errores frecuentes</h2>
+    <p class="lead">Ejemplos ficticios. Los dos primeros son los riesgos que <em>Fundamentos</em> describe como redundancia e incoherencia.</p>
+    <div id="err"></div>
+  </div>
+</section>
+
+<section id="casos" class="band alt">
+  <div class="wrap">
+    <h2>Casos comentados</h2>
+    <p class="lead">Cuatro aportaciones con identidad y datos simulados (Dra. Persona Ejemplo; DOI 10.0000/ejemplo). Cada versión mejorada respeta la fuente única y el orden de los cuatro bloques. Puede cargar cualquiera en el generador.</p>
+    <div class="tabs" role="group" aria-label="Casos" id="case-tabs"></div>
+    <div id="case"></div>
+  </div>
+</section>
+
+<section id="generador" class="band">
+  <div class="wrap">
+    <h2>Generador de resumen e indicios</h2>
+    <p class="lead">Rellene los campos con su aportación real. El texto se compone en vivo en el orden exigido por la convocatoria, y la revisión señala lo que un comité podría objetar. El borrador se guarda solo en este navegador.</p>
+    <div class="tools">
+      <span class="small" style="align-self:center">Cargar ejemplo:</span>
+      <button class="btn sec" data-preset="articulo">Artículo</button><button class="btn sec" data-preset="libro">Monografía</button><button class="btn sec" data-preset="dataset">Dataset y software</button><button class="btn sec" data-preset="informe">Informe técnico</button>
+      <button class="btn gold" id="clear">Vaciar formulario</button>
+    </div>
+    <div class="gen">
+      <form id="form" autocomplete="off">
+        <fieldset><legend>Identificación</legend>
+          <div class="f"><label for="titulo">Título y referencia</label><input id="titulo" placeholder="Título, revista o editorial, año"></div>
+          <div class="f2">
+            <div class="f"><label for="pid">Identificador persistente</label><input id="pid" placeholder="DOI, Handle, ARK, SWHID…"></div>
+            <div class="f"><label for="anio">Año de publicación</label><input id="anio" inputmode="numeric" placeholder="2023"></div>
+            <div class="f"><label for="lengua">Lengua de publicación</label><input id="lengua" placeholder="Español, inglés, catalán…"></div>
+            <div class="f"><label for="campo">Campo CNEAI</label><select id="campo"></select></div>
+            <div class="f"><label for="tipo">Tipología</label><select id="tipo"></select></div>
+          </div>
+          <p class="small" id="clasif"></p>
+        </fieldset>
+        <fieldset><legend>Breve resumen</legend>
+          <div class="f"><label for="avance">Avance que aporta <span class="hint">problema, debate al que contribuye y novedad</span></label><textarea id="avance"></textarea></div>
+          <div class="f"><label for="origen">Origen y colaboración <span class="hint">proyecto, tesis, equipo, financiación</span></label><textarea id="origen" style="min-height:60px"></textarea></div>
+          <div class="f2">
+            <div class="f"><label for="autoria">Autoría</label><select id="autoria"><option value="">Seleccionar</option><option value="unica">Autoría única</option><option value="co">Coautoría</option><option value="multi">Autoría múltiple (equipo amplio)</option></select></div>
+            <div class="f"><label for="posicion">Posición o función <span class="hint">opcional</span></label><input id="posicion" placeholder="Segunda firmante, IP, coordinadora…"></div>
+          </div>
+          <div class="f"><label>Roles CRediT asumidos</label><div class="checks" id="credit"></div></div>
+          <div class="f"><label for="ia">Uso de IA generativa <span class="hint">solo si afecta al contenido original</span></label><input id="ia" placeholder="Dejar vacío si no procede"></div>
+        </fieldset>
+        <fieldset><legend>1 · Progreso del conocimiento</legend>
+          <div class="f"><label for="original">Originalidad e innovación</label><textarea id="original" placeholder="Qué solución nueva propone frente al estado de la cuestión"></textarea></div>
+          <div class="f2">
+            <div class="f"><label for="metodo">Aportación metodológica</label><textarea id="metodo" style="min-height:60px"></textarea></div>
+            <div class="f"><label for="prioridad">Prioridad temática u ODS</label><textarea id="prioridad" style="min-height:60px"></textarea></div>
+          </div>
+          <div class="f"><label for="lenguaj">Justificación de la lengua <span class="hint">opcional</span></label><input id="lenguaj" placeholder="Adecuación al objeto de estudio y a la comunidad destinataria"></div>
+        </fieldset>
+        <fieldset><legend>2 · Impacto científico</legend>
+          <div class="f2">
+            <div class="f"><label for="fuente">Fuente única de citación</label><select id="fuente"><option value="">Seleccionar</option><option>Web of Science / InCites</option><option>Scopus / SciVal</option><option>Dimensions</option><option>OpenAlex</option><option>Dialnet Métricas</option><option>Google Académico (depurado)</option><option value="ninguna">Sin citas todavía (aportación reciente)</option></select></div>
+            <div class="f"><label for="fecha">Fecha de consulta</label><input id="fecha" placeholder="15/11/2026"></div>
+          </div>
+          <div class="f2">
+            <div class="f"><label for="citas">Citas</label><input id="citas" inputmode="numeric" placeholder="24"></div>
+            <div class="f"><label for="norm">Citación normalizada</label><input id="norm" placeholder="FWCI de 2,42"></div>
+            <div class="f"><label for="pct">Percentil de la aportación</label><input id="pct" placeholder="percentil 91 de su categoría y año"></div>
+          </div>
+          <label class="inline" style="margin-bottom:14px"><input type="checkbox" id="sinauto"> Recuento sin autocitas de la persona solicitante</label>
+          <div class="f"><label for="contexto">Quién cita y cómo <span class="hint">sección, adopción, réplica, autores o medios influyentes</span></label><textarea id="contexto"></textarea></div>
+          <div class="f"><label for="uso">Uso de la aportación <span class="hint">plataforma, descargas y su procedencia geográfica o institucional</span></label><textarea id="uso" style="min-height:60px"></textarea></div>
+          <div class="f"><label for="medio">Calidad e impacto del medio <span class="hint">complementario: sellos, revisión, internacionalización, indicador de la revista</span></label><textarea id="medio" style="min-height:60px"></textarea></div>
+          <div class="f"><label for="otros">Otros indicios <span class="hint">premios, reseñas, traducciones, presencia en bibliotecas</span></label><textarea id="otros" style="min-height:60px"></textarea></div>
+        </fieldset>
+        <fieldset><legend>3 · Impacto social</legend>
+          <div class="f"><label for="social">Menciones y usos no académicos <span class="hint">políticas públicas, normas, guías, patentes, prensa, entidades</span></label><textarea id="social"></textarea></div>
+        </fieldset>
+        <fieldset><legend>4 · Ciencia abierta</legend>
+          <div class="f2">
+            <div class="f"><label for="apertura">Grado de apertura</label><select id="apertura"><option value="">Seleccionar</option><option value="final">Versión final en abierto</option><option value="diamante">Revista o editorial diamante</option><option value="aam">Versión aceptada en abierto</option><option value="preprint">Preprint en abierto</option><option value="embargo">Depositada bajo embargo</option><option value="metadatos">Solo metadatos depositados</option></select></div>
+            <div class="f"><label for="licencia">Licencia</label><input id="licencia" placeholder="CC BY 4.0"></div>
+          </div>
+          <div class="f"><label for="repo">Repositorio y enlace</label><input id="repo" placeholder="el repositorio institucional (Handle …)"></div>
+          <div class="f"><label for="datos">Datos, código y otros indicios <span class="hint">FAIR, licencia OSI, reutilización, preregistro, ciencia ciudadana</span></label><textarea id="datos" style="min-height:60px"></textarea></div>
+        </fieldset>
+        <label class="inline"><input type="checkbox" id="rotulos" checked> Incluir los rótulos de los cuatro bloques en el texto</label>
+      </form>
+
+      <div class="out">
+        <div class="panel"><div class="panel-h"><h3>Breve resumen</h3><span class="count" id="c-res"></span></div><div class="meter" id="m-res"><i></i></div><pre id="o-res"></pre><div class="panel-h" style="border-top:1px solid var(--line);border-bottom:0"><span class="small" id="s-res"></span><button class="btn" data-copy="o-res">Copiar resumen</button></div></div>
+        <div class="panel"><div class="panel-h"><h3>Indicios de calidad e impacto</h3><span class="count" id="c-ind"></span></div><div class="meter" id="m-ind"><i></i></div><pre id="o-ind"></pre><div class="panel-h" style="border-top:1px solid var(--line);border-bottom:0"><span class="small" id="s-ind"></span><button class="btn" data-copy="o-ind">Copiar indicios</button></div></div>
+        <p class="small" style="margin:0 0 12px">Texto orientativo generado automáticamente: revíselo, verifique cada dato en su fuente y adáptelo antes de presentarlo. La revisión no anticipa el juicio del comité.</p>
+        <div class="panel"><div class="panel-h"><h3>Revisión</h3><span class="count" id="c-aud"></span></div><div style="padding:0 16px 8px"><ul class="audit" id="audit"></ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fuentes" class="band alt">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <p class="lead">Documentos del cuaderno «Conceptos e indicadores bibliométricos» en los que se basa esta guía.</p>
+    <ul class="refs">
+      <li>CNEAI. Resolución de 10 de diciembre de 2025, por la que se publican los criterios de evaluación (criterios generales, Sección II por campos y Apéndice de métricas).</li>
+      <li>Secretaría General de Universidades. Resolución de 11 de diciembre de 2025, convocatoria de evaluación de la actividad investigadora. <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26119">BOE-A-2025-26119</a>.</li>
+      <li>ANECA. Sexenios de investigación. Convocatoria 2025. Baremo de aplicación en la evaluación de la actividad investigadora por los comités asesores (diciembre de 2025).</li>
+      <li>Torres-Salinas, D.; Orduña-Malea, E.; Delgado-Vázquez, Á.; Arroyo-Machado, W. (2024). <em>Fundamentos de Bibliometría Narrativa</em>. <a href="https://doi.org/10.5281/zenodo.10512837">doi:10.5281/zenodo.10512837</a>.</li>
+      <li>Torres-Salinas, D. (2023). Entre métricas y narraciones: definición y aplicaciones de la «Bibliometría Narrativa». <a href="https://doi.org/10.5281/zenodo.8399905">doi:10.5281/zenodo.8399905</a>.</li>
+      <li>Hicks, D. et al. (2015). The Leiden Manifesto for research metrics. <em>Nature</em>, 520, 429–431. <a href="https://doi.org/10.1038/520429a">doi:10.1038/520429a</a>.</li>
+      <li>Torres-Salinas, D.; Arroyo-Machado, W. (2026). The «Big Three» of Scientific Information: a comparative bibliometric review of Web of Science, Scopus, and OpenAlex.</li>
+      <li>Elsevier. <em>Research Metrics Guidebook</em> (FWCI, percentiles, métricas de uso).</li>
+      <li>van Raan, A. F. J.; Hicks, D. (capítulos 1 y 21). En Moed, H. F.; Glänzel, W.; Schmoch, U. (eds.), <em>Handbook of Quantitative Science and Technology Research</em>.</li>
+      <li>Roemer, R. C.; Borchardt, R. <em>Meaningful Metrics: A 21st-Century Librarian's Guide to Bibliometrics, Altmetrics, and Research Impact</em>. ALA.</li>
+      <li>Ball, R. (ed.). <em>Handbook Bibliometrics</em>. De Gruyter.</li>
+      <li>Guía de uso del informe de indicios de visibilidad e impacto (Dialnet CRIS); documento de apoyo para acreditaciones y sexenios; análisis de los criterios de sexenios 2025; <em>Breve introducción a la bibliometría</em>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2025– Ángel M. Delgado-Vázquez (<a href="https://orcid.org/0000-0003-2461-8553">ORCID 0000-0003-2461-8553</a>). Contenido bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Código y versiones en <a href="https://github.com/adelvaz/bibliometria-narrativa">GitHub</a>. Recurso formativo sin carácter oficial, sin vinculación con ANECA ni con ninguna institución. Los casos, nombres, identificadores y cifras de ejemplo son simulados. Úselo con precaución y bajo su propia responsabilidad; verifique siempre la normativa vigente de la convocatoria.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Narrativas ---------- */
+const NARR=[
+ {n:'Posición',d:'Sitúa la aportación frente a obras de su mismo campo, año y tipo documental.',i:'CNCI, FWCI, FCR; percentil de citación; Highly Cited o Hot Papers.',f:'InCites, SciVal, Dimensions, Dialnet Métricas, Essential Science Indicators.',b:'2 · Impacto científico',e:'Según Scopus (consulta 15/11/2026), el artículo suma 40 citas frente a las 10 esperadas en su categoría y año: FWCI de 4.'},
+ {n:'Contexto',d:'Explica dónde y para qué se cita: introducción, método o discusión; adopción, contraste o réplica.',i:'Clasificación de citas por sección y función; citas de autores o medios influyentes.',f:'Web of Science (contexto de citas), scite, lectura de los textos citantes.',b:'2 · Impacto científico',e:'De 30 citas, 20 están en la discusión de estudios que contrastan sus resultados con los nuestros.'},
+ {n:'Agentes',d:'Identifica quién usa los resultados: autores, grupos, administraciones, organismos o empresas.',i:'Menciones en informes de políticas, normas, guías clínicas y patentes.',f:'Overton, The Lens, Dimensions, PlumX, fuentes directas de los agentes.',b:'3 · Impacto social',e:'Citado en 26 informes de políticas, entre ellos de la OCDE y la Unión Europea, y en cuatro patentes estadounidenses.'},
+ {n:'Audiencia',d:'Caracteriza el alcance y el perfil de quienes reciben el trabajo, más allá de quien lo cita.',i:'Medios y su ámbito, redes sociales y alcance potencial, Wikipedia, lectores.',f:'Altmetric.com, PlumX, Mendeley, estadísticas de la plataforma.',b:'2 o 3 · uso e impacto social',e:'Recogido por tres diarios nacionales y enlazado desde dos artículos de Wikipedia en español.'},
+ {n:'Ciencia abierta',d:'Muestra la proactividad en la difusión abierta: versiones, datos, código y su reutilización.',i:'Grado de apertura, licencia, datos FAIR, software libre, descargas en repositorio.',f:'Repositorio institucional, Zenodo, GitHub, OpenAIRE, F-UJI.',b:'4 · Ciencia abierta',e:'Versión aceptada y datos en abierto con CC BY 4.0; el conjunto de datos ha sido reutilizado por dos equipos.'}
+];
+$('#narr').innerHTML=NARR.map(x=>`<article class="card"><h3>Narrativa de ${x.n==='Ciencia abierta'?'la ciencia abierta':x.n==='Agentes'?'los agentes':x.n==='Audiencia'?'la audiencia':x.n.toLowerCase()}</h3><p>${x.d}</p><dl class="kv"><div><dt>Indicadores:</dt> <dd>${x.i}</dd></div><div><dt>Fuentes:</dt> <dd>${x.f}</dd></div><div><dt>Alimenta:</dt> <dd>${x.b}</dd></div></dl><div class="ex">${x.e}</div></article>`).join('');
+
+/* ---------- Indicadores ---------- */
+const USE={base:['ok','Base de la narrativa'],comp:['warn','Complementario'],evitar:['bad','Evitar']};
+const TMP={pronto:'Útil desde el primer año',tarde:'Fiable con ventana amplia',siempre:'Independiente de la antigüedad'};
+const IND=[
+ {n:'Citas recibidas sin autocitas',l:'Aportación',u:'base',t:'tarde',dim:'Impacto científico',
+  m:'Número de documentos de una base que citan la aportación, excluidas las autocitas de la persona solicitante.',
+  i:'Por sí sola no dice si la cifra es alta o baja: depende del campo, del año y del tipo documental.',
+  lim:'Penaliza obras recientes y áreas que citan poco o citan sobre todo libros. Los recuentos cambian de una base a otra y no son sumables.',
+  f:'WoS, Scopus, Dimensions, OpenAlex, Dialnet Métricas, Google Académico, OpenCitations',
+  c:'Declare base, alcance y fecha de consulta, y acompáñela de quién cita y para qué o de un indicador normalizado de la misma base.'},
+ {n:'Citación normalizada (CNCI, FWCI, FCR)',l:'Aportación',u:'base',t:'tarde',dim:'Impacto científico',
+  m:'Cociente entre las citas recibidas y las esperadas para obras del mismo campo, año y tipo documental.',
+  i:'1 equivale a la media mundial de su referencia: un FWCI de 2,30 indica un 130 % más de citas de lo esperado.',
+  lim:'Fluctúa en los primeros años, mientras se completan los universos de publicación y de citación: en obras de menos de dos o tres años puede inflarse o desinflarse con pocas citas. Hereda la clasificación de la revista, que no siempre describe el artículo, y en categorías múltiples se calcula con media armónica. En SciVal, el FWCI se calcula con las citas recibidas en el año de publicación y los tres siguientes (Elsevier, Research Metrics Guidebook); en obras más antiguas no recoge las citas posteriores. Otros indicadores normalizados, como el CNCI o el FCR, siguen sus propias reglas de cálculo. Cada base lo calcula sobre su propio corpus: no se combina con citas de otra.',
+  f:'InCites (CNCI), SciVal (FWCI), Dimensions (FCR)',
+  c:'Úselo cuando la aportación tenga al menos tres años o adviértalo expresamente. En obras recientes, prefiera uso y citas en contexto.'},
+ {n:'Percentil de citación de la aportación',l:'Aportación',u:'base',t:'tarde',dim:'Impacto científico',
+  m:'Posición de la aportación entre todas las obras de su categoría, año y tipo documental en una base.',
+  i:'Percentil 90 significa que supera en citas al 90 % de sus homólogas. Resiste mejor que los promedios a los valores extremos.',
+  lim:'Poco estable antes de 18–24 meses; SciVal no lo calcula para el año en curso hasta julio. Depende de la clasificación temática de la base.',
+  f:'InCites, Scopus, Dialnet Métricas, Essential Science Indicators',
+  c:'Indique categoría, año y tamaño del conjunto de referencia. No lo confunda con el percentil de la revista.'},
+ {n:'Citas en contexto',l:'Aportación',u:'base',t:'siempre',dim:'Impacto científico',
+  m:'Sección (introducción, método, resultados, discusión) y función (adopción, contraste, réplica) de las citas recibidas.',
+  i:'Las citas en método o discusión acreditan uso efectivo; las de la introducción suelen ser menciones de estado de la cuestión.',
+  lim:'La clasificación automática no cubre todas las editoriales y exige leer los textos citantes clave.',
+  f:'Web of Science (contexto de citas), scite, lectura directa',
+  c:'Pocas citas bien explicadas pesan más que muchas sin contexto; una cita breve de quien adopta el método es muy persuasiva.'},
+ {n:'Uso: descargas, visualizaciones, lecturas',l:'Aportación',u:'base',t:'pronto',dim:'Impacto científico',
+  m:'Accesos registrados en la plataforma editorial, el repositorio o la base de datos.',
+  i:'Mide la atención de toda la comunidad, también la que no publica. Es decisivo en obras recientes, datos, software y áreas que leen mucho y citan poco.',
+  lim:'No distingue lectura de descarga automática si la plataforma no filtra robots (COUNTER). La CNEAI no admite el mero conteo.',
+  f:'Plataforma editorial, repositorio, Scopus, Zenodo, GitHub',
+  c:'Indique plataforma, periodo y procedencia: países, ciudades e instituciones.'},
+ {n:'Lectores en gestores de referencias',l:'Aportación',u:'comp',t:'pronto',dim:'Impacto científico',
+  m:'Personas que guardan la aportación en su biblioteca de Mendeley u otros gestores.',
+  i:'Es el indicador temprano más relacionado con las citas futuras (correlación en torno a 0,5) y permite perfilar a los lectores por disciplina o categoría.',
+  lim:'Moderadamente correlacionado, no predictivo. Depende de la implantación del gestor en cada comunidad.',
+  f:'Mendeley, PlumX, Altmetric.com',
+  c:'Preséntelo como recepción temprana y describa el perfil de los lectores.'},
+ {n:'Menciones no académicas',l:'Aportación',u:'base',t:'siempre',dim:'Impacto social',
+  m:'Referencias a la aportación en normas, informes de políticas, guías clínicas, patentes, prensa o documentos de entidades.',
+  i:'Acredita uso fuera de la academia; la relevancia del agente y el uso concreto pesan más que el número.',
+  lim:'Muchas administraciones no citan con DOI: suele exigir localizar y verificar el documento receptor.',
+  f:'Overton, The Lens, Altmetric.com, PlumX, fuentes de los agentes',
+  c:'Nombre el documento, el agente y qué decisión o práctica informó la aportación.'},
+ {n:'Citas desde patentes y explotación',l:'Aportación',u:'base',t:'tarde',dim:'Impacto social',
+  m:'Patentes que citan la aportación o, para patentes propias, su concesión, extensión y explotación.',
+  i:'Evidencia aplicabilidad tecnológica contrastada.',
+  lim:'Una solicitud sin examen previo o sin explotación pesa menos que una patente concedida (tipo B2) o licenciada.',
+  f:'The Lens, Dimensions, Espacenet, OEPM',
+  c:'Indique número de patente, titular y, si existe, el contrato de licencia o compraventa.'},
+ {n:'Reseñas, premios y traducciones',l:'Aportación',u:'base',t:'siempre',dim:'Impacto científico',
+  m:'Recensiones en revistas especializadas, distinciones por la obra concreta y traducciones.',
+  i:'Recepción crítica directa del contenido; indicador de primer orden para monografías y aportaciones extraordinarias.',
+  lim:'Distinga la reseña crítica firmada por especialistas de la nota editorial o la promoción.',
+  f:'Dialnet, revistas especializadas, entidades convocantes',
+  c:'Cite revista, autoría y tono de cada reseña.'},
+ {n:'Presencia en bibliotecas',l:'Aportación',u:'comp',t:'pronto',dim:'Impacto científico',
+  m:'Bibliotecas que tienen la monografía en su catálogo.',
+  i:'Indicio de difusión de libros, sobre todo internacional.',
+  lim:'Aporta poco por sí solo.',f:'REBIUN, WorldCat',c:'Úselo como apoyo de otros indicios de recepción.'},
+ {n:'Atención en redes, prensa y Wikipedia',l:'Aportación',u:'comp',t:'pronto',dim:'Impacto social',
+  m:'Menciones en redes sociales, medios y enciclopedias.',
+  i:'Describe la audiencia potencial del trabajo.',
+  lim:'Las menciones en redes apenas se relacionan con las citas y son fáciles de inflar; las puntuaciones agregadas ocultan quién y por qué.',
+  f:'Altmetric.com, PlumX',c:'Cualifique la audiencia: medios y su ámbito, perfil de quien comparte, alcance.'},
+ {n:'Colaboración internacional o interdisciplinar',l:'Aportación',u:'comp',t:'siempre',dim:'Impacto científico',
+  m:'Coautoría con otros países, disciplinas o sectores.',
+  i:'Justifica la autoría múltiple en trabajos inter o multidisciplinares y enriquece el relato de proyección.',
+  lim:'No acredita liderazgo ni calidad si no se explica la contribución propia.',
+  f:'Afiliaciones de la aportación, memorias de proyectos',c:'Acompáñela siempre de los roles CRediT asumidos.'},
+ {n:'Sellos de calidad del medio',l:'Medio de difusión',u:'comp',t:'siempre',dim:'Impacto científico',
+  m:'Reconocimientos a la gestión editorial del medio.',
+  i:'Forma parte de la «calidad del medio» del baremo y es especialmente útil en monografías.',
+  lim:'Califica al medio, no a la aportación.',
+  f:'Sello FECYT, CEA-APQ, DOAJ, Latindex, DOAB',c:'Indique el sello vigente en el año de publicación.'},
+ {n:'Impacto de la revista (JIF, SJR, CiteScore, IDR)',l:'Medio de difusión',u:'comp',t:'siempre',dim:'Impacto científico',
+  m:'Promedio de citas de los artículos recientes de una revista: 2 o 5 años en el JIF, 3 en el SJR, 4 en CiteScore.',
+  i:'La CNEAI lo admite como impacto del medio, con su posición en decil, tercil o cuartil en el año de la aportación.',
+  lim:'La distribución de citas dentro de una revista es muy asimétrica: incluso las más citadas publican artículos que nunca se citan. Ventana corta que favorece a las disciplinas rápidas. Su precisión decimal es ficticia (Leiden: basta un decimal).',
+  f:'JCR, SJR, Scopus, Dialnet Métricas',
+  c:'Argumento complementario y siempre detrás de las evidencias de la propia aportación (DORA).'},
+ {n:'Cuartil o percentil de la revista',l:'Medio de difusión',u:'comp',t:'siempre',dim:'Impacto científico',
+  m:'Posición de la revista en el ranking de su categoría.',
+  i:'Contexto del canal de publicación, no de la recepción del trabajo.',
+  lim:'Fronteras arbitrarias entre tramos y gran variación entre categorías. Un artículo Q1 puede no tener citas y uno en una revista especializada puede transformar un debate.',
+  f:'JCR, SJR, Scopus, Dialnet Métricas',c:'No atribuya al artículo el percentil de la revista: si usa un percentil, que sea el de la aportación.'},
+ {n:'Internacionalización del comité editorial',l:'Medio de difusión',u:'comp',t:'siempre',dim:'Impacto científico',
+  m:'Porcentaje de miembros del comité afiliados a instituciones extranjeras.',i:'Indicio de calidad en la gestión del medio.',lim:'Califica al medio, no a la aportación.',
+  f:'El propio medio',c:'Mencione también la relevancia de sus integrantes.'},
+ {n:'Grado de apertura y licencia',l:'Ciencia abierta',u:'base',t:'siempre',dim:'Ciencia abierta',
+  m:'Disponibilidad íntegra de la versión final, el preprint o el postprint, vía diamante y licencia abierta.',
+  i:'Es lo que puntúa en ciencia abierta.',lim:'El depósito es requisito de la convocatoria y por sí solo no puntúa.',
+  f:'Repositorios, plataformas diamante, Sherpa Romeo',c:'Indique versión, repositorio, identificador persistente y licencia.'},
+ {n:'Datos FAIR',l:'Ciencia abierta',u:'base',t:'siempre',dim:'Ciencia abierta',
+  m:'Conjuntos de datos localizables, accesibles, interoperables y reutilizables.',i:'Se valora además su descarga, uso o cita.',
+  lim:'Un depósito sin metadatos completos ni licencia reduce su valor.',f:'Zenodo, repositorios de datos, F-UJI',c:'Acredite el cumplimiento FAIR, la fecha de depósito y la reutilización por otros equipos.'},
+ {n:'Software libre',l:'Ciencia abierta',u:'base',t:'siempre',dim:'Ciencia abierta',
+  m:'Contribuciones a programas con licencia aprobada por la Open Source Initiative.',i:'Se valora además que el código haya sido descargado, usado o citado.',
+  lim:'Sin licencia OSI no cuenta como software libre.',f:'GitHub, GitLab, Software Heritage (SWHID)',c:'Indique licencia, versión, descargas, bifurcaciones y citas.'},
+ {n:'Participación no académica',l:'Ciencia abierta',u:'comp',t:'siempre',dim:'Ciencia abierta',
+  m:'Ciencia ciudadana, participativa o comunitaria reconocida en la aportación.',i:'Ciencia abierta a la sociedad.',lim:'Debe constar explícitamente en la aportación.',
+  f:'SciStarter, la propia aportación',c:'Describa los grupos o entidades implicadas y su diversidad.'},
+ {n:'Índice h',l:'Autor',u:'evitar',t:'siempre',dim:'—',
+  m:'Número h de publicaciones de una persona con al menos h citas cada una.',i:'Resume una trayectoria, no una aportación.',
+  lim:'Crece con la edad académica aunque no haya nuevas publicaciones, penaliza carreras jóvenes o interrumpidas y cambia mucho según la base (de 10 en Web of Science a 20–30 en Google Académico en informática).',
+  f:'WoS, Scopus, Google Académico',c:'No figura en la taxonomía CNEAI: no lo use para defender una aportación.'},
+ {n:'Suma de citas de varias bases',l:'Aportación',u:'evitar',t:'siempre',dim:'—',
+  m:'Recuentos de bases distintas sumados o enumerados.',i:'Ninguna: los corpus se solapan.',lim:'Produce redundancia métrica e induce a sospechar de búsqueda de la cifra más alta.',f:'—',c:'Elija una fuente y mantenga todas las métricas dentro de ella.'},
+ {n:'Indicadores compuestos no estándar',l:'Aportación',u:'evitar',t:'siempre',dim:'—',
+  m:'Índices que combinan varias métricas con fórmulas propias.',i:'Opacos para el comité.',lim:'La CNEAI los desaconseja si no siguen estándares de métricas responsables.',f:'—',c:'Presente los indicadores por separado y contextualizados.'},
+ {n:'Indicadores agregados de grupo o institución',l:'Institución',u:'evitar',t:'siempre',dim:'—',
+  m:'Producción e impacto medio de un grupo, departamento o universidad.',i:'Sirven para la gestión, no para una aportación.',lim:'Diluyen la contribución individual y dependen del tamaño.',f:'InCites, SciVal',c:'No los use como prueba del mérito de la aportación.'},
+ {n:'Comparaciones con colegas o listas propias',l:'Autor',u:'evitar',t:'siempre',dim:'—',
+  m:'Posición frente a otras personas o en rankings elaborados por la persona solicitante.',i:'Ninguna válida.',lim:'Expresamente excluidas por la CNEAI y por la regla de comparabilidad.',f:'—',c:'Compare con la referencia del campo (normalizados, percentiles), nunca con personas.'}
+];
+let fl='Todos',fu='Todas',ft='Todas';
+const lv=['Todos','Aportación','Medio de difusión','Ciencia abierta','Autor','Institución'];
+const uv=['Todas','base','comp','evitar'];
+const tv=['Todas','pronto','tarde','siempre'];
+$('#lvl').innerHTML=lv.map(v=>`<button class="chip" data-l="${v}" aria-pressed="${v===fl}">${v==='Todos'?'Todos los niveles':v}</button>`).join('');
+$('#use').innerHTML=uv.map(v=>`<button class="chip" data-u="${v}" aria-pressed="${v===fu}">${v==='Todas'?'Todas las valoraciones':USE[v][1]}</button>`).join('');
+$('#tmp').innerHTML=tv.map(v=>`<button class="chip" data-t="${v}" aria-pressed="${v===ft}">${v==='Todas'?'Cualquier antigüedad':TMP[v]}</button>`).join('');
+function drawInd(){
+  const q=$('#q').value.trim().toLowerCase();
+  const r=IND.filter(x=>(fl==='Todos'||x.l===fl)&&(fu==='Todas'||x.u===fu)&&(ft==='Todas'||x.t===ft)&&(!q||(x.n+x.f+x.c+x.m+x.i+x.lim+x.dim).toLowerCase().includes(q)));
+  $('#ind-count').textContent=`${r.length} de ${IND.length} indicadores`;
+  $('#ind').innerHTML=r.length?r.map(x=>`<article class="card"><span class="tag ${USE[x.u][0]}">${USE[x.u][1]}</span><span class="tag">${x.l}</span><span class="tag">${TMP[x.t]}</span><h3 style="margin-top:8px">${x.n}</h3><dl class="kv"><div><dt>Qué mide.</dt> <dd>${x.m}</dd></div><div><dt>Cómo leerlo.</dt> <dd>${x.i}</dd></div><div><dt>Cautelas.</dt> <dd>${x.lim}</dd></div><div><dt>Fuentes.</dt> <dd>${x.f}</dd></div>${x.dim!=='—'?`<div><dt>Bloque del baremo.</dt> <dd>${x.dim}</dd></div>`:''}</dl><div class="ex" style="font-style:normal"><strong>En la narrativa:</strong> ${x.c}</div></article>`).join(''):`<div class="card">Ningún indicador coincide. Cambie los filtros o la búsqueda.</div>`;
+}
+const chipFilter=(sel,attr,set)=>$(sel).addEventListener('click',e=>{const b=e.target.closest(`[data-${attr}]`);if(!b)return;set(b.dataset[attr]);$$(sel+' .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawInd()});
+chipFilter('#lvl','l',v=>fl=v);chipFilter('#use','u',v=>fu=v);chipFilter('#tmp','t',v=>ft=v);
+$('#q').addEventListener('input',drawInd);drawInd();
+
+/* ---------- Baremo ---------- */
+const W=[
+ {n:'Contribución al progreso del conocimiento',p:10,s:'Originalidad e innovación de la solución; prioridad temática; aportación metodológica. Se excluyen trabajos puramente descriptivos, recopilaciones sin análisis y traducciones sin aparato crítico.'},
+ {n:'Impacto científico',p:60,m:1,s:'Uso de la aportación; citas sin autocitas y su procedencia, con citación normalizada y percentiles; calidad del medio (sellos, estándares, internacionalización); impacto científico del medio en el año de la aportación. En extraordinarias pesan el uso, la calidad del medio, los premios, las reseñas y las críticas.'},
+ {n:'Impacto social',p:10,s:'Menciones y referencias en documentos no académicos (normas, políticas públicas, guías clínicas, patentes, obras de referencia), aplicación en la industria, la sociedad o la Administración, y difusión fuera de la academia con su audiencia.'},
+ {n:'Contribución a la ciencia abierta',p:10,s:'Grado de apertura (final, preprint o postprint; diamante; licencias abiertas), datos FAIR descargados o citados, software libre usado o citado. Otros: preregistro, metodología en abierto, ciencia ciudadana.'},
+ {n:'Aportación preferente',p:10,s:'Ajuste de la tipología a lo señalado como preferente en el apartado 1 de cada campo o subcampo.'}
+];
+$('#weights').innerHTML=W.map(w=>`<div class="w-row ${w.m?'main':''}"><span>${w.n}</span><strong class="num" style="text-align:right">${w.p} %</strong><div class="bar"><i style="width:${w.p}%"></i></div><details><summary>Qué se valora</summary><p style="margin:6px 0 0">${w.s}</p></details></div>`).join('');
+
+const ORD=['articulo','libro','capitulo','patente'];
+const TIPOS={articulo:'Artículo científico',libro:'Libro',capitulo:'Capítulo de libro',patente:'Patente',congreso:'Aportación a congreso',dataset:'Conjunto de datos',software:'Software o código',desarrollo:'Desarrollo tecnológico',informe:'Informe o trabajo técnico',proyecto:'Proyecto arquitectónico, urbanístico o de ingeniería',exposicion:'Exposición o comisariado',creacion:'Creación artística o interpretación',audiovisual:'Obra audiovisual',edicion:'Edición crítica o filológica',traduccion:'Traducción especializada'};
+const CAMPOS=[
+ {id:'0',n:'Campo 0. Interdisciplinar y multidisciplinar',p:['articulo','libro','capitulo','patente'],x:['congreso','dataset','software','desarrollo','informe','proyecto','exposicion','creacion','audiovisual','edicion','traduccion'],pt:'Todos los tipos valorados en cualquiera de los once campos',xt:'Todos los tipos valorados en los campos; al menos dos aportaciones en dos campos distintos',max:'2',any:1},
+ {id:'1',n:'Campo 1. Matemáticas y Física',p:['articulo','patente'],x:[],pt:'Artículos y patentes',xt:'—',max:'2'},
+ {id:'2',n:'Campo 2. Química',p:['articulo','libro','capitulo','patente'],x:[],pt:'Artículos, libros, capítulos y patentes',xt:'—',max:'2'},
+ {id:'3',n:'Campo 3. Biología Celular y Molecular y Ciencias Biomédicas básicas',p:['articulo','libro','capitulo','patente'],x:[],pt:'Artículos, libros, capítulos y patentes',xt:'—',max:'2'},
+ {id:'4',n:'Campo 4. Medicina y Especialidades Sanitarias',p:['articulo','libro','capitulo','patente'],x:[],pt:'Artículos, libros, capítulos y patentes',xt:'Una puede ser caso clínico, short communication o revisión (las revisiones con metaanálisis cuentan como artículo)',max:'2'},
+ {id:'5',n:'Campo 5. Ciencias de la Naturaleza',p:['articulo','patente'],x:[],pt:'Artículos y patentes; excepcionalmente libros, capítulos y series cartográficas',xt:'Congresos, notas o cartas solo con relevancia excepcional justificada',max:'2'},
+ {id:'6.1',n:'Subcampo 6.1. Tecnologías mecánicas y de la Producción',p:['patente','articulo','libro','capitulo'],x:['desarrollo'],pt:'Patentes, artículos, libros y capítulos',xt:'Desarrollos tecnológicos',max:'3'},
+ {id:'6.2',n:'Subcampo 6.2. Ingenierías de la Comunicación, Computación y Electrónica',p:['articulo','patente'],x:['congreso','dataset','desarrollo'],pt:'Artículos y patentes',xt:'Congresos en medios acreditados, conjuntos de datos, desarrollos tecnológicos',max:'3'},
+ {id:'6.3',n:'Subcampo 6.3. Arquitectura, Ingeniería Civil, Construcción y Urbanismo',p:['patente','articulo','libro','capitulo'],x:['congreso','proyecto','desarrollo','exposicion','creacion'],pt:'Patentes, artículos, libros y capítulos',xt:'Congresos acreditados, proyectos arquitectónicos, urbanísticos, patrimoniales o de ingeniería, desarrollos, exposiciones y comisariado, creaciones',max:'4'},
+ {id:'7.1',n:'Subcampo 7.1. Ciencias Sociales y Estudios de Género',p:['articulo','libro','capitulo'],x:['audiovisual'],pt:'Artículos, libros y capítulos',xt:'Obras audiovisuales en Antropología y Comunicación',max:'2'},
+ {id:'7.2',n:'Subcampo 7.2. Ciencias del Comportamiento y de la Educación',p:['articulo','libro','capitulo'],x:['audiovisual'],pt:'Artículos, libros y capítulos',xt:'Obras audiovisuales en Ciencias de la Educación',max:'2'},
+ {id:'8',n:'Campo 8. Ciencias Económicas y Empresariales',p:['articulo','libro','capitulo','patente'],x:[],pt:'Artículos, libros, capítulos y patentes',xt:'Reseñas o notas solo con relevancia excepcional justificada',max:'2'},
+ {id:'9',n:'Campo 9. Derecho',p:['libro','capitulo','articulo'],x:[],pt:'Libros, capítulos y artículos',xt:'—',max:'1'},
+ {id:'10',n:'Campo 10. Historia y Artes',p:['articulo','libro','capitulo'],x:['congreso','exposicion','creacion','proyecto','edicion'],pt:'Artículos, libros y capítulos',xt:'En Artes: congresos acreditados, comisariado, obra premiada, conservación o restauración, proyectos artísticos, creación e interpretación, ediciones críticas',max:'2 en Historia; hasta 5 en Artes'},
+ {id:'11',n:'Campo 11. Filosofía, Filología y Lingüística',p:['libro','articulo','edicion','capitulo','exposicion','traduccion'],x:[],pt:'Libros, artículos, ediciones críticas y filológicas, capítulos, comisariado, traducciones especializadas',xt:'—',max:'2'}
+];
+$('#campo-f').innerHTML='<option value="">Todos los campos</option>'+CAMPOS.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+function drawCampos(){const v=$('#campo-f').value;$('#campos').innerHTML=CAMPOS.filter(c=>!v||c.id===v).map(c=>`<tr><td><strong>${c.n}</strong></td><td>${c.pt}</td><td>${c.xt}</td><td class="num">${c.max}</td></tr>`).join('')}
+$('#campo-f').addEventListener('change',drawCampos);drawCampos();
+
+/* ---------- Errores ---------- */
+const ERR=[
+ {t:'Redundancia métrica',w:'Repetir el mismo dato en varias bases no añade información y hace sospechar que se busca la cifra más alta.',b:'El artículo tiene 21 citas en Web of Science, 22 en Scopus y 28 en Dimensions.',g:'Según Web of Science (consulta 15/11/2026), 21 citas sin autocitas; 12 de ellas en la sección de métodos de estudios que adoptan nuestro protocolo.'},
+ {t:'Incoherencia o «Frankenstein» métrico',w:'Combinar indicadores calculados sobre corpus distintos produce un relato que no puede interpretarse en conjunto.',b:'Recibe 21 citas en Web of Science, está en el percentil 73 en Scopus y tiene un FCR de 4,5 en Dimensions.',g:'En Dimensions (consulta 15/11/2026): 30 citas y un FCR de 4,5, es decir, 4,5 veces la citación media de su campo y año.'},
+ {t:'El nivel equivocado',w:'Los indicadores de revista o de autor no describen la recepción de la aportación. El impacto del medio es un argumento complementario y el índice h no procede.',b:'Artículo de excelente calidad: revista Q1 con factor de impacto 5,4. Mi índice h es 16.',g:'El artículo está en el percentil 91 de su categoría y año en Scopus. Complementariamente, la revista ocupa el primer cuartil de su categoría en el año de publicación.'},
+ {t:'Normalizar demasiado pronto',w:'En los primeros dos o tres años, unas pocas citas pueden disparar o hundir el FWCI o el percentil porque el conjunto de referencia aún está incompleto.',b:'Publicado en 2025, el artículo tiene un FWCI de 6,8: impacto excepcional.',g:'Publicado en 2025, acumula 4 citas en Scopus (consulta 15/11/2026), dos en la sección de métodos de grupos que replican el protocolo, y 1.200 descargas desde 27 países. Por su reciente publicación, los indicadores normalizados aún no son estables.'},
+ {t:'Recuento sin contexto (bean counting)',w:'Una cifra aislada no dice nada al comité: falta quién, para qué y comparado con qué.',b:'1.480 descargas.',g:'1.480 descargas en el repositorio institucional desde 31 países; las instituciones con más descargas son las universidades de Lisboa y Bolonia, socias del consorcio que adoptó el índice.'},
+ {t:'Sin fuente, alcance ni fecha',w:'Los datos cambian: sin fecha de consulta ni base declarada, el evaluador no puede verificarlos.',b:'Es un trabajo muy citado internacionalmente.',g:'OpenAlex (consulta 18/11/2026; cobertura multilingüe): 17 citas externas desde 9 países.'},
+ {t:'Comparaciones con colegas',w:'La convocatoria pide abstenerse de comparaciones individuales y de listas o ránquines autoelaborados.',b:'Es el artículo más citado de mi departamento en 2023.',g:'Supera en un 115 % la citación esperada para su categoría y año (FWCI 2,15, SciVal, consulta 20/11/2026).'},
+ {t:'Autoría no justificada',w:'El orden de firma no acredita la contribución; sin roles CRediT, la coautoría puede restar un 15 %.',b:'Aunque figuro en tercera posición, el trabajo demuestra mi liderazgo.',g:'Como tercera firmante asumí Conceptualización, Metodología y Redacción – borrador original: diseñé el índice y redacté la primera versión.'},
+ {t:'Confundir depósito con apertura',w:'El depósito en repositorio es obligatorio y no puntúa; lo que se valora es el grado de apertura.',b:'El artículo está depositado en el repositorio institucional.',g:'La versión final se lee en abierto bajo CC BY 4.0 en el repositorio institucional (Handle 00000/0000), junto con los datos en Zenodo.'}
+];
+$('#err').innerHTML=ERR.map(e=>`<div style="margin-bottom:30px"><h3>${e.t}</h3><p>${e.w}</p><div class="pair"><div class="bad-box"><h4>Así no</h4><div>${e.b}</div></div><div class="good-box"><h4>Así sí</h4><div>${e.g}</div></div></div></div>`).join('');
+
+/* ---------- Casos (también presets del generador) ---------- */
+const CASES={
+ articulo:{label:'Artículo científico',campo:'7.1',tipo:'articulo',
+  bad:'Excelente artículo en una revista Q1 con JIF 5,42. Acumula 24 citas en Scopus, 18 en WoS y 31 en OpenAlex (73 en total), con un FWCI de 2,42; el índice h de la autora es 16. Aunque figuro en tercera posición, demuestra mi liderazgo y la máxima calidad al estar en inglés.',
+  flaws:['Suma de citas de tres bases y mezcla con un FWCI de Scopus.','Métricas de revista y de autora como argumento principal.','No explica qué aporta ni quién lo usa.','Autoría sin roles CRediT y argumento lingüístico improcedente.'],
+  f:{anio:'2023',titulo:'Índice municipal de vulnerabilidad energética con datos censales abiertos. Revista de Estudios Urbanos, 2023',pid:'10.0000/ejemplo.2023.01',lengua:'Inglés',avance:'El artículo propone un índice compuesto de vulnerabilidad energética municipal, construido con datos censales abiertos, que supera la medición basada solo en la renta y permite comparar ciudades europeas.',origen:'Es resultado de un proyecto competitivo del Plan Estatal y de la colaboración con grupos de Alemania y Portugal.',autoria:'co',posicion:'Tercera firmante',credit:['Conceptualización','Metodología','Redacción – borrador original'],ia:'',original:'Integra por primera vez indicadores de vivienda, renta y clima en una escala municipal replicable.',metodo:'Publica el protocolo de cálculo y su validación con datos de 120 municipios.',prioridad:'Se alinea con el ODS 7 y con la estrategia nacional contra la pobreza energética.',lenguaj:'Se publicó en inglés para dialogar con la comunidad internacional que compara metodologías entre ciudades europeas.',fuente:'Scopus / SciVal',fecha:'15/11/2026',citas:'24',norm:'FWCI de 2,42',pct:'percentil 91 de su categoría y año',sinauto:true,contexto:'Nueve citas aparecen en las secciones de métodos o discusión y dos estudios comparativos de consorcios municipales de Alemania y Portugal aplican el índice.',uso:'1.480 descargas en el repositorio institucional desde 31 países.',medio:'La revista cuenta con el Sello de Calidad FECYT vigente en el año de publicación.',otros:'',social:'Citado en dos informes de políticas públicas sobre bono social municipal identificados en Overton.',apertura:'aam',licencia:'CC BY 4.0',repo:'el repositorio institucional (Handle 00000/0000)',datos:'Datos y script de cálculo en Zenodo bajo licencia abierta.'}},
+ libro:{label:'Monografía',campo:'10',tipo:'libro',
+  bad:'Libro en una editorial de primer nivel con 14 citas en Dialnet, 9 en Google Scholar y 3 en OpenAlex. Va en español porque es de Humanidades. Tiene 3 reseñas y demuestra liderazgo al ser de autoría única.',
+  flaws:['Recuento de tres fuentes sin elegir una coherente con el área.','Justificación lingüística defensiva en vez de razonada.','No describe el contenido de las reseñas ni la recepción.'],
+  f:{anio:'2022',titulo:'Redes de imprenta y circulación de saberes técnicos en la Europa meridional (1780–1830). Editorial universitaria, 2022',pid:'10.0000/ejemplo.2022.02',lengua:'Español',avance:'La monografía demuestra, con correspondencia inédita de seis archivos, que las imprentas periféricas actuaron como mediadoras en la traducción temprana de tratados técnicos europeos.',origen:'Es resultado de un proyecto de investigación competitivo y de dos estancias en archivos de Italia y Portugal.',autoria:'unica',posicion:'',credit:['Conceptualización','Investigación','Curación de datos','Redacción – borrador original'],ia:'',original:'Desplaza el foco de los grandes centros editoriales a las imprentas periféricas.',metodo:'Combina análisis de redes con crítica documental de la correspondencia.',prioridad:'',lenguaj:'Se publicó en español por la naturaleza del corpus documental y por su comunidad destinataria, la historiografía hispánica y europea del libro.',fuente:'Dialnet Métricas',fecha:'10/11/2026',citas:'12',norm:'',pct:'',sinauto:true,contexto:'Las citas proceden tanto de artículos como de libros de investigación de historia cultural, que la usan para reinterpretar las rutas de transferencia científica.',uso:'',medio:'La colección tiene el sello de Calidad en Edición Académica CEA-APQ.',otros:'Cuatro reseñas críticas favorables firmadas por especialistas en revistas de historia cultural; el capítulo central se tradujo al italiano.',social:'Citada en el catálogo de una exposición bibliográfica nacional.',apertura:'embargo',licencia:'',repo:'el repositorio institucional (Handle 00000/0001)',datos:'El capítulo introductorio y el apéndice documental están en acceso abierto.'}},
+ dataset:{label:'Dataset y software',campo:'6.2',tipo:'dataset',
+  bad:'Conjunto de datos y scripts en GitHub y Zenodo como aportación complementaria. Tiene 1.620 descargas, 11 citas en OpenAlex y 7 en Google Scholar, y está vinculado a un artículo Q1 con JIF 4,10.',
+  flaws:['Presenta el dataset como anexo apoyado en la revista de otro artículo.','Yuxtapone citas de dos fuentes.','No explica el problema que resuelve ni los roles de la segunda firmante.'],
+  f:{anio:'2024',titulo:'OpenHydroGrid: conjunto de datos y simulador de redes de riego. Zenodo, 2024',pid:'10.0000/ejemplo.2024.03',lengua:'Inglés',avance:'El conjunto de datos y su simulador abierto ofrecen un banco de pruebas calibrado con sensores reales que reduce un 35 % el error de predicción de fugas frente a los modelos lineales previos.',origen:'Se desarrolló en un proyecto europeo con tres universidades socias.',autoria:'co',posicion:'Segunda firmante',credit:['Software','Curación de datos','Validación','Visualización'],ia:'',original:'Es el primer banco de pruebas abierto con datos reales de caudal para este tipo de redes.',metodo:'Incluye un protocolo de validación cruzada reproducible.',prioridad:'Gestión eficiente del agua (ODS 6).',lenguaj:'',fuente:'OpenAlex',fecha:'18/11/2026',citas:'11',norm:'',pct:'',sinauto:true,contexto:'Las once citas proceden de artículos de cuatro países que lo usan como referencia de validación.',uso:'1.620 descargas en Zenodo y 74 bifurcaciones del código, procedentes de grupos de 18 países.',medio:'',otros:'',social:'Integrado en un piloto de gestión hídrica de una comunidad de regantes mediante convenio de transferencia.',apertura:'final',licencia:'CC BY 4.0 (datos) y MIT (código)',repo:'Zenodo y en el repositorio institucional (Handle 00000/0002)',datos:'Cumple los principios FAIR (evaluado con F-UJI); el código tiene licencia aprobada por la Open Source Initiative.'}},
+ informe:{label:'Informe técnico',campo:'7.1',tipo:'informe',
+  bad:'Informe técnico por encargo de un ayuntamiento que, aunque no tiene factor de impacto ni citas en Web of Science ni Scopus, tiene 940 descargas y mucha transferencia. Mi índice h de 12 avala mi solvencia.',
+  flaws:['Discurso defensivo centrado en lo que no tiene.','Índice h improcedente.','No especifica la metodología ni las decisiones públicas que informó.'],
+  f:{anio:'2025',titulo:'Evaluación ex ante de zonas de bajas emisiones. Serie de informes técnicos, 2025',pid:'10.0000/ejemplo.2025.04',lengua:'Español',avance:'El informe desarrolla un modelo de evaluación ex ante de zonas de bajas emisiones basado en matrices origen-destino y datos de calidad del aire.',origen:'Se elaboró en un contrato de investigación con la administración local, dirigido por la solicitante.',autoria:'co',posicion:'Coordinadora del equipo',credit:['Conceptualización','Investigación','Supervisión','Administración del proyecto'],ia:'',original:'Ofrece un instrumento replicable que no existía para municipios medianos.',metodo:'Combina modelización de movilidad y series de calidad del aire.',prioridad:'Movilidad sostenible y salud ambiental (ODS 11).',lenguaj:'Se redactó en español para su aplicación directa por técnicos municipales y responsables públicos.',fuente:'ninguna',fecha:'20/11/2026',citas:'',norm:'',pct:'',sinauto:false,contexto:'',uso:'940 descargas en el repositorio institucional, la mayoría desde ayuntamientos y consultoras de movilidad.',medio:'',otros:'',social:'Sus indicadores se incorporaron a tres planes municipales de movilidad sostenible aprobados en 2025 y se citan en la memoria de una instrucción técnica autonómica.',apertura:'final',licencia:'CC BY 4.0',repo:'el repositorio institucional (Handle 00000/0003)',datos:'Los anexos metodológicos y las matrices están disponibles en abierto.'}}
+};
+
+/* ---------- Generador ---------- */
+const CREDIT=['Conceptualización','Metodología','Software','Validación','Análisis formal','Investigación','Recursos','Curación de datos','Redacción – borrador original','Redacción – revisión y edición','Visualización','Supervisión','Administración del proyecto','Adquisición de fondos'];
+$('#credit').innerHTML=CREDIT.map(r=>`<label><input type="checkbox" value="${r}">${r}</label>`).join('');
+$('#campo').innerHTML='<option value="">Seleccionar</option>'+CAMPOS.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+$('#tipo').innerHTML='<option value="">Seleccionar</option>'+Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const IDS=['titulo','pid','anio','lengua','campo','tipo','avance','origen','autoria','posicion','ia','original','metodo','prioridad','lenguaj','fuente','fecha','citas','norm','pct','contexto','uso','medio','otros','social','apertura','licencia','repo','datos'];
+const KEY='bn-generador-v3';
+function read(){const d={};IDS.forEach(i=>d[i]=$('#'+i).value.trim());d.sinauto=$('#sinauto').checked;d.rotulos=$('#rotulos').checked;d.credit=$$('#credit input:checked').map(c=>c.value);return d}
+function write(d){IDS.forEach(i=>$('#'+i).value=d[i]||'');$('#sinauto').checked=!!d.sinauto;if('rotulos' in d)$('#rotulos').checked=d.rotulos;$$('#credit input').forEach(c=>c.checked=(d.credit||[]).includes(c.value));update()}
+const S=t=>{t=(t||'').trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return/[.!?…)]$/.test(t)?t:t+'.'};
+const low=t=>t?t[0].toLowerCase()+t.slice(1):t;
+function classify(d){
+  const c=CAMPOS.find(x=>x.id===d.campo);if(!c||!d.tipo)return null;
+  let ord=ORD.includes(d.tipo)||(c.id==='11'&&['edicion','traduccion','exposicion'].includes(d.tipo));
+  // En 6.1, 6.2 y 6.3 la Resolución declara preferentes ciertas extraordinarias; en el resto solo las admite.
+  const pref=!!c.any||c.p.includes(d.tipo)||(c.id.startsWith('6.')&&c.x.includes(d.tipo));
+  return{c,ord,pref};
+}
+const APER={final:'La versión final puede leerse íntegramente en abierto',diamante:'La aportación se publicó en un medio de acceso abierto diamante y está depositada',aam:'La versión aceptada puede leerse íntegramente en abierto',preprint:'El preprint puede leerse en abierto',embargo:'La aportación está depositada bajo embargo editorial',metadatos:'Los metadatos de la aportación están depositados'};
+const FN=f=>f.split(' / ')[0].replace(' (depurado)','');
+function build(d){
+  const R=d.rotulos;
+  // resumen
+  const res=[];
+  const head=[d.titulo,d.pid&&('Identificador: '+d.pid)].filter(Boolean).join('. ');
+  if(head)res.push(S(head));
+  res.push(d.avance?S(d.avance):'[Completar: avance que aporta y debate científico al que contribuye.]');
+  if(d.origen)res.push(S(d.origen));
+  const roles=d.credit.length>1?d.credit.slice(0,-1).join(', ')+' y '+d.credit.at(-1):(d.credit[0]||'');
+  if(d.autoria==='unica')res.push(S('Soy autora o autor único y asumí'+(roles?' los roles CRediT de '+roles:' la totalidad del trabajo')));
+  else if(d.autoria||roles){
+    const pos=d.posicion?`Como ${low(d.posicion)}, asumí`:'Mi contribución comprende';
+    res.push(roles?S(`${pos} los roles CRediT de ${roles}`):'[Completar: roles CRediT asumidos en la coautoría.]');
+    if(d.autoria==='multi')res.push('La autoría múltiple responde al carácter experimental y al amplio equipo que exige el trabajo.');
+  }
+  if(d.ia)res.push(S('Declaración de uso de IA generativa: '+d.ia));
+  const resumen=res.join(' ');
+  // indicios
+  const b=(t,body)=>body?(R?t+'\n':'')+body:'';
+  const b1=[S(d.original),d.metodo&&S('Aportación metodológica: '+low(d.metodo)),d.prioridad&&S('Prioridad temática: '+low(d.prioridad)),d.lenguaj&&S(d.lenguaj)].filter(Boolean).join(' ');
+  let cit='';
+  if(d.fuente&&d.fuente!=='ninguna'&&(d.citas||d.norm||d.pct)){
+    const parts=[d.citas&&`registra ${d.citas} citas${d.sinauto?' excluidas las autocitas':''}`,d.pct&&`se sitúa en el ${low(d.pct)}`,d.norm&&`alcanza un ${d.norm}`].filter(Boolean);
+    cit=S(`Según ${FN(d.fuente)}${d.fecha?' (consulta '+d.fecha+')':''}, la aportación ${parts.length>1?parts.slice(0,-1).join(', ')+' y '+parts.at(-1):parts[0]}`);
+  }else if(d.fuente==='ninguna')cit=S(`Por su reciente publicación${d.fecha?' (consulta '+d.fecha+')':''}, su recepción se acredita mediante el uso y la adopción`);
+  const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),d.medio&&S('Complementariamente, '+low(d.medio)),S(d.otros)].filter(Boolean).join(' ');
+  const b3=S(d.social);
+  let oa='';
+  if(d.apertura||d.repo||d.licencia){oa=S(`${d.apertura?APER[d.apertura]:'La aportación está depositada'}${d.repo?' en '+low(d.repo):''}${d.licencia?', bajo licencia '+d.licencia:''}`)}
+  const b4=[oa,S(d.datos)].filter(Boolean).join(' ');
+  const ind=[b('1. Contribución al progreso del conocimiento',b1),b('2. Impacto científico',b2),b('3. Impacto social',b3),b('4. Contribución a la ciencia abierta',b4)].filter(Boolean).join('\n\n');
+  return{resumen:d.avance||d.titulo||roles?resumen:'',ind};
+}
+const OTHERDB=[['Web of Science',/\b(web of science|wos|incites|cnci)\b/i],['Scopus',/\b(scopus|scival|fwci|citescore)\b/i],['Dimensions',/\b(dimensions|fcr)\b/i],['OpenAlex',/\bopenalex\b/i],['Dialnet',/\bdialnet\b/i],['Google Académico',/\b(google (scholar|académico)|gs)\b/i]];
+function audit(d,o){
+  const A=[],free=[d.avance,d.origen,d.original,d.metodo,d.contexto,d.uso,d.otros,d.social,d.datos,d.norm,d.pct].join(' ');
+  const add=(s,t)=>A.push([s,t]);
+  const k=classify(d);
+  if(k){add(k.pref?'ok':'warn',`${TIPOS[d.tipo]}: ${k.ord?'ordinaria':'extraordinaria'}${k.pref?', preferente en este campo':', no preferente en este campo (0 en el 10 % de preferente)'}.${!k.ord?' Tope de extraordinarias: '+k.c.max+'.':''}`)}
+  else add('warn','Indique campo y tipología para comprobar si la aportación es preferente.');
+  if(!d.avance)add('bad','Falta el avance que aporta: es lo primero que lee el comité.');
+  if(d.autoria&&d.autoria!=='unica'&&!d.credit.length)add('bad','Coautoría sin roles CRediT: riesgo de −15 % por autoría insuficientemente justificada.');
+  else if(d.credit.length)add('ok','Contribución declarada con taxonomía CRediT.');
+  if(d.fuente&&d.fuente!=='ninguna'){
+    const sel=OTHERDB.find(([n])=>d.fuente.toLowerCase().includes(n.toLowerCase().split(' ')[0]));
+    const others=OTHERDB.filter(([n,r])=>r.test(free)&&n!==(sel&&sel[0])).map(x=>x[0]);
+    if(others.length)add('bad',`Se mencionan otras bases (${others.join(', ')}) además de ${d.fuente}: riesgo de redundancia o incoherencia métrica.`);
+    else add('ok','Métricas de citación de una sola fuente.');
+    if(!d.fecha)add('bad','Falta la fecha de consulta: los datos no son verificables.');
+    if(d.citas&&!d.sinauto)add('warn','Confirme que el recuento excluye las autocitas de la persona solicitante.');
+    if(d.citas&&!d.norm&&!d.pct&&!d.contexto)add('warn','Cita sin contexto: añada percentil, citación normalizada o quién cita y para qué.');
+  }else if(!d.fuente)add('warn','Elija una fuente única de citación o indique que aún no hay citas.');
+  if(/\b(índice|indice)\s*h\b|\bh[- ]?index\b/i.test(free+d.medio))add('bad','El índice h es un indicador de autor: no procede para defender una aportación.');
+  if(/\b(q[1-4]|cuartil|jif|factor de impacto|sjr|citescore)\b/i.test(free+d.medio)&&!(d.pct||d.norm||d.contexto))add('warn','El impacto de la revista solo es complementario: acompáñelo de evidencias de la propia aportación.');
+  if(/\b(colegas|compañer[oa]s|del departamento|más citad[oa] de)\b/i.test(free))add('bad','Evite comparaciones individuales o listas autoelaboradas.');
+  if(d.uso&&!/\bpa[ií]s|pa[ií]ses|ciudad|instituci|universidad/i.test(d.uso))add('warn','El uso necesita contexto: países, ciudades o instituciones desde donde se consulta.');
+  if(!d.social)add('warn','Sin indicios de impacto social: el bloque 3 vale un 10 %.');
+  if(!d.apertura&&!d.repo)add('bad','Falta el depósito con identificador persistente: es requisito de la convocatoria.');
+  else if(['embargo','metadatos'].includes(d.apertura))add('warn','Depósito válido, pero el mero depósito no puntúa en ciencia abierta: destaque datos, preprint o licencia si los hay.');
+  else if(d.apertura)add('ok','Grado de apertura declarado.');
+  if(!d.pid)add('warn','Añada el identificador persistente (DOI, Handle, ARK, SWHID).');
+  const yr=parseInt(d.anio,10),age=new Date().getFullYear()-yr;
+  if(yr&&age<=2&&(d.norm||d.pct))add('warn',`Aportación de ${yr}: la citación normalizada y los percentiles aún fluctúan porque sus universos de comparación no se han cerrado. Adviértalo en el texto o apóyese en uso, lectores y citas en contexto.`);
+  else if(yr&&age<=2&&!d.citas&&!d.uso)add('info',`Aportación de ${yr}: acredite la recepción temprana con indicadores de uso, lectores o menciones.`);
+  if(/openalex/i.test(d.fuente)&&d.citas)add('info','OpenAlex tiene más cobertura en ciencias sociales, humanidades y otras lenguas, pero subestima las citas frente a Web of Science y Scopus: revise el registro y justifique la elección por cobertura.');
+  if(/google/i.test(d.fuente))add('warn','Google Académico no depura: excluya duplicados y citas de documentos no académicos antes de dar la cifra.');
+  if(o.resumen.length>4000||o.ind.length>4000)add('bad','Un campo supera 4.000 caracteres: recorte antes de pegarlo en la aplicación.');
+  if(/\[Completar/.test(o.resumen+o.ind))add('warn','Quedan marcas [Completar] en el texto.');
+  return A;
+}
+function meter(id,txt){const n=txt.length,p=Math.min(100,n/40);$('#c-'+id).textContent=`${n.toLocaleString('es-ES')} / 4.000 caracteres`;$('#m-'+id).classList.toggle('over',n>4000);$('#m-'+id+' i').style.width=p+'%'}
+function update(){
+  const d=read(),o=build(d);
+  $('#o-res').textContent=o.resumen||'Escriba el avance que aporta para empezar.';
+  $('#o-ind').textContent=o.ind||'Los indicios aparecerán aquí, en el orden de los cuatro bloques.';
+  meter('res',o.resumen);meter('ind',o.ind);
+  const k=classify(d);$('#clasif').textContent=k?`${k.ord?'Ordinaria':'Extraordinaria'} · ${k.pref?'preferente':'no preferente'} en ${k.c.n}${!k.ord?' · máximo de extraordinarias: '+k.c.max:''}`:'';
+  const A=audit(d,o);const bad=A.filter(a=>a[0]==='bad').length,warn=A.filter(a=>a[0]==='warn').length;
+  $('#c-aud').textContent=bad||warn?`${bad} a corregir · ${warn} a revisar`:'Sin observaciones';
+  $('#audit').innerHTML=A.sort((a,b)=>'bad warn info ok'.indexOf(a[0])-'bad warn info ok'.indexOf(b[0])).map(([s,t])=>`<li class="${s}">${esc(t)}</li>`).join('');
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+}
+$('#form').addEventListener('input',update);$('#form').addEventListener('change',update);
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#clear').addEventListener('click',()=>{write({rotulos:true});try{localStorage.removeItem(KEY)}catch(e){}});
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const c=CASES[b.dataset.preset];write({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true});$('#form').scrollIntoView({block:'start'})}));
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$('#'+b.dataset.copy).textContent,old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado: pulse Ctrl+C'}setTimeout(()=>b.textContent=old,2200)}));
+
+/* casos */
+$('#case-tabs').innerHTML=Object.entries(CASES).map(([k,c],i)=>`<button class="chip" data-case="${k}" aria-pressed="${i===0}">${c.label}</button>`).join('');
+function drawCase(k){
+  const c=CASES[k],o=build({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true}),cl=classify({campo:c.campo,tipo:c.tipo});
+  $('#case').innerHTML=`<div class="card"><span class="tag navy">${esc(cl.c.n)}</span><span class="tag">${cl.ord?'Ordinaria':'Extraordinaria'} · ${cl.pref?'preferente':'no preferente'}</span><h3>${esc(c.f.titulo)}</h3>
+  <div class="pair"><div class="bad-box"><h4>Versión deficiente</h4><p>${esc(c.bad)}</p><ul style="margin:0;padding-left:20px;font-size:14.5px">${c.flaws.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+  <div class="good-box"><h4>Versión mejorada · breve resumen</h4><div class="txt">${esc(o.resumen)}</div></div></div>
+  <div class="good-box" style="margin-top:14px"><h4>Versión mejorada · indicios (${o.ind.length.toLocaleString('es-ES')} caracteres)</h4><div class="txt">${esc(o.ind)}</div></div>
+  <p style="margin-top:14px"><button class="btn sec" data-load="${k}">Abrir este caso en el generador</button></p></div>`;
+}
+$('#case-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(!b)return;$$('#case-tabs .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawCase(b.dataset.case)});
+$('#case').addEventListener('click',e=>{const b=e.target.closest('[data-load]');if(!b)return;const c=CASES[b.dataset.load];write({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true});location.hash='generador'});
+drawCase('articulo');
+
+/* restaurar borrador */
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(saved)write(saved);else update();
+
+/* navegación activa */
+const secs=$$('main section'),links=$$('#navlinks a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
