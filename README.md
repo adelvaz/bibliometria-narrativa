@@ -25,6 +25,10 @@ Añade la importación de datos desde el DOI de la aportación:
 - **OpenAlex:** afiliaciones y países, lengua, ODS, abstract (como punto de partida, no para copiar), aviso de retractación, citas con exclusión de las autocitas de la persona solicitante, FWCI y percentil normalizado de OpenAlex, citas por año y estado de acceso abierto.
 - **Depósito en repositorio:** copias registradas en OpenAlex y, a petición, en OpenAIRE, que también recoge depósitos embargados o solo de metadatos; extracción del Handle.
 
+- **Revista:** ISSN y enlaces directos a MIAR, SJR y Dialnet para consultar la indexación y las métricas del medio, que no pueden importarse.
+
+El generador ofrece dos modos: formulario simple, sin consultar fuentes externas, y formulario con captura de datos. Los indicadores de citación importados proceden solo de OpenAlex; si la defensa se apoya en otra fuente, hay que consultarla directamente. El acceso de cada copia en repositorio puede corregirse a mano.
+
 Al importar se envía a estos servicios el DOI y el identificador público del autor en OpenAlex. El ORCID se compara en el navegador y el texto del formulario no sale de él. La importación requiere conexión y no funciona en la copia descargada.
 
 También corrige la interpretación del dato de Gusenbauer (2024): mide la captura de referencias bibliográficas, no el recuento de citas recibidas.

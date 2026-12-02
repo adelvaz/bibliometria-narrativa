@@ -121,6 +121,13 @@ summary{cursor:pointer;color:var(--navy-ink);font-weight:600;min-height:32px}
 @media(max-width:760px){.timeline{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--navy-ink)}.tl{padding:0 0 18px 22px}.tl::before{top:4px;left:-11px}}
 .audit li.info::before{content:"i";color:var(--navy-ink)}
 .disclaimer{background:var(--gold-soft);border-bottom:1px solid var(--line);font-size:15px}.disclaimer p{margin:0;padding:14px 0;max-width:none}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:stretch;margin:16px 0 6px}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+.mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--card);margin:0;font-weight:400}
+.mode input{width:18px;height:18px;min-height:0;flex:none;margin-top:3px}
+.mode b{display:block;font-family:var(--serif);font-size:17px;color:var(--navy-ink)}
+.mode:has(input:checked){border-color:var(--navy-ink);box-shadow:inset 0 0 0 1px var(--navy-ink)}
+.acc-sel{width:auto;min-height:32px;padding:3px 6px;font-size:13.5px;margin-top:4px}
 /* importación */
 .imp-panel{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:8px 0 22px}
 .imp-head h3{margin:0 0 4px;font-size:21px;color:var(--navy-ink)}
@@ -351,15 +358,20 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 <section id="generador" class="band">
   <div class="wrap">
     <h2>Generador de resumen e indicios</h2>
-    <p class="lead">Importe los datos de su aportación desde el DOI o rellene los campos a mano. El texto se compone en vivo en el orden exigido por la convocatoria, y la revisión señala lo que un comité podría objetar. El borrador se guarda solo en este navegador.</p>
+    <p class="lead">El texto se compone en vivo en el orden exigido por la convocatoria, y la revisión señala lo que un comité podría objetar. El borrador se guarda solo en este navegador.</p>
+    <div class="modes" role="radiogroup" aria-label="Modo del formulario">
+      <label class="mode"><input type="radio" name="mode" value="simple"><span><b>Formulario simple</b>Rellene a mano lo que quiera, sin consultar fuentes externas.</span></label>
+      <label class="mode"><input type="radio" name="mode" value="avanzado" checked><span><b>Con captura de datos</b>Importe metadatos, autoría, indicadores y depósitos desde el DOI.</span></label>
+      <button class="btn gold clear-all" type="button">Vaciar formulario</button>
+    </div>
     <div class="tools">
       <span class="small" style="align-self:center">Cargar ejemplo:</span>
       <button class="btn sec" data-preset="articulo">Artículo</button><button class="btn sec" data-preset="libro">Monografía</button><button class="btn sec" data-preset="dataset">Dataset y software</button><button class="btn sec" data-preset="informe">Informe técnico</button>
-      <button class="btn gold" id="clear">Vaciar formulario</button>
     </div>
     <div class="imp-panel" id="imp">
       <div class="imp-head">
         <h3>Importar desde DOI</h3>
+        <p class="note" style="margin:8px 0">Los indicadores de citación que se importan proceden solo de OpenAlex. Si su defensa se apoya en otra fuente (Web of Science, Scopus, Dialnet Métricas, Google Académico…), consulte esa fuente directamente y sustituya las cifras. La elección depende del campo de evaluación, del tipo de aportación y de la fuente que mejor retrate su recepción.</p>
         <p class="small">Consulta Crossref y OpenAlex y, si lo pide, OpenAIRE. Se envía el DOI y el identificador público del autor en OpenAlex; el ORCID se compara en su navegador y lo que escribe no sale de él. Solo funciona en la versión web con conexión.</p>
       </div>
       <form id="imp-form" class="imp-row" autocomplete="off">
@@ -429,7 +441,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
           <div class="f"><label for="repo">Repositorio y enlace</label><input id="repo" placeholder="el repositorio institucional (Handle …)"></div>
           <div class="f"><label for="datos">Datos, código y otros indicios <span class="hint">FAIR, licencia OSI, reutilización, preregistro, ciencia ciudadana</span></label><textarea id="datos" style="min-height:60px"></textarea></div>
         </fieldset>
-        <label class="inline"><input type="checkbox" id="rotulos" checked> Incluir los rótulos de los cuatro bloques en el texto</label>
+        <div class="imp-actions" style="justify-content:space-between"><label class="inline"><input type="checkbox" id="rotulos" checked> Incluir los rótulos de los cuatro bloques en el texto</label><button class="btn gold clear-all" type="button">Vaciar formulario</button></div>
       </form>
 
       <div class="out">
@@ -790,7 +802,9 @@ function update(){
 }
 $('#form').addEventListener('input',update);$('#form').addEventListener('change',update);
 $('#form').addEventListener('submit',e=>e.preventDefault());
-$('#clear').addEventListener('click',()=>{write({rotulos:true});try{localStorage.removeItem(KEY)}catch(e){}});
+function clearAll(){write({rotulos:true});$$('.imported').forEach(e=>{e.classList.remove('imported');e.removeAttribute('title')});try{localStorage.removeItem(KEY)}catch(e){}
+  if(window.IMP){for(const k in IMP)delete IMP[k]}const o=document.getElementById('imp-out');if(o){o.innerHTML='';$('#imp-status').textContent='';$('#imp-doi').value=''}}
+$$('.clear-all').forEach(b=>b.addEventListener('click',clearAll));
 $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const c=CASES[b.dataset.preset];write({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true});$('#form').scrollIntoView({block:'start'})}));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$('#'+b.dataset.copy).textContent,old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado: pulse Ctrl+C'}setTimeout(()=>b.textContent=old,2200)}));
 
@@ -809,7 +823,7 @@ $('#case').addEventListener('click',e=>{const b=e.target.closest('[data-load]');
 drawCase('articulo');
 
 /* ---------- Importación desde DOI (v2.0) ---------- */
-const IMP={};
+const IMP=window.IMP={};
 const ODS=['Fin de la pobreza','Hambre cero','Salud y bienestar','Educación de calidad','Igualdad de género','Agua limpia y saneamiento','Energía asequible y no contaminante','Trabajo decente y crecimiento económico','Industria, innovación e infraestructura','Reducción de las desigualdades','Ciudades y comunidades sostenibles','Producción y consumo responsables','Acción por el clima','Vida submarina','Vida de ecosistemas terrestres','Paz, justicia e instituciones sólidas','Alianzas para lograr los objetivos'];
 const LANG={es:'Español',en:'Inglés',ca:'Catalán',gl:'Gallego',eu:'Euskera',fr:'Francés',pt:'Portugués',it:'Italiano',de:'Alemán'};
 let REG;try{REG=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){REG={of:c=>c}}
@@ -882,6 +896,9 @@ function accessOf(label,code,until){
   if(/CLOSED/.test(l))return{k:'closed',t:'sin acceso abierto (embargado o cerrado)'};
   return{k:'unknown',t:'acceso no indicado'};
 }
+const ACCOPT=[['open','Acceso abierto'],['emb','Embargado'],['closed','Restringido o cerrado'],['meta','Solo metadatos'],['unknown','Acceso no indicado']];
+const accSel=a=>a.k==='closed'&&/embarg/i.test(a.t)?'emb':a.k;
+const ACCMAP={open:{k:'open',t:'abierto'},emb:{k:'closed',t:'embargado'},closed:{k:'closed',t:'acceso restringido'},meta:{k:'meta',t:'solo metadatos'},unknown:{k:'unknown',t:'acceso no indicado'}};
 const lkey=x=>(x.handle||x.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'').toLowerCase();
 function locations(){
   const o=IMP.oa||{};const L=[];const venue=(meta().venue||'').toLowerCase();
@@ -910,7 +927,8 @@ function renderImport(){
   const m=meta(),o=IMP.oa||{},A=IMP.authors,n=A.length,me=A[IMP.me];
   const countries=[...new Set(A.flatMap(a=>a.countries))];
   const cby=(o.counts_by_year||[]).slice().sort((a,b)=>a.year-b.year).slice(-8);const mx=Math.max(1,...cby.map(x=>x.cited_by_count));
-  const pct=o.citation_normalized_percentile?.value;const L=locations();const oas=oaState(L);const rl=related();
+  const src=o.primary_location?.source||{};const issns=[...new Set([...((IMP.cr&&IMP.cr.ISSN)||[]),...(src.issn||[]),src.issn_l].filter(Boolean))];
+  const pct=o.citation_normalized_percentile?.value;const L=IMP.L=locations();const oas=oaState(L);const rl=related();
   const age=m.year?new Date().getFullYear()-m.year:99;
   $('#imp-out').innerHTML=`${m.retracted?'<div class="alert">Este trabajo figura como retractado. La CNEAI considera la retractación una mala práctica de publicación y excluye la aportación de la evaluación.</div>':''}
   <div class="imp-grid">
@@ -933,11 +951,14 @@ function renderImport(){
     <button class="btn sec" data-apply="ind">Aplicar al formulario</button>`:'<p class="small">OpenAlex no tiene este DOI.</p>'}</section>
    <section class="imp-card"><h4>Acceso abierto y depósito</h4><dl><div><dt>Estado:</dt> <dd>${esc(OAST[oas.st]||oas.st||'—')}${oas.license?' · '+esc(oas.license):''}</dd></div></dl>
     ${oas.journal?`<p class="small" style="margin:6px 0 0">Publicada en abierto en la propia revista${oas.license?' con licencia '+esc(oas.license):''}.</p>`:''}
-    ${L.length?`<p class="small" style="margin:8px 0 2px">Copias en repositorios: marque todas las que quiera citar.</p><ul class="alist">${L.map((x,i)=>`<li><input type="checkbox" name="imp-loc" value="${i}" checked aria-label="Citar ${esc(x.repo)}"><span><strong>${esc(x.repo)}</strong>${x.handle?' · Handle '+esc(x.handle):''}<br><span class="hint">${esc([VERS[x.version]||x.version,x.acc.t,lic(x.license),'vía '+x.from].filter(Boolean).join(' · '))}</span><br><a href="${esc(x.url)}">${esc(x.url)}</a></span></li>`).join('')}</ul>`:'<p class="small">OpenAlex no registra copias en repositorios. Compruébelo en OpenAIRE, que también recoge depósitos embargados o solo de metadatos.</p>'}
+    ${L.length?`<p class="small" style="margin:8px 0 2px">Copias en repositorios: marque todas las que quiera citar.</p><ul class="alist">${L.map((x,i)=>`<li><input type="checkbox" name="imp-loc" value="${i}" checked aria-label="Citar ${esc(x.repo)}"><span><strong>${esc(x.repo)}</strong>${x.handle?' · Handle '+esc(x.handle):''}<br><span class="hint">${esc([VERS[x.version]||x.version,lic(x.license),'vía '+x.from].filter(Boolean).join(' · '))}</span><br><select class="acc-sel" data-acc="${i}" aria-label="Acceso de esta copia">${ACCOPT.map(([k,t])=>`<option value="${k}" ${accSel(x.acc)===k?'selected':''}>${t}</option>`).join('')}</select><br><a href="${esc(x.url)}">${esc(x.url)}</a></span></li>`).join('')}</ul>`:'<p class="small">OpenAlex no registra copias en repositorios. Compruébelo en OpenAIRE, que también recoge depósitos embargados o solo de metadatos.</p>'}
     ${rl.preprints.length||rl.data.length?`<p class="small" style="margin:8px 0 0">${rl.preprints.length?'Preprint enlazado: '+rl.preprints.map(esc).join(', ')+'. ':''}${rl.data.length?'Datos o materiales vinculados: '+rl.data.map(esc).join(', ')+'.':''}</p>`:''}
     <div class="imp-actions"><button class="btn sec" data-openaire="1">Comprobar en OpenAIRE</button><a class="small" href="https://www.base-search.net/Search/Results?lookfor=${encodeURIComponent(IMP.doi)}">Buscar en BASE</a><a class="small" href="https://explore.openaire.eu/search/find?fv0=${encodeURIComponent(IMP.doi)}&f0=q">Ver en OpenAIRE Explore</a></div>
     <p class="small" id="oaire-st" style="margin:6px 0 0"></p>
     <button class="btn sec" data-apply="oa">Aplicar al formulario</button></section>
+   ${issns.length?`<section class="imp-card"><h4>Revista: indexación y métricas</h4><dl><div><dt>Revista:</dt> <dd>${esc(m.venue||'—')}</dd></div><div><dt>ISSN:</dt> <dd>${esc(issns.join(', '))}</dd></div>${src.is_in_doaj?'<div><dt>DOAJ:</dt> <dd>incluida</dd></div>':''}</dl>
+    <p class="small" style="margin:8px 0">MIAR, SJR y Dialnet Métricas no permiten consultar sus datos desde otra web: ábralos con estos enlaces y anote el dato del año de publicación (${esc(m.year||'—')}). Son indicadores del medio de difusión: complementarios, nunca sustitutos de los de la aportación.</p>
+    <div class="imp-actions"><a class="small" href="https://miar.ub.edu/issn/${esc(issns[0])}">MIAR</a><a class="small" href="https://www.scimagojr.com/journalsearch.php?q=${esc(issns[0])}">SJR (Scimago)</a><a class="small" href="https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO=${encodeURIComponent(m.title||IMP.doi)}">Dialnet</a></div></section>`:''}
   </div>
   ${m.abs?`<details class="imp-card" style="margin-top:14px"><summary>Resumen de la obra (abstract), como punto de partida</summary><p class="small" style="margin:8px 0">Úselo para inspirarse al redactar el avance y la originalidad, no para copiarlo: el «Breve resumen» de la convocatoria no es el abstract, sino una explicación con sus palabras de la contribución y de su papel en ella.</p><div class="abs">${esc(m.abs)}</div></details>`:'<p class="small" style="margin-top:12px">No hay abstract disponible en Crossref ni en OpenAlex para esta obra.</p>'}
   <div class="imp-actions"><label class="inline"><input type="checkbox" id="imp-over"> Sustituir los campos que ya tienen texto</label><button class="btn" data-apply="all">Aplicar todo</button><span class="small" id="imp-applied"></span></div>`;
@@ -974,7 +995,7 @@ function applyBlock(k){
     if(o2.primary_location?.source?.is_in_doaj)c+=setF('medio','La revista está incluida en DOAJ.',over,'OpenAlex');
   }
   if(k==='oa'||k==='all'){
-    const L=locations();const sel=[...document.querySelectorAll('input[name=imp-loc]:checked')].map(i=>L[+i.value]).filter(Boolean);
+    const L=IMP.L||locations();const sel=[...document.querySelectorAll('input[name=imp-loc]:checked')].map(i=>L[+i.value]).filter(Boolean);
     const s=oaState(sel);if(s.ap)c+=setF('apertura',s.ap,over,'OpenAlex');if(s.license)c+=setF('licencia',s.license,over,'OpenAlex');
     if(sel.length)c+=setF('repo',yjoin(sel.map(x=>`${x.repo} (${[VERS[x.version]||'',x.acc.k==='open'?'':x.acc.t,x.handle?'Handle '+x.handle:x.url].filter(Boolean).join(', ')})`)),over,sel[0].from);
     const rl=related();const dd=[rl.preprints.length?`El preprint está disponible en abierto (${rl.preprints.join(', ')}).`:'',rl.data.length?`Los datos o materiales vinculados están disponibles en abierto (${rl.data.join(', ')}).`:''].filter(Boolean).join(' ');
@@ -998,7 +1019,11 @@ async function checkOpenAire(){
     renderImport();$('#oaire-st').textContent=msg;
   }catch(e){st.textContent=e.status?`OpenAIRE respondió con un error (${e.status}). Pruebe más tarde o use los enlaces.`:'No se pudo conectar con OpenAIRE. Use los enlaces para comprobarlo.'}
 }
+function setMode(m){$('#imp').hidden=m==='simple';try{localStorage.setItem('bn-mode',m)}catch(e){}}
+$$('input[name=mode]').forEach(r=>r.addEventListener('change',()=>setMode(r.value)));
+try{const m=localStorage.getItem('bn-mode');if(m){const r=document.querySelector(`input[name=mode][value=${m}]`);if(r){r.checked=true;setMode(m)}}}catch(e){}
 $('#imp-form').addEventListener('submit',runImport);
+$('#imp-out').addEventListener('change',e=>{const s2=e.target.closest('[data-acc]');if(s2&&IMP.L){IMP.L[+s2.dataset.acc].acc=ACCMAP[s2.value]}});
 $('#imp-out').addEventListener('click',e=>{const a=e.target.closest('[data-apply]');if(a){applyBlock(a.dataset.apply);return}if(e.target.closest('[data-openaire]'))checkOpenAire()});
 $('#form').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('imported')});
 try{$('#imp-orcid').value=localStorage.getItem('bn-orcid')||''}catch(e){}
