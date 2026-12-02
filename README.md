@@ -15,6 +15,20 @@ Guía y generador para redactar los indicios de relevancia e impacto de las apor
 - **Errores frecuentes y casos comentados**, con datos simulados.
 - **Generador.** Compone el «Breve resumen» y los «Indicios de calidad e impacto» en el orden exigido por la convocatoria, con contador de caracteres y revisión automática de problemas habituales. Los borradores se guardan solo en el navegador de cada persona.
 
+## Versión 2.0 (en pruebas)
+
+**Acceso:** https://adelvaz.github.io/bibliometria-narrativa/v2/
+
+Añade la importación de datos desde el DOI de la aportación:
+
+- **Crossref:** título, medio, año, tipo documental, autores en orden de firma y financiación.
+- **OpenAlex:** afiliaciones y países, lengua, ODS, abstract (como punto de partida, no para copiar), aviso de retractación, citas con exclusión de las autocitas de la persona solicitante, FWCI y percentil normalizado de OpenAlex, citas por año y estado de acceso abierto.
+- **Depósito en repositorio:** copias registradas en OpenAlex y, a petición, en OpenAIRE, que también recoge depósitos embargados o solo de metadatos; extracción del Handle.
+
+Al importar se envía a estos servicios el DOI y el identificador público del autor en OpenAlex. El ORCID se compara en el navegador y el texto del formulario no sale de él. La importación requiere conexión y no funciona en la copia descargada.
+
+También corrige la interpretación del dato de Gusenbauer (2024): mide la captura de referencias bibliográficas, no el recuento de citas recibidas.
+
 ## Uso local
 
 La aplicación es un único archivo HTML sin dependencias de servidor. Basta con descargar `index.html` y abrirlo en un navegador. Sin conexión, la página funciona igual con las tipografías del sistema.
