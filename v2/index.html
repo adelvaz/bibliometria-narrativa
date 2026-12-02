@@ -367,7 +367,6 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
         <div class="f"><label for="imp-orcid">Su ORCID <span class="hint">opcional</span></label><input id="imp-orcid" placeholder="0000-0000-0000-0000"></div>
         <div class="f imp-go"><button class="btn" type="submit" id="imp-btn">Consultar</button></div>
       </form>
-      <details class="small" style="margin:-4px 0 10px"><summary>Clave de API de OpenAlex (opcional)</summary><div class="f" style="max-width:420px;margin-top:6px"><label for="imp-key">Clave personal</label><input id="imp-key" placeholder="Solo si la necesita: se guarda en este navegador"></div></details>
       <p class="small" id="imp-status" role="status" aria-live="polite"></p>
       <div id="imp-out"></div>
     </div>
@@ -692,7 +691,7 @@ const IDS=['titulo','pid','anio','lengua','campo','tipo','avance','origen','auto
 const KEY='bn-generador-v3';
 function read(){const d={};IDS.forEach(i=>d[i]=$('#'+i).value.trim());d.sinauto=$('#sinauto').checked;d.rotulos=$('#rotulos').checked;d.credit=$$('#credit input:checked').map(c=>c.value);return d}
 function write(d){IDS.forEach(i=>$('#'+i).value=d[i]||'');$('#sinauto').checked=!!d.sinauto;if('rotulos' in d)$('#rotulos').checked=d.rotulos;$$('#credit input').forEach(c=>c.checked=(d.credit||[]).includes(c.value));update()}
-const S=t=>{t=(t||'').trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return/[.!?…)]$/.test(t)?t:t+'.'};
+const S=t=>{t=(t||'').trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return/[.!?…]$/.test(t)?t:t+'.'};
 const low=t=>t?t[0].toLowerCase()+t.slice(1):t;
 function classify(d){
   const c=CAMPOS.find(x=>x.id===d.campo);if(!c||!d.tipo)return null;
@@ -701,7 +700,7 @@ function classify(d){
   const pref=!!c.any||c.p.includes(d.tipo)||(c.id.startsWith('6.')&&c.x.includes(d.tipo));
   return{c,ord,pref};
 }
-const APER={final:'La versión final puede leerse íntegramente en abierto',diamante:'La aportación se publicó en un medio de acceso abierto diamante y está depositada',aam:'La versión aceptada puede leerse íntegramente en abierto',preprint:'El preprint puede leerse en abierto',embargo:'La aportación está depositada bajo embargo editorial',metadatos:'Los metadatos de la aportación están depositados'};
+const APER={final:'La versión final puede leerse íntegramente en abierto',diamante:'La aportación se publicó en un medio de acceso abierto diamante',aam:'La versión aceptada puede leerse íntegramente en abierto',preprint:'El preprint puede leerse en abierto',embargo:'La aportación está depositada bajo embargo editorial',metadatos:'Los metadatos de la aportación están depositados'};
 const FN=f=>f.split(' / ')[0].replace(' (depurado)','');
 function build(d){
   const R=d.rotulos;
@@ -732,7 +731,9 @@ function build(d){
   const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),d.medio&&S('Complementariamente, '+low(d.medio)),S(d.otros)].filter(Boolean).join(' ');
   const b3=S(d.social);
   let oa='';
-  if(d.apertura||d.repo||d.licencia){oa=S(`${d.apertura?APER[d.apertura]:'La aportación está depositada'}${d.repo?' en '+(/^(el|la|los|las) /i.test(d.repo)?low(d.repo):d.repo):''}${d.licencia?', bajo licencia '+d.licencia:''}`)}
+  const rp=d.repo?(/^(el|la|los|las) /i.test(d.repo)?low(d.repo):d.repo):'',lc=d.licencia?', bajo licencia '+d.licencia:'';
+  if(['final','diamante'].includes(d.apertura))oa=S(APER[d.apertura]+lc)+(rp?' '+S('Además, está depositada en '+rp):'');
+  else if(d.apertura||rp||d.licencia)oa=S(`${d.apertura?APER[d.apertura]:'La aportación está depositada'}${rp?' en '+rp:''}${lc}`);
   const b4=[oa,S(d.datos)].filter(Boolean).join(' ');
   const ind=[b('1. Contribución al progreso del conocimiento',b1),b('2. Impacto científico',b2),b('3. Impacto social',b3),b('4. Contribución a la ciencia abierta',b4)].filter(Boolean).join('\n\n');
   return{resumen:d.avance||d.titulo||roles?resumen:'',ind};
@@ -817,7 +818,7 @@ const normDoi=d=>(d||'').trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').rep
 const normOrcid=o=>((o||'').match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/i)||[''])[0].toUpperCase();
 const short=id=>(id||'').split('/').pop();
 const num=(x,d=2)=>Number(x).toFixed(d).replace('.',',');
-function oaKey(){const k=$('#imp-key').value.trim();try{localStorage.setItem('bn-oakey',k)}catch(e){}return k?`&api_key=${encodeURIComponent(k)}`:''}
+function oaKey(){return ''}
 async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()}
 function absText(inv){if(!inv)return'';const w=[];for(const[k,ps]of Object.entries(inv))for(const p of ps)w[p]=k;return w.filter(x=>x!==undefined).join(' ')}
 function stripJats(t){return(t||'').replace(/<jats:title>.*?<\/jats:title>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
@@ -872,25 +873,44 @@ function meta(){
   const retracted=!!o.is_retracted||!!(c['update-to']||[]).some(u=>/retraction/i.test(u.type||''));
   return{title,venue,year,type,lang,funders,abs,sdg,retracted,crType:c.type||o.type||''};
 }
+function accessOf(label,code,until){
+  const l=(label||'').toUpperCase(),c=(code||'').toLowerCase();
+  if(/OPEN/.test(l)||c==='c_abf2')return{k:'open',t:'abierto'};
+  if(/EMBARGO/.test(l)||c==='c_f1cf')return{k:'closed',t:'embargado'+(until?' hasta '+until:'')};
+  if(/RESTRICTED/.test(l)||c==='c_16ec')return{k:'closed',t:'acceso restringido'};
+  if(/METADATA/.test(l)||c==='c_14cb')return{k:'meta',t:'solo metadatos'};
+  if(/CLOSED/.test(l))return{k:'closed',t:'sin acceso abierto (embargado o cerrado)'};
+  return{k:'unknown',t:'acceso no indicado'};
+}
+const lkey=x=>(x.handle||x.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'').toLowerCase();
 function locations(){
-  const o=IMP.oa||{};const L=[];
-  (o.locations||[]).forEach(l=>{const src=l.source||{};const url=l.landing_page_url||l.pdf_url||'';if(src.type==='repository'||handleOf(url))L.push({repo:src.display_name||'Repositorio',url,handle:handleOf(url)||handleOf(l.pdf_url),version:l.version||'',access:l.is_oa?'Abierto':'Sin acceso abierto',license:l.license||'',from:'OpenAlex'})});
-  (IMP.openaire||[]).forEach(x=>{if(!L.some(y=>y.url===x.url))L.push(x)});
+  const o=IMP.oa||{};const L=[];const venue=(meta().venue||'').toLowerCase();
+  (o.locations||[]).forEach(l=>{const src=l.source||{};const url=l.landing_page_url||l.pdf_url||'';const h=handleOf(url)||handleOf(l.pdf_url);
+    if(src.type==='repository'||h)L.push({repo:src.display_name||'Repositorio',url,handle:h,version:l.version||'',acc:l.is_oa?{k:'open',t:'abierto'}:{k:'closed',t:'sin acceso abierto (embargado o restringido)'},license:l.license||'',from:'OpenAlex'})});
+  (IMP.openaire||[]).forEach(x=>{const k=lkey(x);const y=L.find(z=>lkey(z)===k);if(!y)L.push(x);else if(y.acc.k!=='open'&&x.acc.k!=='unknown')y.acc=x.acc});
   return L;
+}
+function related(){
+  const rel=(IMP.cr&&IMP.cr.relation)||{};const ids=t=>(rel[t]||[]).map(r=>r.id).filter(Boolean);
+  return{preprints:ids('has-preprint'),data:[...ids('is-supplemented-by'),...ids('has-related-material'),...ids('is-related-material')]};
 }
 const OAST={gold:'oro',green:'verde',hybrid:'híbrido',bronze:'bronce',diamond:'diamante',closed:'cerrado'};
 const VERS={publishedVersion:'versión publicada',acceptedVersion:'versión aceptada',submittedVersion:'preprint'};
 const lic=l=>!l?'':/^cc-/i.test(l)?'CC '+l.slice(3).toUpperCase():l==='public-domain'?'Dominio público':l==='other-oa'?'Otra licencia abierta':l;
-function oaState(){
-  const o=IMP.oa||{};const st=o.open_access?.oa_status||'';const b=o.best_oa_location||{};
-  let ap='';if(st==='diamond')ap='diamante';else if(b.version==='acceptedVersion')ap='aam';else if(b.version==='submittedVersion')ap='preprint';else if(o.open_access?.is_oa)ap='final';
-  return{st,ap,license:lic(b.license)};
+function oaState(sel){
+  const o=IMP.oa||{};const st=o.open_access?.oa_status||'';const b=o.best_oa_location||{};const pl=o.primary_location||{};
+  const journal=['diamond','gold','hybrid','bronze'].includes(st);
+  let ap='';if(st==='diamond')ap='diamante';else if(journal)ap='final';
+  else{const op=(sel||[]).filter(x=>x.acc.k==='open');const v=op.map(x=>x.version);
+    if(v.includes('publishedVersion'))ap='final';else if(v.includes('acceptedVersion')||op.length)ap='aam';else if(v.includes('submittedVersion'))ap='preprint';
+    else if((sel||[]).some(x=>x.acc.k==='closed'))ap='embargo';else if((sel||[]).some(x=>x.acc.k==='meta'))ap='metadatos';}
+  return{st,ap,journal,license:lic(journal?(pl.license||b.license):b.license)};
 }
 function renderImport(){
   const m=meta(),o=IMP.oa||{},A=IMP.authors,n=A.length,me=A[IMP.me];
   const countries=[...new Set(A.flatMap(a=>a.countries))];
   const cby=(o.counts_by_year||[]).slice().sort((a,b)=>a.year-b.year).slice(-8);const mx=Math.max(1,...cby.map(x=>x.cited_by_count));
-  const pct=o.citation_normalized_percentile?.value;const L=locations();const oas=oaState();
+  const pct=o.citation_normalized_percentile?.value;const L=locations();const oas=oaState(L);const rl=related();
   const age=m.year?new Date().getFullYear()-m.year:99;
   $('#imp-out').innerHTML=`${m.retracted?'<div class="alert">Este trabajo figura como retractado. La CNEAI considera la retractación una mala práctica de publicación y excluye la aportación de la evaluación.</div>':''}
   <div class="imp-grid">
@@ -912,7 +932,9 @@ function renderImport(){
     <p class="small" style="margin:8px 0 0">OpenAlex enlaza menos referencias que las bases comerciales: su recuento suele ser más conservador. Si aplica estos datos, OpenAlex pasa a ser su fuente única.</p>
     <button class="btn sec" data-apply="ind">Aplicar al formulario</button>`:'<p class="small">OpenAlex no tiene este DOI.</p>'}</section>
    <section class="imp-card"><h4>Acceso abierto y depósito</h4><dl><div><dt>Estado:</dt> <dd>${esc(OAST[oas.st]||oas.st||'—')}${oas.license?' · '+esc(oas.license):''}</dd></div></dl>
-    ${L.length?`<ul class="alist" style="margin-top:8px">${L.map((x,i)=>`<li><input type="radio" name="imp-loc" value="${i}" ${i===0?'checked':''} aria-label="Usar ${esc(x.repo)}"><span><strong>${esc(x.repo)}</strong>${x.handle?' · Handle '+esc(x.handle):''}<br><span class="hint">${esc([VERS[x.version]||x.version,x.access,lic(x.license),'vía '+x.from].filter(Boolean).join(' · '))}</span><br><a href="${esc(x.url)}">${esc(x.url)}</a></span></li>`).join('')}</ul>`:'<p class="small">OpenAlex no registra copias en repositorios. Compruébelo en OpenAIRE, que también recoge depósitos embargados o solo de metadatos.</p>'}
+    ${oas.journal?`<p class="small" style="margin:6px 0 0">Publicada en abierto en la propia revista${oas.license?' con licencia '+esc(oas.license):''}.</p>`:''}
+    ${L.length?`<p class="small" style="margin:8px 0 2px">Copias en repositorios: marque todas las que quiera citar.</p><ul class="alist">${L.map((x,i)=>`<li><input type="checkbox" name="imp-loc" value="${i}" checked aria-label="Citar ${esc(x.repo)}"><span><strong>${esc(x.repo)}</strong>${x.handle?' · Handle '+esc(x.handle):''}<br><span class="hint">${esc([VERS[x.version]||x.version,x.acc.t,lic(x.license),'vía '+x.from].filter(Boolean).join(' · '))}</span><br><a href="${esc(x.url)}">${esc(x.url)}</a></span></li>`).join('')}</ul>`:'<p class="small">OpenAlex no registra copias en repositorios. Compruébelo en OpenAIRE, que también recoge depósitos embargados o solo de metadatos.</p>'}
+    ${rl.preprints.length||rl.data.length?`<p class="small" style="margin:8px 0 0">${rl.preprints.length?'Preprint enlazado: '+rl.preprints.map(esc).join(', ')+'. ':''}${rl.data.length?'Datos o materiales vinculados: '+rl.data.map(esc).join(', ')+'.':''}</p>`:''}
     <div class="imp-actions"><button class="btn sec" data-openaire="1">Comprobar en OpenAIRE</button><a class="small" href="https://www.base-search.net/Search/Results?lookfor=${encodeURIComponent(IMP.doi)}">Buscar en BASE</a><a class="small" href="https://explore.openaire.eu/search/find?fv0=${encodeURIComponent(IMP.doi)}&f0=q">Ver en OpenAIRE Explore</a></div>
     <p class="small" id="oaire-st" style="margin:6px 0 0"></p>
     <button class="btn sec" data-apply="oa">Aplicar al formulario</button></section>
@@ -952,9 +974,11 @@ function applyBlock(k){
     if(o2.primary_location?.source?.is_in_doaj)c+=setF('medio','La revista está incluida en DOAJ.',over,'OpenAlex');
   }
   if(k==='oa'||k==='all'){
-    const s=oaState();if(s.ap)c+=setF('apertura',s.ap,over,'OpenAlex');if(s.license)c+=setF('licencia',s.license,over,'OpenAlex');
-    const L=locations();const sel=document.querySelector('input[name=imp-loc]:checked');const x=L[sel?+sel.value:0];
-    if(x)c+=setF('repo',`${x.repo}${x.handle?' (Handle '+x.handle+')':' ('+x.url+')'}`,over,x.from);
+    const L=locations();const sel=[...document.querySelectorAll('input[name=imp-loc]:checked')].map(i=>L[+i.value]).filter(Boolean);
+    const s=oaState(sel);if(s.ap)c+=setF('apertura',s.ap,over,'OpenAlex');if(s.license)c+=setF('licencia',s.license,over,'OpenAlex');
+    if(sel.length)c+=setF('repo',yjoin(sel.map(x=>`${x.repo} (${[VERS[x.version]||'',x.acc.k==='open'?'':x.acc.t,x.handle?'Handle '+x.handle:x.url].filter(Boolean).join(', ')})`)),over,sel[0].from);
+    const rl=related();const dd=[rl.preprints.length?`El preprint está disponible en abierto (${rl.preprints.join(', ')}).`:'',rl.data.length?`Los datos o materiales vinculados están disponibles en abierto (${rl.data.join(', ')}).`:''].filter(Boolean).join(' ');
+    if(dd)c+=setF('datos',dd,over,'Crossref');
   }
   update();$('#imp-applied').textContent=c?`${c} campo${c===1?'':'s'} rellenado${c===1?'':'s'}, marcados en el formulario.`:'Ningún campo cambiado: ya tenían texto. Marque «Sustituir» si quiere reemplazarlos.';
 }
@@ -965,9 +989,9 @@ async function checkOpenAire(){
     const res=j.results||j.response?.results||[];const out=[];
     res.forEach(r=>(r.instances||r.instance||[]).forEach(ins=>{
       const host=ins.hostedBy||ins.hostedby||{};const name=host.value||host.name||'';
-      const urls=ins.urls||ins.url||[];const acc=(ins.accessRight||ins.accessright||{}).label||'';
+      const urls=ins.urls||ins.url||[];const ar=ins.accessRight||ins.accessright||{};const acc=accessOf(ar.label,ar.code,ins.embargoEndDate||r.embargoEndDate);
       const venue=(meta().venue||'').toLowerCase();
-      urls.forEach(u=>{const h=handleOf(u);if(!/doi\.org\//i.test(u)&&(h||name.toLowerCase()!==venue))out.push({repo:name||'Repositorio',url:u,handle:h,version:ins.type||'',access:acc,license:ins.license||'',from:'OpenAIRE'})});
+      urls.forEach(u=>{const h=handleOf(u);if(!/doi\.org\//i.test(u)&&(h||name.toLowerCase()!==venue))out.push({repo:name||'Repositorio',url:u,handle:h,version:/preprint/i.test(ins.type||'')?'submittedVersion':'',acc,license:ins.license||'',from:'OpenAIRE'})});
     }));
     IMP.openaire=out;
     const msg=out.length?`OpenAIRE registra ${out.length} copia${out.length===1?'':'s'} en repositorio.`:'OpenAIRE no registra copias en repositorio para este DOI. La ausencia no prueba que no exista el depósito: compruébelo en su repositorio o en BASE.';
@@ -977,7 +1001,7 @@ async function checkOpenAire(){
 $('#imp-form').addEventListener('submit',runImport);
 $('#imp-out').addEventListener('click',e=>{const a=e.target.closest('[data-apply]');if(a){applyBlock(a.dataset.apply);return}if(e.target.closest('[data-openaire]'))checkOpenAire()});
 $('#form').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('imported')});
-try{$('#imp-orcid').value=localStorage.getItem('bn-orcid')||'';$('#imp-key').value=localStorage.getItem('bn-oakey')||''}catch(e){}
+try{$('#imp-orcid').value=localStorage.getItem('bn-orcid')||''}catch(e){}
 
 /* restaurar borrador */
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
