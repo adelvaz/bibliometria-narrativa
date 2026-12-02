@@ -25,8 +25,8 @@ Añade la importación de datos desde el DOI de la aportación:
 - **OpenAlex:** afiliaciones y países, lengua, ODS, abstract (como punto de partida, no para copiar), aviso de retractación, citas con exclusión de las autocitas de la persona solicitante, FWCI y percentil normalizado de OpenAlex, citas por año y estado de acceso abierto.
 - **Depósito en repositorio:** copias registradas en OpenAlex y, a petición, en OpenAIRE, que también recoge depósitos embargados o solo de metadatos; extracción del Handle.
 
-- **Fuentes alternativas de citas:** Dimensions (Metrics API, uso no comercial; citas, FCR y RCR), Crossref Cited-by (el recuento que muestran muchas revistas en su web) y OpenCitations. La fuente elegida en el desplegable del formulario determina las cifras que pasan a la narrativa.
-- **Altmetric** (recuentos públicos): menciones en políticas públicas, patentes, noticias y Wikipedia, y lectores en Mendeley.
+- **Fuentes alternativas de citas:** Dimensions (Metrics API, uso no comercial; citas, FCR y RCR) y OpenCitations. La fuente elegida en el desplegable del formulario determina las cifras que pasan a la narrativa.
+- **Altmetric** (recuentos públicos): menciones en políticas públicas, patentes, noticias y Wikipedia, y lectores en Mendeley. Si su API no responde, se muestra su insignia oficial.
 - **Análisis cualitativo de las citas:** países, instituciones, disciplinas y revistas que citan (OpenAlex) y función de la cita, citas influyentes y fragmentos de contexto (Semantic Scholar).
 - **Enlaces de búsqueda** por DOI o título en Scopus, Web of Science, Dimensions, The Lens, Dialnet y Google Académico.
 - **Revista:** ISSN y enlaces directos a MIAR, SJR, JCR y Dialnet Métricas para consultar la indexación y las métricas del medio, que no pueden importarse.
