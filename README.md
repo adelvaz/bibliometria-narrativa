@@ -26,14 +26,14 @@ Añade la importación de datos desde el DOI de la aportación:
 - **Depósito en repositorio:** copias registradas en OpenAlex y, a petición, en OpenAIRE, que también recoge depósitos embargados o solo de metadatos; extracción del Handle.
 
 - **Fuentes alternativas de citas:** Dimensions (Metrics API, uso no comercial; citas, FCR y RCR) y OpenCitations. La fuente elegida en el desplegable del formulario determina las cifras que pasan a la narrativa.
-- **Altmetric** (recuentos públicos): menciones en políticas públicas, patentes, noticias y Wikipedia, y lectores en Mendeley. Si su API no responde, se muestra su insignia oficial.
+- **Altmetric:** su API exige clave desde noviembre de 2025, así que se muestra su insignia oficial con el desglose de menciones (políticas, patentes, noticias, Wikipedia, lectores) para trasladarlo a mano.
 - **Análisis cualitativo de las citas:** países, instituciones, disciplinas y revistas que citan (OpenAlex) y función de la cita, citas influyentes y fragmentos de contexto (Semantic Scholar).
 - **Enlaces de búsqueda** por DOI o título en Scopus, Web of Science, Dimensions, The Lens, Dialnet y Google Académico.
 - **Revista:** ISSN y enlaces directos a MIAR, SJR, JCR y Dialnet Métricas para consultar la indexación y las métricas del medio, que no pueden importarse.
 
 El generador ofrece dos modos: formulario simple, sin consultar fuentes externas, y formulario con captura de datos. Los indicadores de citación importados proceden solo de OpenAlex; si la defensa se apoya en otra fuente, hay que consultarla directamente. El acceso de cada copia en repositorio puede corregirse a mano.
 
-Al importar se envía a estos servicios (también a Dimensions, OpenCitations, Altmetric y Semantic Scholar) el DOI y el identificador público del autor en OpenAlex. El ORCID se compara en el navegador y el texto del formulario no sale de él. La importación requiere conexión y no funciona en la copia descargada.
+Al importar se envía a estos servicios (también a Dimensions, OpenCitations y Semantic Scholar; la insignia de Altmetric se carga desde su servidor) el DOI y el identificador público del autor en OpenAlex. El ORCID se compara en el navegador y el texto del formulario no sale de él. La importación requiere conexión y no funciona en la copia descargada.
 
 También corrige la interpretación del dato de Gusenbauer (2024): mide la captura de referencias bibliográficas, no el recuento de citas recibidas.
 
