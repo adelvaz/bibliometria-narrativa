@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de uso del formulario · Bibliometría narrativa para sexenios</title>
+<meta name="description" content="Cómo usar paso a paso el generador de resumen e indicios: modos, captura por DOI, revisión y copia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paginas.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="back" href="./#generador">← Volver al generador</a>
+<h1>Guía de uso del formulario</h1>
+<p>Cómo pasar de una aportación a un «Breve resumen» y unos «Indicios de calidad e impacto» listos para revisar, con el generador de la herramienta.</p>
+</div></header>
+<main>
+<p>El formulario funciona aportación por aportación. Cada vuelta del recorrido produce los dos textos que pide la convocatoria para una aportación; después se vacía y se empieza con la siguiente.</p>
+
+<h2>El recorrido de un vistazo</h2>
+<figure>
+<svg class="flow" viewBox="0 0 760 1180" role="img" aria-labelledby="ft fd" xmlns="http://www.w3.org/2000/svg">
+<title id="ft">Flujograma de uso del formulario</title>
+<desc id="fd">Para cada aportación: si tiene DOI, modo con captura de datos (consultar, revisar y aplicar tarjetas, elegir la fuente de citas); si no, formulario simple (rellenar a mano e indicar fuente y fecha). Después, redactar el avance, completar CRediT, impacto social y ciencia abierta, leer las alertas y corregir hasta que no queden pendientes; copiar, verificar y pegar en la aplicación de ANECA, vaciar el formulario y pasar a la siguiente aportación.</desc>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker></defs>
+<style>
+text{font:14px 'Public Sans',system-ui,sans-serif;fill:var(--ink)}
+.lab{font-size:13px;font-weight:600;fill:var(--navy-ink)}
+.step{fill:var(--card);stroke:var(--navy-ink);stroke-width:1.5}
+.mode{fill:var(--soft);stroke:var(--navy-ink);stroke-width:2}
+.fix{fill:var(--card);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.dec{fill:var(--gold-soft);stroke:var(--gold);stroke-width:2}
+.end{fill:var(--navy);stroke:var(--navy)}
+.end + text{fill:#fff;font-weight:600}
+.ar{fill:none;stroke:var(--muted);stroke-width:1.6}
+.hd{fill:var(--muted)}
+</style>
+<rect x="270.0" y="12.0" width="220" height="44" rx="22.0" class="end"/>
+<text x="380" y="39.0" text-anchor="middle">Nueva aportación</text>
+<path d="M380,56 L380,92" class="ar" marker-end="url(#h)"/>
+<polygon points="380,92.0 480.0,132 380,172.0 280.0,132" class="dec"/>
+<text x="380" y="137.0" text-anchor="middle">¿Tiene DOI?</text>
+<path d="M280,132 L190,132 L190,186" class="ar" marker-end="url(#h)"/>
+<text x="198" y="124" class="lab">Sí</text>
+<path d="M480,132 L570,132 L570,186" class="ar" marker-end="url(#h)"/>
+<text x="542" y="124" class="lab">No</text>
+<rect x="55.0" y="186.0" width="270" height="56" rx="8" class="mode"/>
+<text x="190" y="219.0" text-anchor="middle">Modo «Con captura de datos»</text>
+<path d="M190,242 L190,276" class="ar" marker-end="url(#h)"/>
+<rect x="55.0" y="276.0" width="270" height="56" rx="8" class="step"/>
+<text x="190" y="300.0" text-anchor="middle">Escribir el DOI y el ORCID</text>
+<text x="190" y="318.0" text-anchor="middle">y pulsar «Consultar»</text>
+<path d="M190,332 L190,366" class="ar" marker-end="url(#h)"/>
+<rect x="55.0" y="366.0" width="270" height="56" rx="8" class="step"/>
+<text x="190" y="390.0" text-anchor="middle">Revisar las tarjetas y aplicar</text>
+<text x="190" y="408.0" text-anchor="middle">cada bloque o «Aplicar todo»</text>
+<path d="M190,422 L190,456" class="ar" marker-end="url(#h)"/>
+<rect x="55.0" y="456.0" width="270" height="56" rx="8" class="step"/>
+<text x="190" y="480.0" text-anchor="middle">Elegir la fuente de citas</text>
+<text x="190" y="498.0" text-anchor="middle">en el desplegable</text>
+<rect x="435.0" y="186.0" width="270" height="56" rx="8" class="mode"/>
+<text x="570" y="219.0" text-anchor="middle">Modo «Formulario simple»</text>
+<path d="M570,242 L570,276" class="ar" marker-end="url(#h)"/>
+<rect x="435.0" y="276.0" width="270" height="56" rx="8" class="step"/>
+<text x="570" y="300.0" text-anchor="middle">Rellenar a mano identificación,</text>
+<text x="570" y="318.0" text-anchor="middle">autoría e indicadores</text>
+<path d="M570,332 L570,366" class="ar" marker-end="url(#h)"/>
+<rect x="435.0" y="366.0" width="270" height="56" rx="8" class="step"/>
+<text x="570" y="390.0" text-anchor="middle">Indicar fuente y fecha</text>
+<text x="570" y="408.0" text-anchor="middle">de consulta de las citas</text>
+<path d="M190,512 L190,548 L340,548 L340,566" class="ar" marker-end="url(#h)"/>
+<path d="M570,422 L570,548 L420,548 L420,566" class="ar" marker-end="url(#h)"/>
+<rect x="245.0" y="566.0" width="270" height="56" rx="8" class="step"/>
+<text x="380" y="590.0" text-anchor="middle">Redactar el avance del conocimiento</text>
+<text x="380" y="608.0" text-anchor="middle">con sus propias palabras</text>
+<path d="M380,622 L380,656" class="ar" marker-end="url(#h)"/>
+<rect x="245.0" y="656.0" width="270" height="56" rx="8" class="step"/>
+<text x="380" y="680.0" text-anchor="middle">Completar CRediT, impacto social</text>
+<text x="380" y="698.0" text-anchor="middle">y ciencia abierta</text>
+<path d="M380,712 L380,746" class="ar" marker-end="url(#h)"/>
+<rect x="245.0" y="746.0" width="270" height="56" rx="8" class="step"/>
+<text x="380" y="779.0" text-anchor="middle">Leer las alertas de la «Revisión»</text>
+<path d="M380,802 L380,832" class="ar" marker-end="url(#h)"/>
+<polygon points="380,832.0 490.0,872 380,912.0 270.0,872" class="dec"/>
+<text x="380" y="868.0" text-anchor="middle">¿Alguna alerta</text>
+<text x="380" y="886.0" text-anchor="middle">pendiente?</text>
+<path d="M490,872 L610,872 L610,802" class="ar" marker-end="url(#h)"/>
+<text x="504" y="864" class="lab">Sí</text>
+<rect x="525.0" y="746.0" width="170" height="56" rx="8" class="fix"/>
+<text x="610" y="770.0" text-anchor="middle">Corregir datos</text>
+<text x="610" y="788.0" text-anchor="middle">o texto</text>
+<path d="M525,774 L519.0,774" class="ar" marker-end="url(#h)"/>
+<path d="M380,912 L380,946" class="ar" marker-end="url(#h)"/>
+<text x="390" y="934" class="lab">No</text>
+<rect x="245.0" y="946.0" width="270" height="56" rx="8" class="step"/>
+<text x="380" y="970.0" text-anchor="middle">Copiar «Breve resumen»</text>
+<text x="380" y="988.0" text-anchor="middle">e «Indicios de calidad e impacto»</text>
+<path d="M380,1002 L380,1036" class="ar" marker-end="url(#h)"/>
+<rect x="245.0" y="1036.0" width="270" height="56" rx="8" class="step"/>
+<text x="380" y="1060.0" text-anchor="middle">Verificar cada cifra en su fuente</text>
+<text x="380" y="1078.0" text-anchor="middle">y pegar en la aplicación de ANECA</text>
+<path d="M380,1092 L380,1126" class="ar" marker-end="url(#h)"/>
+<rect x="230.0" y="1128.0" width="300" height="44" rx="22.0" class="end"/>
+<text x="380" y="1155.0" text-anchor="middle">«Vaciar formulario» y siguiente</text>
+<path d="M230,1150 L52,1150 L52,34 L266,34" class="ar" marker-end="url(#h)"/>
+<text x="38" y="600" class="lab" text-anchor="middle" transform="rotate(-90 38 600)">Hasta 5 aportaciones (+ 2 sustitutorias)</text>
+</svg>
+<figcaption>Recorrido recomendado para cada aportación. El rombo de la parte inferior se repite hasta que la revisión no señala nada pendiente.</figcaption>
+</figure>
+
+<h2>1. Elegir el modo</h2>
+<p>El selector situado bajo el título del generador ofrece dos modos. Ambos alimentan el mismo formulario y producen el mismo texto, y se puede cambiar de uno a otro sin perder lo escrito.</p>
+<ul>
+<li><b>Con captura de datos.</b> Recomendado cuando la aportación tiene DOI. Muestra el panel «Importar desde DOI».</li>
+<li><b>Formulario simple.</b> Para aportaciones sin DOI o cuando prefiera escribir cada dato. Oculta el panel de importación.</li>
+</ul>
+<p>Los botones de «Cargar ejemplo» rellenan el formulario con casos simulados. Sirven para ver cómo queda el texto antes de usar datos propios.</p>
+
+<h2>2. Capturar los datos desde el DOI</h2>
+<ol>
+<li>Escriba el DOI y, si quiere, su ORCID. Con el ORCID la herramienta le reconoce entre los autores y separa las autocitas.</li>
+<li>Pulse <span class="kbd">Consultar</span>. Aparecen tarjetas con los datos bibliográficos, la autoría, los indicadores, el acceso abierto, la insignia de Altmetric y los enlaces a otras fuentes.</li>
+<li>Revise cada tarjeta y pulse <span class="kbd">Aplicar al formulario</span> en las que quiera usar, o <span class="kbd">Aplicar todo</span>. Los campos rellenados así quedan marcados y siguen siendo editables.</li>
+<li>En «Otras fuentes de citas», pulse <span class="kbd">Usar</span> para cambiar a Dimensions u OpenCitations, o elija la fuente en el desplegable del formulario. Si trabaja con Web of Science, Scopus u otra base de suscripción, elíjala y escriba sus cifras: la narrativa usa solo la fuente seleccionada.</li>
+<li>Si lo necesita, pulse <span class="kbd">Comprobar en OpenAIRE</span> para localizar más depósitos y <span class="kbd">Analizar las citas</span> para ver quién cita la obra y con qué intención.</li>
+<li>Si una copia en repositorio está en embargo y las fuentes no lo indican, corríjalo con el selector de acceso de esa copia.</li>
+</ol>
+<div class="note">El resumen de la obra se muestra solo como punto de partida. El «Breve resumen» de la convocatoria no es el abstract: es una explicación, con sus palabras, de qué aporta el trabajo y cuál fue su papel en él.</div>
+
+<h2>3. Completar el formulario</h2>
+<p>Con o sin captura, revise los bloques en este orden, que es el de la convocatoria:</p>
+<ol>
+<li><b>Identificación:</b> título, identificador persistente, año, lengua, tipología, campo CNEAI y si la aportación es preferente.</li>
+<li><b>Autoría:</b> posición, roles CRediT y, si hay muchos coautores, por qué. La autoría múltiple no penaliza si está justificada.</li>
+<li><b>Progreso del conocimiento:</b> el avance, escrito por usted. Es lo que el comité lee con más atención.</li>
+<li><b>Impacto científico:</b> fuente, fecha de consulta, citas y, si procede, cita normalizada y percentil. En trabajos de los últimos dos o tres años, con cautela.</li>
+<li><b>Impacto social:</b> menciones concretas en políticas, prensa, patentes o redes, no solo una puntuación.</li>
+<li><b>Ciencia abierta:</b> repositorio y enlace o Handle, preprint, datos y software asociados.</li>
+</ol>
+<p>La casilla «Incluir los rótulos de los cuatro bloques» añade al texto los encabezados de los bloques de indicios; desmárquela si prefiere un texto corrido.</p>
+
+<h2>4. Revisar las alertas</h2>
+<p>El panel «Revisión», bajo los textos generados, se actualiza mientras escribe. Señala lo que un comité podría objetar, por ejemplo:</p>
+<ul>
+<li>indicadores normalizados en trabajos demasiado recientes;</li>
+<li>cifras de más de una base de datos en el mismo texto;</li>
+<li>autoría múltiple sin justificar;</li>
+<li>una obra retractada;</li>
+<li>textos que superan los 4.000 caracteres.</li>
+</ul>
+<p>Corrija lo que proceda y vuelva a leer las alertas. La revisión no anticipa el juicio del comité: solo ayuda a evitar errores frecuentes.</p>
+
+<h2>5. Copiar, verificar y pegar</h2>
+<ol>
+<li>Pulse <span class="kbd">Copiar resumen</span> y <span class="kbd">Copiar indicios</span>.</li>
+<li>Compruebe cada cifra en su fuente original y anote la fecha de consulta.</li>
+<li>Pegue los textos en la aplicación de ANECA y vuelva a leerlos allí: el formato puede cambiar al pegar.</li>
+<li>Pulse <span class="kbd">Vaciar formulario</span> antes de empezar con la siguiente aportación.</li>
+</ol>
+
+<h2>Dónde se guardan los datos</h2>
+<div class="box">
+<p style="margin-top:0">No hay servidor propio ni registro de usuarios. El borrador, el modo elegido y el ORCID se guardan solo en este navegador, para que no se pierdan si recarga la página; <span class="kbd">Vaciar formulario</span> los borra. En la captura de datos, el DOI se envía directamente desde su navegador a las fuentes abiertas consultadas.</p>
+<p style="margin-bottom:0">En un ordenador compartido, vacíe el formulario al terminar.</p>
+</div>
+
+<h2>Más información</h2>
+<ul>
+<li><a href="articulo.html">Bibliometría narrativa para sexenios: guía práctica de una herramienta abierta</a> (artículo de presentación, con el contexto y los criterios de uso).</li>
+<li><a href="./#errores">Errores frecuentes</a> y <a href="./#indicadores">indicadores</a> en la propia herramienta.</li>
+<li>¿Le ha resultado útil? <a href="https://forms.cloud.microsoft/e/aBiss0emcH">Valore la herramienta</a> en un cuestionario anónimo de unos 4 minutos.</li>
+</ul>
+</main>
+<footer><div class="in">© 2025– Ángel M. Delgado-Vázquez (<a href="https://orcid.org/0000-0003-2461-8553">ORCID 0000-0003-2461-8553</a>). Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Recurso sin carácter oficial y sin vinculación con ANECA. <a href="https://forms.cloud.microsoft/e/aBiss0emcH">Valore la herramienta</a> · <a href="mailto:amdelvaz@gmail.com">amdelvaz@gmail.com</a></div></footer>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener'}},true)</script>
+</body>
+</html>

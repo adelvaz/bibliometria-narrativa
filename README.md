@@ -62,6 +62,11 @@ Distribuido bajo licencia [Creative Commons Atribución 4.0 Internacional (CC BY
 
 **Cómo citar:** Delgado-Vázquez, Á. M. (2025–). *Bibliometría narrativa para sexenios de investigación* [recurso web]. https://github.com/adelvaz/bibliometria-narrativa
 
+## Documentación
+
+- [Guía de uso del formulario](https://adelvaz.github.io/bibliometria-narrativa/guia.html), con un flujograma del recorrido.
+- [Artículo de presentación](https://adelvaz.github.io/bibliometria-narrativa/articulo.html): *Bibliometría narrativa para sexenios: guía práctica de una herramienta abierta* (3 de diciembre de 2026).
+
 ## Valoración y contacto
 
 Si la herramienta le resulta útil, puede valorarla en un [cuestionario anónimo de unos 4 minutos](https://forms.cloud.microsoft/e/aBiss0emcH). Las respuestas orientan las próximas versiones. Contacto: amdelvaz@gmail.com.
