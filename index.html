@@ -435,11 +435,11 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
           <label class="inline" style="margin-bottom:14px"><input type="checkbox" id="sinauto"> Recuento sin autocitas de la persona solicitante</label>
           <div class="f"><label for="contexto">Quién cita y cómo <span class="hint">sección, adopción, réplica, autores o medios influyentes</span></label><textarea id="contexto"></textarea></div>
           <div class="f"><label for="uso">Uso de la aportación <span class="hint">plataforma, descargas y su procedencia geográfica o institucional</span></label><textarea id="uso" style="min-height:60px"></textarea></div>
-          <div class="f"><label for="medio">Calidad e impacto del medio <span class="hint">complementario: sellos, revisión, internacionalización, indicador de la revista</span></label><textarea id="medio" style="min-height:60px"></textarea></div>
+          <div class="f"><label for="medio">Calidad e impacto del medio <span class="hint">complementario: sellos, revisión, internacionalización, indicador de la revista; puede pegar tal cual la ficha de MIAR («Indizada en», «Evaluada en»)</span></label><textarea id="medio" style="min-height:60px"></textarea></div>
           <div class="f"><label for="otros">Otros indicios <span class="hint">premios, reseñas, traducciones, presencia en bibliotecas</span></label><textarea id="otros" style="min-height:60px"></textarea></div>
         </fieldset>
         <fieldset><legend>3 · Impacto social</legend>
-          <div class="f"><label for="social">Menciones y usos no académicos <span class="hint">políticas públicas, normas, guías, patentes, prensa, entidades</span></label><textarea id="social"></textarea></div>
+          <div class="f"><label for="social">Menciones y usos no académicos <span class="hint">políticas públicas, normas, guías, patentes, prensa, entidades; puede pegar tal cual la ficha de Altmetric y se separará lo que es impacto social</span></label><textarea id="social"></textarea></div>
         </fieldset>
         <fieldset><legend>4 · Ciencia abierta</legend>
           <div class="f2">
@@ -732,6 +732,33 @@ function classify(d){
   return{c,ord,pref};
 }
 const APER={final:'La versión final puede leerse íntegramente en abierto',diamante:'La aportación se publicó en un medio de acceso abierto diamante',aam:'La versión aceptada puede leerse íntegramente en abierto',preprint:'El preprint puede leerse en abierto',embargo:'La aportación está depositada bajo embargo editorial',metadatos:'Los metadatos de la aportación están depositados'};
+const LIST=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):(a[0]||'');
+const NORMNAME={'Web of Science / InCites':'CNCI','Scopus / SciVal':'FWCI','Dimensions':'FCR','OpenAlex':'FWCI (OpenAlex)'};
+function normTxt(v,f){v=(v||'').trim();if(/^[\d.,]+$/.test(v)&&NORMNAME[f])return NORMNAME[f]+' de '+v;return v}
+function cap(t){return t.replace(/\(([A-ZÁÉÍÓÚÑ]{4,})\)/g,(m,w)=>'('+w[0]+w.slice(1).toLowerCase()+')')}
+function parseMedio(t){
+  if(!/(Indizada|Indexada|Evaluada)\s+en\s*:/i.test(t||''))return null;
+  const grab=(k,byComma)=>{const m=t.match(new RegExp(k+'\\s+en\\s*:\\s*([\\s\\S]*?)(?=\\n\\s*(Indizada|Indexada|Evaluada|ICDS|Campo|Área|Ámbito)\\b|$)','i'));
+    return m?m[1].split(/\n+/).flatMap(l=>byComma?l.split(/,\s*(?![^()]*\))/):[l]).map(x=>cap(x.replace(/\s+/g,' ').trim())).filter(Boolean):[]};
+  const idx=grab('(?:Indizada|Indexada)',1),ev=grab('Evaluada',0),icds=(t.match(/ICDS\s*[=:]?\s*([\d.,]+)/i)||[])[1];
+  const rest=t.replace(/(Indizada|Indexada|Evaluada)\s+en\s*:[\s\S]*?(?=\n\s*(Indizada|Indexada|Evaluada|ICDS)\b|$)/gi,'').replace(/ICDS\s*[=:]?\s*[\d.,]+/i,'').trim();
+  const p=[];if(idx.length)p.push('está indizado en '+LIST(idx));if(ev.length)p.push('ha sido evaluado en '+LIST(ev));
+  let out=p.length?S('Según MIAR, el medio de difusión '+p.join(' y ')+(icds?', con un ICDS de '+icds.replace('.',','):'')):'';
+  if(rest)out+=(out?' ':'')+S(rest);return out}
+const ALTMAP=[[/X users?|tweeters?|Twitter users?/i,'usuarios de X',1],[/news outlets?/i,'medios de comunicación',1],[/blogs?/i,'blogs',1],[/policy sources?/i,'documentos de políticas públicas',1],[/patents?/i,'patentes',1],[/Wikipedia pages?/i,'páginas de Wikipedia',1],[/Facebook pages?/i,'páginas de Facebook',1],[/Bluesky users?/i,'usuarios de Bluesky',1],[/Mastodon users?/i,'usuarios de Mastodon',1],[/Redditors?/i,'usuarios de Reddit',1],[/video uploaders?|YouTube creators?/i,'canales de vídeo',1],[/syllab(i|us)/i,'programas docentes',1],[/Q&A threads?/i,'foros de preguntas y respuestas',1],[/LinkedIn users?/i,'usuarios de LinkedIn',1],[/peer review sites?/i,'plataformas de revisión por pares',0],[/research highlight platforms?/i,'plataformas de selección de investigación',0]];
+function parseAlt(t){
+  if(!/Mentioned by|Attention Score|Readers on|scored by Altmetric/i.test(t||''))return null;
+  const x=t.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');const soc=[],acad=[];
+  ALTMAP.forEach(([re,es,isSoc])=>{const m=x.match(new RegExp('(\\d[\\d.,]*)\\s+(?:'+re.source+')','i'));if(m)(isSoc?soc:acad).push(m[1]+' '+es)});
+  const mend=(x.match(/(\d[\d.,]*)\s+Mendeley/i)||[])[1],dim=(x.match(/(\d[\d.,]*)\s+Dimensions/i)||[])[1];
+  const top=(x.match(/top\s+(\d+)\s*%/i)||[])[1],age=(x.match(/same age\s*\((\d+)(?:st|nd|rd|th)\s+percentile/i)||[])[1],ages=(x.match(/same age and source\s*\((\d+)(?:st|nd|rd|th)\s+percentile/i)||[])[1];
+  const att=[top&&`en el ${top} % de resultados con mayor atención de los analizados por Altmetric`,age&&`en el percentil ${age} de las publicaciones de su misma antigüedad`,ages&&`en el percentil ${ages} de las de su misma antigüedad y fuente`].filter(Boolean);
+  let social='';
+  if(soc.length)social+=`la aportación ha sido mencionada por ${LIST(soc)}`;
+  if(att.length)social+=(social?'; su puntuación de atención la sitúa ':'su puntuación de atención sitúa la aportación ')+LIST(att);
+  const uso=[mend&&`${mend} lectores la han guardado en Mendeley`,...acad.map(a=>'mencionada en '+a)].filter(Boolean);
+  if(!social&&!uso.length)return null;
+  return{social,uso:uso.length?LIST(uso):'',dim}}
 const FN=f=>f.split(' / ')[0].replace(' (depurado)','').replace(' (Cited-by)',' (Cited-by)');
 function build(d){
   const R=d.rotulos;
@@ -756,11 +783,13 @@ function build(d){
   const b1=[S(d.original),d.metodo&&S('Aportación metodológica: '+low(d.metodo)),d.prioridad&&S('Prioridad temática: '+low(d.prioridad)),d.lenguaj&&S(d.lenguaj)].filter(Boolean).join(' ');
   let cit='';
   if(d.fuente&&d.fuente!=='ninguna'&&(d.citas||d.norm||d.pct)){
-    const parts=[d.citas&&`registra ${d.citas} citas${d.sinauto?' excluidas las autocitas':''}`,d.pct&&`se sitúa en el ${low(d.pct)}`,d.norm&&`alcanza un ${d.norm}`].filter(Boolean);
+    const parts=[d.citas&&`registra ${d.citas} citas${d.sinauto?' excluidas las autocitas':''}`,d.pct&&`se sitúa en el ${low(d.pct)}`,d.norm&&`alcanza un ${normTxt(d.norm,d.fuente)}`].filter(Boolean);
     cit=S(`Según ${FN(d.fuente)}${d.fecha?' (consulta '+d.fecha+')':''}, la aportación ${parts.length>1?parts.slice(0,-1).join(', ')+' y '+parts.at(-1):parts[0]}`);
   }else if(d.fuente==='ninguna')cit=S(`Por su reciente publicación${d.fecha?' (consulta '+d.fecha+')':''}, su recepción se acredita mediante el uso y la adopción`);
-  const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),d.medio&&S('Complementariamente, '+low(d.medio)),S(d.otros)].filter(Boolean).join(' ');
-  const b3=S(d.social);
+  const AL=parseAlt(d.social),MD=parseMedio(d.medio),FD=d.fecha?' (consulta '+d.fecha+')':'';
+  const med=MD!=null?(MD?'Complementariamente, '+low(MD):''):(d.medio&&S('Complementariamente, '+low(d.medio)));
+  const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),AL&&AL.uso&&S(`Según Altmetric${FD}, ${AL.uso}`),med,S(d.otros)].filter(Boolean).join(' ');
+  const b3=AL?(AL.social?S(`Según Altmetric${FD}, ${AL.social}`):''):S(d.social);
   let oa='';
   const rp=d.repo?(/^(el|la|los|las) /i.test(d.repo)?low(d.repo):d.repo):'',lc=d.licencia?', bajo licencia '+d.licencia:'';
   if(['final','diamante'].includes(d.apertura))oa=S(APER[d.apertura]+lc)+(rp?' '+S('Además, está depositada en '+rp):'');
@@ -771,7 +800,7 @@ function build(d){
 }
 const OTHERDB=[['Web of Science',/\b(web of science|wos|incites|cnci)\b/i],['Scopus',/\b(scopus|scival|fwci|citescore)\b/i],['Dimensions',/\b(dimensions|fcr)\b/i],['OpenAlex',/\bopenalex\b/i],['Dialnet',/\bdialnet\b/i],['Google Académico',/\b(google (scholar|académico)|gs)\b/i]];
 function audit(d,o){
-  const A=[],free=[d.avance,d.origen,d.original,d.metodo,d.contexto,d.uso,d.otros,d.social,d.datos,d.norm,d.pct].join(' ').replace(/FWCI \(OpenAlex\)/gi,'').replace(/en OpenAlex/gi,'');
+  const A=[],free=[d.avance,d.origen,d.original,d.metodo,d.contexto,d.uso,d.otros,parseAlt(d.social)?'':d.social,d.datos,d.norm,d.pct].join(' ').replace(/FWCI \(OpenAlex\)/gi,'').replace(/en OpenAlex/gi,'');
   const add=(s,t)=>A.push([s,t]);
   const k=classify(d);
   if(k){add(k.pref?'ok':'warn',`${TIPOS[d.tipo]}: ${k.ord?'ordinaria':'extraordinaria'}${k.pref?', preferente en este campo':', no preferente en este campo (0 en el 10 % de preferente)'}.${!k.ord?' Tope de extraordinarias: '+k.c.max+'.':''}`)}
@@ -789,6 +818,7 @@ function audit(d,o){
     if(d.citas&&!d.sinauto)add('warn','Confirme que el recuento excluye las autocitas de la persona solicitante.');
     if(d.citas&&!d.norm&&!d.pct&&!d.contexto)add('warn','Cita sin contexto: añada percentil, citación normalizada o quién cita y para qué.');
   }else if(!d.fuente)add('warn','Elija una fuente única de citación o indique que aún no hay citas.');
+  {const AL=parseAlt(d.social);if(AL){add('info','Se han interpretado los datos pegados de Altmetric: las menciones en redes, prensa, políticas o patentes van al impacto social; los lectores de Mendeley, al uso académico.');if(AL.dim&&d.fuente!=='Dimensions')add('warn',`Altmetric muestra ${AL.dim} citas de Dimensions: no se han incluido para no mezclar fuentes de citación.`)}}
   if(/\b(índice|indice)\s*h\b|\bh[- ]?index\b/i.test(free+d.medio))add('bad','El índice h es un indicador de autor: no procede para defender una aportación.');
   if(/\b(q[1-4]|cuartil|jif|factor de impacto|sjr|citescore)\b/i.test(free+d.medio)&&!(d.pct||d.norm||d.contexto))add('warn','El impacto de la revista solo es complementario: acompáñelo de evidencias de la propia aportación.');
   if(/\b(colegas|compañer[oa]s|del departamento|más citad[oa] de)\b/i.test(free))add('bad','Evite comparaciones individuales o listas autoelaboradas.');
@@ -994,7 +1024,7 @@ function renderImport(){
     <p class="small" style="margin:8px 0 0">Recuentos públicos de Altmetric. Las menciones en políticas y patentes son las más relevantes para el impacto social; identifique después los documentos concretos.</p>
     ${IMP.alt.details_url?`<p class="small" style="margin:4px 0 0"><a href="${esc(IMP.alt.details_url)}">Ver la ficha en Altmetric</a></p>`:''}<button class="btn sec" data-apply="alt">Aplicar al formulario</button>`:`<p class="small">Desde noviembre de 2025 la API de Altmetric exige una clave, así que sus datos no pueden importarse. Esta es su insignia oficial con el desglose de menciones (políticas, patentes, noticias, Wikipedia, lectores): traslade a mano lo relevante a «Impacto social».</p><div class="altmetric-embed" data-badge-type="donut" data-badge-details="right" data-doi="${esc(IMP.doi)}" data-hide-no-mentions="false"></div><p class="small" style="margin:6px 0 0"><a href="https://www.altmetric.com/details/doi/${esc(IMP.doi)}">Abrir en Altmetric</a></p>`}</section>
    <section class="imp-card"><h4>Buscar la aportación en otras fuentes</h4><p class="small" style="margin:0 0 8px">Abra la fuente que vaya a usar en su defensa; algunas requieren suscripción institucional.</p>
-    <div class="imp-actions" style="margin-top:0"><a class="small" href="https://www.scopus.com/results/results.uri?src=s&sot=b&sdt=b&s=${encodeURIComponent('DOI('+IMP.doi+')')}">Scopus</a><a class="small" href="https://www.webofscience.com/wos/woscc/basic-search">Web of Science</a><button class="btn sec" type="button" data-copydoi="1" style="min-height:32px;padding:4px 10px">Copiar DOI</button><a class="small" href="https://app.dimensions.ai/discover/publication?search_mode=content&search_type=kws&search_field=doi&search_text=${encodeURIComponent(IMP.doi)}">Dimensions</a><a class="small" href="https://www.lens.org/lens/search/scholar/list?q=${encodeURIComponent('"'+IMP.doi+'"')}">The Lens (citas desde patentes)</a><a class="small" href="https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO=${encodeURIComponent(m.title||IMP.doi)}">Dialnet</a><a class="small" href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+(m.title||IMP.doi)+'"')}">Google Académico</a></div>
+    <div class="imp-actions" style="margin-top:0"><a class="small" href="https://www.scopus.com/results/results.uri?src=s&sot=b&sdt=b&s=${encodeURIComponent('DOI('+IMP.doi+')')}">Scopus</a><a class="small" href="https://www.webofscience.com/wos/woscc/basic-search">Web of Science</a><button class="btn sec" type="button" data-copydoi="1" style="min-height:32px;padding:4px 10px">Copiar DOI</button><a class="small" href="https://app.dimensions.ai/discover/publication?search_mode=content&search_type=kws&search_field=doi&search_text=${encodeURIComponent(IMP.doi)}">Dimensions</a><a class="small" href="https://www.lens.org/lens/search/scholar/list?q=ids.doi:${encodeURIComponent(IMP.doi)}">The Lens (citas desde patentes)</a><a class="small" href="https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO=${encodeURIComponent(m.title?'"'+m.title+'"':IMP.doi)}">Dialnet</a><a class="small" href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+(m.title||IMP.doi)+'"')}">Google Académico</a></div>
     <p class="small" style="margin:8px 0 0">En Web of Science, pegue el DOI en la búsqueda con el campo «DOI».</p></section>
    <section class="imp-card"><h4>Análisis cualitativo de las citas</h4><p class="small" style="margin:0 0 8px">Quién cita (países, instituciones, disciplinas y revistas, según OpenAlex) y cómo cita (función de la cita, citas influyentes y fragmentos de contexto, según Semantic Scholar).</p>
     <div id="cit-out">${IMP.cit?citHTML():''}</div><div class="imp-actions" style="margin-top:6px"><button class="btn sec" data-cit="1">Analizar las citas</button>${IMP.cit?'<button class="btn sec" data-apply="cit">Aplicar al formulario</button>':''}</div><p class="small" id="cit-st" style="margin:6px 0 0"></p></section>
@@ -1100,7 +1130,7 @@ $$('input[name=mode]').forEach(r=>r.addEventListener('change',()=>setMode(r.valu
 try{const m=localStorage.getItem('bn-mode');if(m){const r=document.querySelector(`input[name=mode][value=${m}]`);if(r){r.checked=true;setMode(m)}}}catch(e){}
 $('#imp-form').addEventListener('submit',runImport);
 $('#imp-out').addEventListener('change',e=>{const s2=e.target.closest('[data-acc]');if(s2&&IMP.L){IMP.L[+s2.dataset.acc].acc=ACCMAP[s2.value]}});
-$('#fuente').addEventListener('change',()=>{const v=$('#fuente').value;if(!IMP.date)return;const D=srcData();
+$('#fuente').addEventListener('change',()=>{const v=$('#fuente').value;$('#norm').placeholder=(NORMNAME[v]||'FWCI')+' de 2,42';if(!IMP.date)return;const D=srcData();
   if(D[v]){useSource(v);update();return}
   let cl=0;for(const f of['citas','norm','pct']){const el=$('#'+f);if(el.classList.contains('imported')){el.value='';el.classList.remove('imported');cl++}}
   if(cl){$('#sinauto').checked=false;update();const st=document.getElementById('imp-applied');if(st)st.textContent=`Ha elegido ${v||'otra fuente'}: se han vaciado las cifras importadas. Introduzca las de esa fuente.`}});
