@@ -61,3 +61,7 @@ El recurso se actualizará con cada nueva convocatoria. Consulte el historial de
 Distribuido bajo licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Puede compartir y adaptar el material, también con fines comerciales, siempre que reconozca la autoría, enlace a la licencia e indique si ha realizado cambios.
 
 **Cómo citar:** Delgado-Vázquez, Á. M. (2025–). *Bibliometría narrativa para sexenios de investigación* [recurso web]. https://github.com/adelvaz/bibliometria-narrativa
+
+## Valoración y contacto
+
+Si la herramienta le resulta útil, puede valorarla en un [cuestionario anónimo de unos 4 minutos](https://forms.cloud.microsoft/e/aBiss0emcH). Las respuestas orientan las próximas versiones. Contacto: amdelvaz@gmail.com.
