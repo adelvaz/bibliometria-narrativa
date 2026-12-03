@@ -56,11 +56,11 @@ El recurso se actualizará con cada nueva convocatoria. Consulte el historial de
 
 ## Autoría y licencia
 
-© 2025– Ángel M. Delgado-Vázquez ([ORCID 0000-0003-2461-8553](https://orcid.org/0000-0003-2461-8553)).
+© 2026– Ángel M. Delgado-Vázquez ([ORCID 0000-0003-2461-8553](https://orcid.org/0000-0003-2461-8553)).
 
 Distribuido bajo licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Puede compartir y adaptar el material, también con fines comerciales, siempre que reconozca la autoría, enlace a la licencia e indique si ha realizado cambios.
 
-**Cómo citar:** Delgado-Vázquez, Á. M. (2025–). *Bibliometría narrativa para sexenios de investigación* [recurso web]. https://github.com/adelvaz/bibliometria-narrativa
+**Cómo citar:** Delgado-Vázquez, Á. M. (2026–). *Bibliometría narrativa para sexenios de investigación* [recurso web]. https://github.com/adelvaz/bibliometria-narrativa
 
 ## Documentación
 
