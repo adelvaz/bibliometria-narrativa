@@ -121,6 +121,35 @@ summary{cursor:pointer;color:var(--navy-ink);font-weight:600;min-height:32px}
 @media(max-width:760px){.timeline{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--navy-ink)}.tl{padding:0 0 18px 22px}.tl::before{top:4px;left:-11px}}
 .audit li.info::before{content:"i";color:var(--navy-ink)}
 .disclaimer{background:var(--gold-soft);border-bottom:1px solid var(--line);font-size:15px}.disclaimer p{margin:0;padding:14px 0;max-width:none}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:stretch;margin:16px 0 6px}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+.mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--card);margin:0;font-weight:400}
+.mode input{width:18px;height:18px;min-height:0;flex:none;margin-top:3px}
+.mode b{display:block;font-family:var(--serif);font-size:17px;color:var(--navy-ink)}
+.mode:has(input:checked){border-color:var(--navy-ink);box-shadow:inset 0 0 0 1px var(--navy-ink)}
+.acc-sel{width:auto;min-height:32px;padding:3px 6px;font-size:13.5px;margin-top:4px}
+/* importación */
+.imp-panel{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:8px 0 22px}
+.imp-head h3{margin:0 0 4px;font-size:21px;color:var(--navy-ink)}
+.imp-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:0 14px;align-items:end}
+.imp-go{align-self:end}
+@media(max-width:700px){.imp-row{grid-template-columns:1fr}}
+.imp-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+.imp-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.imp-card h4{margin:0 0 8px;font:600 18px var(--serif);color:var(--navy-ink)}
+.imp-card dl{margin:0;display:grid;gap:4px;font-size:14.5px}.imp-card dt{display:inline;font-weight:700}.imp-card dd{display:inline;margin:0}
+.imp-card .btn{margin-top:12px}
+.alist{list-style:none;margin:0;padding:0;font-size:14.5px;max-height:260px;overflow:auto}
+.alist li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}
+.alist input{width:18px;height:18px;min-height:0;flex:none;margin-top:3px}
+.alist .me{font-weight:700;color:var(--navy-ink)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:70px;margin:8px 0 2px}
+.bars i{flex:1;background:var(--navy-ink);border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.bars-x{display:flex;gap:4px;font-size:12px;color:var(--muted)}.bars-x span{flex:1;text-align:center}
+.abs{font-size:14.5px;max-height:220px;overflow:auto;background:var(--soft);padding:10px 12px;border-radius:6px;white-space:pre-wrap}
+.imported{box-shadow:inset 4px 0 0 var(--gold)}
+.alert{background:var(--bad-bg);color:var(--bad);border-radius:6px;padding:10px 12px;font-weight:600;margin-bottom:12px}
+.imp-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 /* generador */
 .gen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
 @media(max-width:980px){.gen{grid-template-columns:1fr}}
@@ -162,7 +191,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 <header class="hero">
   <div class="wrap">
-    <div class="org">Ángel M. Delgado-Vázquez</div>
+    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.0</div>
     <h1>Bibliometría narrativa para sexenios de investigación</h1>
     <p class="lead">Guía y generador para redactar los indicios de relevancia e impacto de cada aportación conforme a los criterios CNEAI y al baremo ANECA de la convocatoria 2025.</p>
     <div class="ruler" aria-label="Baremo de cada aportación">
@@ -253,16 +282,17 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     </div>
 
     <h3 style="margin-top:44px;font-size:clamp(24px,2.6vw,30px);color:var(--navy-ink)">Elegir la fuente única</h3>
-    <p>Ninguna base es neutral: su cobertura determina cuántas citas encuentra. Elija la que mejor represente a su comunidad y declare su alcance. Datos 2015–2024 de Torres-Salinas y Arroyo-Machado (2026).</p>
+    <p>Ninguna base es neutral: su cobertura determina cuántas citas encuentra. Elija la que mejor represente a su comunidad y declare su alcance. Cobertura 2015–2024 según Torres-Salinas y Arroyo-Machado (2026); captura de referencias según Gusenbauer (2024).</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Rasgo</th><th style="text-align:right">Web of Science</th><th style="text-align:right">Scopus</th><th style="text-align:right">OpenAlex</th></tr></thead><tbody>
       <tr><td>Publicaciones de revista</td><td class="num">23,9 M</td><td class="num">27,3 M</td><td class="num">54,1 M</td></tr>
       <tr><td>Peso de Ciencias Sociales y Humanidades</td><td class="num">9,0 %</td><td class="num">12,1 %</td><td class="num">20,4 %</td></tr>
       <tr><td>Documentos en español</td><td class="num">0,3 %</td><td class="num">0,4 %</td><td class="num">2,6 %</td></tr>
-      <tr><td>Error medio en el recuento de citas recibidas</td><td class="num">+2,9 %</td><td class="num">+2,8 %</td><td class="num">−23,9 %</td></tr>
+      <tr><td>Error medio en la captura de las referencias bibliográficas de cada documento<sup>*</sup></td><td class="num">+2,9 %</td><td class="num">+2,8 %</td><td class="num">−23,9 %</td></tr>
     </tbody></table></div>
+    <p class="small" style="margin-top:8px"><sup>*</sup> Gusenbauer (2024) comparó las referencias que cada base enlaza con las que contienen realmente 259 artículos (cobertura retrospectiva o <em>backward</em>). No es un recuento de citas recibidas: indica que OpenAlex deja sin enlazar en torno a una cuarta parte de las referencias. Por efecto en cascada, sus recuentos de citas recibidas suelen ser más conservadores, sobre todo cuando las citas proceden de libros, actas, literatura gris o revistas sin DOI.</p>
     <div class="grid" style="margin-top:16px">
       <div class="card"><p><strong>Web of Science y Scopus</strong> ofrecen metadatos depurados, normalizados (CNCI, FWCI) y percentiles, pero infrarrepresentan las ciencias sociales, las humanidades y las lenguas distintas del inglés.</p></div>
-      <div class="card"><p><strong>OpenAlex</strong> es abierta y reproducible, con más cobertura en ciencias sociales, humanidades y otras lenguas, pero subestima las citas recibidas y clasifica peor los tipos documentales: revise el registro antes de citarlo.</p></div>
+      <div class="card"><p><strong>OpenAlex</strong> es abierta y reproducible, con más cobertura en ciencias sociales, humanidades y otras lenguas, pero enlaza menos referencias, por lo que sus recuentos de citas tienden a ser más conservadores, y clasifica peor los tipos documentales. Una cifra menor no significa menor impacto: apóyese en el percentil, en quién cita y en la trazabilidad del acceso abierto, y revise el registro antes de citarlo.</p></div>
       <div class="card"><p><strong>Dialnet Métricas</strong> es la referencia para ciencias sociales, jurídicas y humanidades en español, con citas desde libros. <strong>Google Académico</strong> tiene gran cobertura sin control de calidad: depure duplicados y citas de documentos no académicos.</p></div>
     </div>
   </div>
@@ -328,11 +358,29 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 <section id="generador" class="band">
   <div class="wrap">
     <h2>Generador de resumen e indicios</h2>
-    <p class="lead">Rellene los campos con su aportación real. El texto se compone en vivo en el orden exigido por la convocatoria, y la revisión señala lo que un comité podría objetar. El borrador se guarda solo en este navegador.</p>
+    <p class="lead">El texto se compone en vivo en el orden exigido por la convocatoria, y la revisión señala lo que un comité podría objetar. El borrador se guarda solo en este navegador.</p>
+    <div class="modes" role="radiogroup" aria-label="Modo del formulario">
+      <label class="mode"><input type="radio" name="mode" value="simple"><span><b>Formulario simple</b>Rellene a mano lo que quiera, sin consultar fuentes externas.</span></label>
+      <label class="mode"><input type="radio" name="mode" value="avanzado" checked><span><b>Con captura de datos</b>Importe metadatos, autoría, indicadores y depósitos desde el DOI.</span></label>
+      <button class="btn gold clear-all" type="button">Vaciar formulario</button>
+    </div>
     <div class="tools">
       <span class="small" style="align-self:center">Cargar ejemplo:</span>
       <button class="btn sec" data-preset="articulo">Artículo</button><button class="btn sec" data-preset="libro">Monografía</button><button class="btn sec" data-preset="dataset">Dataset y software</button><button class="btn sec" data-preset="informe">Informe técnico</button>
-      <button class="btn gold" id="clear">Vaciar formulario</button>
+    </div>
+    <div class="imp-panel" id="imp">
+      <div class="imp-head">
+        <h3>Importar desde DOI</h3>
+        <p class="note" style="margin:8px 0">Los indicadores de citación que se importan proceden de OpenAlex y, como alternativas, de Dimensions y OpenCitations. Si su defensa se apoya en otra fuente (Web of Science, Scopus, Dialnet Métricas, Google Académico…), consúltela directamente y sustituya las cifras. La elección debe atender al campo de evaluación, a la tipología de la aportación y a la fuente cuya cobertura represente con mayor fidelidad la comunidad científica en la que se inscribe.</p>
+        <p class="small">Consulta Crossref, OpenAlex, Dimensions y OpenCitations, muestra la insignia de Altmetric y, si lo pide, OpenAIRE y Semantic Scholar. Se envía el DOI y el identificador público del autor en OpenAlex; el ORCID se compara en su navegador y lo que escribe no sale de él. Solo funciona en la versión web con conexión.</p>
+      </div>
+      <form id="imp-form" class="imp-row" autocomplete="off">
+        <div class="f"><label for="imp-doi">DOI</label><input id="imp-doi" placeholder="10.xxxx/xxxxx o https://doi.org/…" required></div>
+        <div class="f"><label for="imp-orcid">Su ORCID <span class="hint">opcional</span></label><input id="imp-orcid" placeholder="0000-0000-0000-0000"></div>
+        <div class="f imp-go"><button class="btn" type="submit" id="imp-btn">Consultar</button></div>
+      </form>
+      <p class="small" id="imp-status" role="status" aria-live="polite"></p>
+      <div id="imp-out"></div>
     </div>
     <div class="gen">
       <form id="form" autocomplete="off">
@@ -354,6 +402,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
             <div class="f"><label for="autoria">Autoría</label><select id="autoria"><option value="">Seleccionar</option><option value="unica">Autoría única</option><option value="co">Coautoría</option><option value="multi">Autoría múltiple (equipo amplio)</option></select></div>
             <div class="f"><label for="posicion">Posición o función <span class="hint">opcional</span></label><input id="posicion" placeholder="Segunda firmante, IP, coordinadora…"></div>
           </div>
+          <div class="f"><label for="autjust">Justificación de la coautoría <span class="hint">recomendable en autoría múltiple: depende del campo, la disciplina y la complejidad del trabajo</span></label><textarea id="autjust" style="min-height:60px" placeholder="Carácter experimental, equipo amplio, colaboración internacional o interdisciplinar…"></textarea></div>
           <div class="f"><label>Roles CRediT asumidos</label><div class="checks" id="credit"></div></div>
           <div class="f"><label for="ia">Uso de IA generativa <span class="hint">solo si afecta al contenido original</span></label><input id="ia" placeholder="Dejar vacío si no procede"></div>
         </fieldset>
@@ -367,7 +416,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
         </fieldset>
         <fieldset><legend>2 · Impacto científico</legend>
           <div class="f2">
-            <div class="f"><label for="fuente">Fuente única de citación</label><select id="fuente"><option value="">Seleccionar</option><option>Web of Science / InCites</option><option>Scopus / SciVal</option><option>Dimensions</option><option>OpenAlex</option><option>Dialnet Métricas</option><option>Google Académico (depurado)</option><option value="ninguna">Sin citas todavía (aportación reciente)</option></select></div>
+            <div class="f"><label for="fuente">Fuente única de citación</label><select id="fuente"><option value="">Seleccionar</option><option>Web of Science / InCites</option><option>Scopus / SciVal</option><option>Dimensions</option><option>OpenAlex</option><option>OpenCitations</option><option>Dialnet Métricas</option><option>Google Académico (depurado)</option><option value="ninguna">Sin citas todavía (aportación reciente)</option></select></div>
             <div class="f"><label for="fecha">Fecha de consulta</label><input id="fecha" placeholder="15/11/2026"></div>
           </div>
           <div class="f2">
@@ -392,7 +441,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
           <div class="f"><label for="repo">Repositorio y enlace</label><input id="repo" placeholder="el repositorio institucional (Handle …)"></div>
           <div class="f"><label for="datos">Datos, código y otros indicios <span class="hint">FAIR, licencia OSI, reutilización, preregistro, ciencia ciudadana</span></label><textarea id="datos" style="min-height:60px"></textarea></div>
         </fieldset>
-        <label class="inline"><input type="checkbox" id="rotulos" checked> Incluir los rótulos de los cuatro bloques en el texto</label>
+        <div class="imp-actions" style="justify-content:space-between"><label class="inline"><input type="checkbox" id="rotulos" checked> Incluir los rótulos de los cuatro bloques en el texto</label><button class="btn gold clear-all" type="button">Vaciar formulario</button></div>
       </form>
 
       <div class="out">
@@ -416,6 +465,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
       <li>Torres-Salinas, D.; Orduña-Malea, E.; Delgado-Vázquez, Á.; Arroyo-Machado, W. (2024). <em>Fundamentos de Bibliometría Narrativa</em>. <a href="https://doi.org/10.5281/zenodo.10512837">doi:10.5281/zenodo.10512837</a>.</li>
       <li>Torres-Salinas, D. (2023). Entre métricas y narraciones: definición y aplicaciones de la «Bibliometría Narrativa». <a href="https://doi.org/10.5281/zenodo.8399905">doi:10.5281/zenodo.8399905</a>.</li>
       <li>Hicks, D. et al. (2015). The Leiden Manifesto for research metrics. <em>Nature</em>, 520, 429–431. <a href="https://doi.org/10.1038/520429a">doi:10.1038/520429a</a>.</li>
+      <li>Gusenbauer, M. (2024). Beyond Google Scholar, Scopus, and Web of Science: An evaluation of the backward and forward citation coverage of 59 databases' citation indices. <em>Research Synthesis Methods</em>, 15(5), 802–817. <a href="https://doi.org/10.1002/jrsm.1729">doi:10.1002/jrsm.1729</a>.</li>
       <li>Torres-Salinas, D.; Arroyo-Machado, W. (2026). The «Big Three» of Scientific Information: a comparative bibliometric review of Web of Science, Scopus, and OpenAlex.</li>
       <li>Elsevier. <em>Research Metrics Guidebook</em> (FWCI, percentiles, métricas de uso).</li>
       <li>van Raan, A. F. J.; Hicks, D. (capítulos 1 y 21). En Moed, H. F.; Glänzel, W.; Schmoch, U. (eds.), <em>Handbook of Quantitative Science and Technology Research</em>.</li>
@@ -649,11 +699,11 @@ const CREDIT=['Conceptualización','Metodología','Software','Validación','Aná
 $('#credit').innerHTML=CREDIT.map(r=>`<label><input type="checkbox" value="${r}">${r}</label>`).join('');
 $('#campo').innerHTML='<option value="">Seleccionar</option>'+CAMPOS.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
 $('#tipo').innerHTML='<option value="">Seleccionar</option>'+Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-const IDS=['titulo','pid','anio','lengua','campo','tipo','avance','origen','autoria','posicion','ia','original','metodo','prioridad','lenguaj','fuente','fecha','citas','norm','pct','contexto','uso','medio','otros','social','apertura','licencia','repo','datos'];
+const IDS=['titulo','pid','anio','lengua','campo','tipo','avance','origen','autoria','posicion','autjust','ia','original','metodo','prioridad','lenguaj','fuente','fecha','citas','norm','pct','contexto','uso','medio','otros','social','apertura','licencia','repo','datos'];
 const KEY='bn-generador-v3';
 function read(){const d={};IDS.forEach(i=>d[i]=$('#'+i).value.trim());d.sinauto=$('#sinauto').checked;d.rotulos=$('#rotulos').checked;d.credit=$$('#credit input:checked').map(c=>c.value);return d}
 function write(d){IDS.forEach(i=>$('#'+i).value=d[i]||'');$('#sinauto').checked=!!d.sinauto;if('rotulos' in d)$('#rotulos').checked=d.rotulos;$$('#credit input').forEach(c=>c.checked=(d.credit||[]).includes(c.value));update()}
-const S=t=>{t=(t||'').trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return/[.!?…)]$/.test(t)?t:t+'.'};
+const S=t=>{t=(t||'').trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return/[.!?…]$/.test(t)?t:t+'.'};
 const low=t=>t?t[0].toLowerCase()+t.slice(1):t;
 function classify(d){
   const c=CAMPOS.find(x=>x.id===d.campo);if(!c||!d.tipo)return null;
@@ -662,8 +712,8 @@ function classify(d){
   const pref=!!c.any||c.p.includes(d.tipo)||(c.id.startsWith('6.')&&c.x.includes(d.tipo));
   return{c,ord,pref};
 }
-const APER={final:'La versión final puede leerse íntegramente en abierto',diamante:'La aportación se publicó en un medio de acceso abierto diamante y está depositada',aam:'La versión aceptada puede leerse íntegramente en abierto',preprint:'El preprint puede leerse en abierto',embargo:'La aportación está depositada bajo embargo editorial',metadatos:'Los metadatos de la aportación están depositados'};
-const FN=f=>f.split(' / ')[0].replace(' (depurado)','');
+const APER={final:'La versión final puede leerse íntegramente en abierto',diamante:'La aportación se publicó en un medio de acceso abierto diamante',aam:'La versión aceptada puede leerse íntegramente en abierto',preprint:'El preprint puede leerse en abierto',embargo:'La aportación está depositada bajo embargo editorial',metadatos:'Los metadatos de la aportación están depositados'};
+const FN=f=>f.split(' / ')[0].replace(' (depurado)','').replace(' (Cited-by)',' (Cited-by)');
 function build(d){
   const R=d.rotulos;
   // resumen
@@ -677,7 +727,8 @@ function build(d){
   else if(d.autoria||roles){
     const pos=d.posicion?`Como ${low(d.posicion)}, asumí`:'Mi contribución comprende';
     res.push(roles?S(`${pos} los roles CRediT de ${roles}`):'[Completar: roles CRediT asumidos en la coautoría.]');
-    if(d.autoria==='multi')res.push('La autoría múltiple responde al carácter experimental y al amplio equipo que exige el trabajo.');
+    if(d.autjust)res.push(S(d.autjust));
+    else if(d.autoria==='multi')res.push('[Completar: justifique la autoría múltiple según las prácticas del campo y el tipo y la complejidad de la investigación.]');
   }
   if(d.ia)res.push(S('Declaración de uso de IA generativa: '+d.ia));
   const resumen=res.join(' ');
@@ -692,14 +743,16 @@ function build(d){
   const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),d.medio&&S('Complementariamente, '+low(d.medio)),S(d.otros)].filter(Boolean).join(' ');
   const b3=S(d.social);
   let oa='';
-  if(d.apertura||d.repo||d.licencia){oa=S(`${d.apertura?APER[d.apertura]:'La aportación está depositada'}${d.repo?' en '+low(d.repo):''}${d.licencia?', bajo licencia '+d.licencia:''}`)}
+  const rp=d.repo?(/^(el|la|los|las) /i.test(d.repo)?low(d.repo):d.repo):'',lc=d.licencia?', bajo licencia '+d.licencia:'';
+  if(['final','diamante'].includes(d.apertura))oa=S(APER[d.apertura]+lc)+(rp?' '+S('Además, está depositada en '+rp):'');
+  else if(d.apertura||rp||d.licencia)oa=S(`${d.apertura?APER[d.apertura]:'La aportación está depositada'}${rp?' en '+rp:''}${lc}`);
   const b4=[oa,S(d.datos)].filter(Boolean).join(' ');
   const ind=[b('1. Contribución al progreso del conocimiento',b1),b('2. Impacto científico',b2),b('3. Impacto social',b3),b('4. Contribución a la ciencia abierta',b4)].filter(Boolean).join('\n\n');
   return{resumen:d.avance||d.titulo||roles?resumen:'',ind};
 }
 const OTHERDB=[['Web of Science',/\b(web of science|wos|incites|cnci)\b/i],['Scopus',/\b(scopus|scival|fwci|citescore)\b/i],['Dimensions',/\b(dimensions|fcr)\b/i],['OpenAlex',/\bopenalex\b/i],['Dialnet',/\bdialnet\b/i],['Google Académico',/\b(google (scholar|académico)|gs)\b/i]];
 function audit(d,o){
-  const A=[],free=[d.avance,d.origen,d.original,d.metodo,d.contexto,d.uso,d.otros,d.social,d.datos,d.norm,d.pct].join(' ');
+  const A=[],free=[d.avance,d.origen,d.original,d.metodo,d.contexto,d.uso,d.otros,d.social,d.datos,d.norm,d.pct].join(' ').replace(/FWCI \(OpenAlex\)/gi,'').replace(/en OpenAlex/gi,'');
   const add=(s,t)=>A.push([s,t]);
   const k=classify(d);
   if(k){add(k.pref?'ok':'warn',`${TIPOS[d.tipo]}: ${k.ord?'ordinaria':'extraordinaria'}${k.pref?', preferente en este campo':', no preferente en este campo (0 en el 10 % de preferente)'}.${!k.ord?' Tope de extraordinarias: '+k.c.max+'.':''}`)}
@@ -707,6 +760,7 @@ function audit(d,o){
   if(!d.avance)add('bad','Falta el avance que aporta: es lo primero que lee el comité.');
   if(d.autoria&&d.autoria!=='unica'&&!d.credit.length)add('bad','Coautoría sin roles CRediT: riesgo de −15 % por autoría insuficientemente justificada.');
   else if(d.credit.length)add('ok','Contribución declarada con taxonomía CRediT.');
+  if(d.autoria==='multi'&&!d.autjust)add('warn','La autoría múltiple no penaliza si está justificada. Explique por qué la requiere el trabajo: cuánto justificar depende del campo, la disciplina y el tipo y la complejidad de la investigación.');
   if(d.fuente&&d.fuente!=='ninguna'){
     const sel=OTHERDB.find(([n])=>d.fuente.toLowerCase().includes(n.toLowerCase().split(' ')[0]));
     const others=OTHERDB.filter(([n,r])=>r.test(free)&&n!==(sel&&sel[0])).map(x=>x[0]);
@@ -728,7 +782,7 @@ function audit(d,o){
   const yr=parseInt(d.anio,10),age=new Date().getFullYear()-yr;
   if(yr&&age<=2&&(d.norm||d.pct))add('warn',`Aportación de ${yr}: la citación normalizada y los percentiles aún fluctúan porque sus universos de comparación no se han cerrado. Adviértalo en el texto o apóyese en uso, lectores y citas en contexto.`);
   else if(yr&&age<=2&&!d.citas&&!d.uso)add('info',`Aportación de ${yr}: acredite la recepción temprana con indicadores de uso, lectores o menciones.`);
-  if(/openalex/i.test(d.fuente)&&d.citas)add('info','OpenAlex tiene más cobertura en ciencias sociales, humanidades y otras lenguas, pero subestima las citas frente a Web of Science y Scopus: revise el registro y justifique la elección por cobertura.');
+  if(/openalex/i.test(d.fuente)&&d.citas)add('info','OpenAlex enlaza menos referencias que Web of Science y Scopus, así que su recuento de citas suele ser más conservador. Justifique la elección por cobertura y apoye la cifra en el percentil y en quién cita.');
   if(/google/i.test(d.fuente))add('warn','Google Académico no depura: excluya duplicados y citas de documentos no académicos antes de dar la cifra.');
   if(o.resumen.length>4000||o.ind.length>4000)add('bad','Un campo supera 4.000 caracteres: recorte antes de pegarlo en la aplicación.');
   if(/\[Completar/.test(o.resumen+o.ind))add('warn','Quedan marcas [Completar] en el texto.');
@@ -748,7 +802,9 @@ function update(){
 }
 $('#form').addEventListener('input',update);$('#form').addEventListener('change',update);
 $('#form').addEventListener('submit',e=>e.preventDefault());
-$('#clear').addEventListener('click',()=>{write({rotulos:true});try{localStorage.removeItem(KEY)}catch(e){}});
+function clearAll(){write({rotulos:true});$$('.imported').forEach(e=>{e.classList.remove('imported');e.removeAttribute('title')});try{localStorage.removeItem(KEY)}catch(e){}
+  if(window.IMP){for(const k in IMP)delete IMP[k]}const o=document.getElementById('imp-out');if(o){o.innerHTML='';$('#imp-status').textContent='';$('#imp-doi').value=''}}
+$$('.clear-all').forEach(b=>b.addEventListener('click',clearAll));
 $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const c=CASES[b.dataset.preset];write({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true});$('#form').scrollIntoView({block:'start'})}));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$('#'+b.dataset.copy).textContent,old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado: pulse Ctrl+C'}setTimeout(()=>b.textContent=old,2200)}));
 
@@ -766,6 +822,274 @@ $('#case-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-cas
 $('#case').addEventListener('click',e=>{const b=e.target.closest('[data-load]');if(!b)return;const c=CASES[b.dataset.load];write({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true});location.hash='generador'});
 drawCase('articulo');
 
+/* ---------- Importación desde DOI (v2.0) ---------- */
+const IMP=window.IMP={};
+const ODS=['Fin de la pobreza','Hambre cero','Salud y bienestar','Educación de calidad','Igualdad de género','Agua limpia y saneamiento','Energía asequible y no contaminante','Trabajo decente y crecimiento económico','Industria, innovación e infraestructura','Reducción de las desigualdades','Ciudades y comunidades sostenibles','Producción y consumo responsables','Acción por el clima','Vida submarina','Vida de ecosistemas terrestres','Paz, justicia e instituciones sólidas','Alianzas para lograr los objetivos'];
+const LANG={es:'Español',en:'Inglés',ca:'Catalán',gl:'Gallego',eu:'Euskera',fr:'Francés',pt:'Portugués',it:'Italiano',de:'Alemán'};
+let REG;try{REG=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){REG={of:c=>c}}
+const today=()=>new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'});
+const normDoi=d=>(d||'').trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'').toLowerCase();
+const normOrcid=o=>((o||'').match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/i)||[''])[0].toUpperCase();
+const short=id=>(id||'').split('/').pop();
+const num=(x,d=2)=>Number(x).toFixed(d).replace('.',',');
+function oaKey(){return ''}
+function jsonp(url,ms=9000){return new Promise((res,rej)=>{const cb='bnjp'+Math.random().toString(36).slice(2);const sc=document.createElement('script');let done=false;const end=()=>{done=true;delete window[cb];sc.remove()};window[cb]=d=>{end();res(d)};sc.onerror=()=>{end();rej(new Error('jsonp'))};setTimeout(()=>{if(!done){end();rej(new Error('timeout'))}},ms);sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(sc)})}
+async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()}
+function absText(inv){if(!inv)return'';const w=[];for(const[k,ps]of Object.entries(inv))for(const p of ps)w[p]=k;return w.filter(x=>x!==undefined).join(' ')}
+function stripJats(t){return(t||'').replace(/<jats:title>.*?<\/jats:title>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
+function handleOf(u){if(!u)return'';let m=u.match(/hdl\.handle\.net\/(\d+(?:\.\d+)*\/[^\s?#]+)/i)||u.match(/\/handle\/(\d+(?:\.\d+)*\/\d+)/i);return m?m[1]:''}
+const TYPEMAP={'journal-article':'articulo',article:'articulo',review:'articulo',book:'libro',monograph:'libro','edited-book':'libro','book-chapter':'capitulo','proceedings-article':'congreso',dataset:'dataset',report:'informe',software:'software'};
+const ord=n=>n+'.º';
+const yjoin=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):(a[0]||'');
+
+async function runImport(e){
+  e.preventDefault();
+  const doi=normDoi($('#imp-doi').value);const st=$('#imp-status');
+  if(!/^10\.\d{4,9}\/\S+$/.test(doi)){st.textContent='Introduzca un DOI válido, por ejemplo 10.1038/520429a.';return}
+  try{localStorage.setItem('bn-orcid',$('#imp-orcid').value.trim())}catch(e){}
+  st.textContent='Consultando Crossref y OpenAlex…';$('#imp-out').innerHTML='';$('#imp-btn').disabled=true;
+  const enc=encodeURIComponent(doi);
+  const [cr,oa,dm,am,oc]=await Promise.allSettled([getJSON(`https://api.crossref.org/works/${enc}`),getJSON(`https://api.openalex.org/works/doi:${encodeURI(doi)}?${oaKey().slice(1)}`),getJSON(`https://metrics-api.dimensions.ai/doi/${encodeURI(doi)}`),Promise.reject(new Error('key')),getJSON(`https://api.opencitations.net/index/v2/citation-count/doi:${encodeURI(doi)}`)]);
+  IMP.dim=dm.status==='fulfilled'&&dm.value&&dm.value.times_cited!=null?dm.value:null;IMP.alt=am.status==='fulfilled'?am.value:null;IMP.altErr=am.status==='rejected'?(am.reason&&am.reason.message==='timeout'?'no respondió a tiempo':'rechazó la consulta o no tiene datos'):'';IMP.cit=null;
+  IMP.oc=oc.status==='fulfilled'&&Array.isArray(oc.value)&&oc.value[0]?+oc.value[0].count:null;
+  $('#imp-btn').disabled=false;
+  IMP.doi=doi;IMP.cr=cr.status==='fulfilled'?cr.value.message:null;IMP.oa=oa.status==='fulfilled'?oa.value:null;IMP.date=today();IMP.self=null;IMP.openaire=null;
+  if(!IMP.cr&&!IMP.oa){
+    const net=[cr,oa].some(r=>r.reason&&!r.reason.status);
+    st.textContent=net?'No se pudo conectar con Crossref ni con OpenAlex. La importación solo funciona en la versión web publicada y con conexión; puede rellenar el formulario a mano.':'Ni Crossref ni OpenAlex tienen un registro para ese DOI. Compruébelo o rellene el formulario a mano.';
+    return;
+  }
+  st.textContent=`Datos obtenidos el ${IMP.date} de ${[IMP.cr&&'Crossref',IMP.oa&&'OpenAlex'].filter(Boolean).join(' y ')}. Revise cada bloque y aplíquelo al formulario.`;
+  buildAuthors();await selfCites();renderImport();
+}
+function buildAuthors(){
+  const me=normOrcid($('#imp-orcid').value);const L=[];
+  if(IMP.oa&&IMP.oa.authorships&&IMP.oa.authorships.length){
+    IMP.oa.authorships.forEach((a,i)=>L.push({name:a.author?.display_name||a.raw_author_name||'—',orcid:normOrcid(a.author?.orcid),oaid:short(a.author?.id),inst:(a.institutions||[]).map(x=>x.display_name).filter(Boolean),countries:a.countries||[...new Set((a.institutions||[]).map(x=>x.country_code).filter(Boolean))],corr:!!a.is_corresponding}));
+  }else if(IMP.cr&&IMP.cr.author){
+    IMP.cr.author.forEach(a=>L.push({name:[a.given,a.family].filter(Boolean).join(' ')||a.name||'—',orcid:normOrcid(a.ORCID),oaid:'',inst:(a.affiliation||[]).map(x=>x.name),countries:[],corr:false}));
+  }
+  if(IMP.cr&&IMP.cr.author)L.forEach((x,i)=>{if(!x.orcid&&IMP.cr.author[i])x.orcid=normOrcid(IMP.cr.author[i].ORCID)});
+  IMP.authors=L;IMP.me=me?L.findIndex(x=>x.orcid===me):-1;
+}
+async function selfCites(){
+  IMP.self=null;const a=IMP.authors[IMP.me];
+  if(!IMP.oa||!a||!a.oaid||!IMP.oa.cited_by_count)return;
+  try{const j=await getJSON(`https://api.openalex.org/works?filter=cites:${short(IMP.oa.id)},authorships.author.id:${a.oaid}&per_page=1${oaKey()}`);IMP.self=j.meta?.count??null}catch(e){IMP.self=null}
+}
+function meta(){
+  const c=IMP.cr||{},o=IMP.oa||{};
+  const title=(c.title&&c.title[0])||o.title||o.display_name||'';
+  const venue=(c['container-title']&&c['container-title'][0])||o.primary_location?.source?.display_name||c.publisher||'';
+  const year=(c.issued?.['date-parts']?.[0]?.[0])||(c.published?.['date-parts']?.[0]?.[0])||o.publication_year||'';
+  const type=TYPEMAP[c.type]||TYPEMAP[o.type]||'';
+  const lang=LANG[o.language]||(o.language?o.language:'');
+  const funders=[...new Set([...(c.funder||[]).map(f=>f.name),...(o.grants||[]).map(g=>g.funder_display_name),...(o.funders||[]).map(f=>f.display_name)].filter(Boolean))];
+  const abs=absText(o.abstract_inverted_index)||stripJats(c.abstract);
+  const sdg=(o.sustainable_development_goals||[]).filter(g=>(g.score??1)>=0.4).map(g=>{const n=parseInt(short(g.id),10);return n?`ODS ${n} (${ODS[n-1]})`:g.display_name});
+  const retracted=!!o.is_retracted||!!(c['update-to']||[]).some(u=>/retraction/i.test(u.type||''));
+  return{title,venue,year,type,lang,funders,abs,sdg,retracted,crType:c.type||o.type||''};
+}
+function accessOf(label,code,until){
+  const l=(label||'').toUpperCase(),c=(code||'').toLowerCase();
+  if(/OPEN/.test(l)||c==='c_abf2')return{k:'open',t:'abierto'};
+  if(/EMBARGO/.test(l)||c==='c_f1cf')return{k:'closed',t:'embargado'+(until?' hasta '+until:'')};
+  if(/RESTRICTED/.test(l)||c==='c_16ec')return{k:'closed',t:'acceso restringido'};
+  if(/METADATA/.test(l)||c==='c_14cb')return{k:'meta',t:'solo metadatos'};
+  if(/CLOSED/.test(l))return{k:'closed',t:'sin acceso abierto (embargado o cerrado)'};
+  return{k:'unknown',t:'acceso no indicado'};
+}
+const ACCOPT=[['open','Acceso abierto'],['emb','Embargado'],['closed','Restringido o cerrado'],['meta','Solo metadatos'],['unknown','Acceso no indicado']];
+const accSel=a=>a.k==='closed'&&/embarg/i.test(a.t)?'emb':a.k;
+const ACCMAP={open:{k:'open',t:'abierto'},emb:{k:'closed',t:'embargado'},closed:{k:'closed',t:'acceso restringido'},meta:{k:'meta',t:'solo metadatos'},unknown:{k:'unknown',t:'acceso no indicado'}};
+const lkey=x=>(x.handle||x.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'').toLowerCase();
+function locations(){
+  const o=IMP.oa||{};const L=[];const venue=(meta().venue||'').toLowerCase();
+  (o.locations||[]).forEach(l=>{const src=l.source||{};const url=l.landing_page_url||l.pdf_url||'';const h=handleOf(url)||handleOf(l.pdf_url);
+    if(src.type==='repository'||h)L.push({repo:src.display_name||'Repositorio',url,handle:h,version:l.version||'',acc:l.is_oa?{k:'open',t:'abierto'}:{k:'closed',t:'sin acceso abierto (embargado o restringido)'},license:l.license||'',from:'OpenAlex'})});
+  (IMP.openaire||[]).forEach(x=>{const k=lkey(x);const y=L.find(z=>lkey(z)===k);if(!y)L.push(x);else if(y.acc.k!=='open'&&x.acc.k!=='unknown')y.acc=x.acc});
+  return L;
+}
+function related(){
+  const rel=(IMP.cr&&IMP.cr.relation)||{};const ids=t=>(rel[t]||[]).map(r=>r.id).filter(Boolean);
+  return{preprints:ids('has-preprint'),data:[...ids('is-supplemented-by'),...ids('has-related-material'),...ids('is-related-material')]};
+}
+const OAST={gold:'oro',green:'verde',hybrid:'híbrido',bronze:'bronce',diamond:'diamante',closed:'cerrado'};
+const VERS={publishedVersion:'versión publicada',acceptedVersion:'versión aceptada',submittedVersion:'preprint'};
+const lic=l=>!l?'':/^cc-/i.test(l)?'CC '+l.slice(3).toUpperCase():l==='public-domain'?'Dominio público':l==='other-oa'?'Otra licencia abierta':l;
+function oaState(sel){
+  const o=IMP.oa||{};const st=o.open_access?.oa_status||'';const b=o.best_oa_location||{};const pl=o.primary_location||{};
+  const journal=['diamond','gold','hybrid','bronze'].includes(st);
+  let ap='';if(st==='diamond')ap='diamante';else if(journal)ap='final';
+  else{const op=(sel||[]).filter(x=>x.acc.k==='open');const v=op.map(x=>x.version);
+    if(v.includes('publishedVersion'))ap='final';else if(v.includes('acceptedVersion')||op.length)ap='aam';else if(v.includes('submittedVersion'))ap='preprint';
+    else if((sel||[]).some(x=>x.acc.k==='closed'))ap='embargo';else if((sel||[]).some(x=>x.acc.k==='meta'))ap='metadatos';}
+  return{st,ap,journal,license:lic(journal?(pl.license||b.license):b.license)};
+}
+function srcData(){const D={},o=IMP.oa;
+  if(o){const sc=IMP.self;D['OpenAlex']={citas:String(sc!=null?(o.cited_by_count||0)-sc:(o.cited_by_count||0)),sin:sc!=null,norm:o.fwci!=null?`FWCI (OpenAlex) de ${num(o.fwci)}`:'',pct:o.citation_normalized_percentile?.value!=null?`percentil ${Math.round(o.citation_normalized_percentile.value*100)} de su campo y año`:''}}
+  if(IMP.dim)D['Dimensions']={citas:String(IMP.dim.times_cited),sin:false,norm:IMP.dim.field_citation_ratio!=null?`FCR (Dimensions) de ${num(IMP.dim.field_citation_ratio)}`:'',pct:''};
+  if(IMP.oc!=null)D['OpenCitations']={citas:String(IMP.oc),sin:false,norm:'',pct:''};
+  return D}
+function useSource(name){const d=srcData()[name];if(!d)return 0;let c=0;$('#fuente').value=name;$('#fuente').classList.add('imported');
+  c+=setF('fecha',IMP.date,true,name);for(const f of['citas','norm','pct']){const el=$('#'+f);if(d[f]){c+=setF(f,d[f],true,name)}else if(el.classList.contains('imported')){el.value='';el.classList.remove('imported')}}
+  $('#sinauto').checked=d.sin;return c}
+function altBadge(){if(IMP.alt||!document.querySelector('.altmetric-embed'))return;
+  if(window._altmetric_embed_init){try{window._altmetric_embed_init()}catch(e){}return}
+  if(!document.getElementById('alt-js')){const sc=document.createElement('script');sc.id='alt-js';sc.src='https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js';document.head.appendChild(sc)}}
+function renderImport(){
+  const m=meta(),o=IMP.oa||{},A=IMP.authors,n=A.length,me=A[IMP.me];
+  const countries=[...new Set(A.flatMap(a=>a.countries))];
+  const cby=(o.counts_by_year||[]).slice().sort((a,b)=>a.year-b.year).slice(-8);const mx=Math.max(1,...cby.map(x=>x.cited_by_count));
+  const src=o.primary_location?.source||{};const issns=[...new Set([...((IMP.cr&&IMP.cr.ISSN)||[]),...(src.issn||[]),src.issn_l].filter(Boolean))];
+  const pct=o.citation_normalized_percentile?.value;const L=IMP.L=locations();const oas=oaState(L);const rl=related();
+  const age=m.year?new Date().getFullYear()-m.year:99;
+  $('#imp-out').innerHTML=`${m.retracted?'<div class="alert">Este trabajo figura como retractado. La CNEAI considera la retractación una mala práctica de publicación y excluye la aportación de la evaluación.</div>':''}
+  <div class="imp-grid">
+   <section class="imp-card"><h4>Datos bibliográficos</h4><dl>
+    <div><dt>Título:</dt> <dd>${esc(m.title||'—')}</dd></div><div><dt>Medio:</dt> <dd>${esc(m.venue||'—')}</dd></div>
+    <div><dt>Año:</dt> <dd>${esc(m.year||'—')}</dd></div><div><dt>Tipo:</dt> <dd>${esc(m.type?TIPOS[m.type]:'Sin equivalencia ('+m.crType+')')} <span class="hint">verifíquelo</span></dd></div>
+    <div><dt>Lengua:</dt> <dd>${esc(m.lang||'—')}</dd></div><div><dt>Financiación:</dt> <dd>${esc(m.funders.join('; ')||'—')}</dd></div>
+    <div><dt>ODS:</dt> <dd>${esc(m.sdg.join('; ')||'—')}</dd></div></dl>
+    <button class="btn sec" data-apply="bib">Aplicar al formulario</button></section>
+   <section class="imp-card"><h4>Autoría</h4><p class="small" style="margin:0 0 6px">${n} firmante${n===1?'':'s'}${countries.length>1?` de ${countries.length} países`:''}. ${me?'Se le ha identificado por su ORCID.':'Marque su nombre en la lista.'}</p>
+    <ul class="alist">${A.map((a,i)=>`<li><input type="radio" name="imp-me" value="${i}" ${i===IMP.me?'checked':''} aria-label="Soy ${esc(a.name)}"><span><span class="${i===IMP.me?'me':''}">${i+1}. ${esc(a.name)}</span>${a.corr?' · correspondencia':''}${a.orcid?` · ${esc(a.orcid)}`:''}<br><span class="hint">${esc(a.inst.join('; ')||'Sin afiliación registrada')}${a.countries.length?' · '+esc(a.countries.map(c=>REG.of(c)).join(', ')):''}</span></span></li>`).join('')}</ul>
+    <button class="btn sec" data-apply="aut">Aplicar al formulario</button></section>
+   <section class="imp-card"><h4>Indicadores de OpenAlex</h4>${IMP.oa?`<dl>
+    <div><dt>Citas:</dt> <dd>${o.cited_by_count??0}${IMP.self!=null?` · ${IMP.self} autocita${IMP.self===1?'':'s'} suyas · <strong>${(o.cited_by_count||0)-IMP.self} sin autocitas</strong>`:' <span class="hint">(identifíquese en Autoría para excluir sus autocitas)</span>'}</dd></div>
+    <div><dt>FWCI (OpenAlex):</dt> <dd>${o.fwci!=null?num(o.fwci):'—'}</dd></div>
+    <div><dt>Percentil normalizado:</dt> <dd>${pct!=null?Math.round(pct*100)+(o.citation_normalized_percentile.is_in_top_10_percent?' · entre el 10 % más citado':''):'—'}</dd></div></dl>
+    ${cby.length?`<div class="bars" aria-label="Citas por año">${cby.map(x=>`<i style="height:${x.cited_by_count/mx*100}%" title="${x.year}: ${x.cited_by_count}"></i>`).join('')}</div><div class="bars-x">${cby.map(x=>`<span>${String(x.year).slice(2)}</span>`).join('')}</div>`:''}
+    ${age<=2?'<p class="small" style="margin:8px 0 0">Obra reciente: el FWCI y el percentil aún no son estables.</p>':''}
+    <p class="small" style="margin:8px 0 0">OpenAlex enlaza menos referencias que las bases comerciales: su recuento suele ser más conservador. Si aplica estos datos, OpenAlex pasa a ser su fuente única.</p>
+    <button class="btn sec" data-apply="ind">Aplicar OpenAlex al formulario</button>`:'<p class="small">OpenAlex no tiene este DOI.</p>'}
+    ${(()=>{const D=srcData();const ks=Object.keys(D);return ks.length>1?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0 10px"><h4 style="font-size:16px">Otras fuentes de citas</h4><ul class="alist">${ks.map(k=>`<li><span style="flex:1"><strong>${esc(k)}</strong>: ${esc(D[k].citas)} citas${D[k].sin?' sin autocitas':''}${D[k].norm?' · '+esc(D[k].norm.replace(/ \((OpenAlex|Dimensions)\)/,'')):''}${k==='Dimensions'&&IMP.dim.relative_citation_ratio!=null?' · RCR '+num(IMP.dim.relative_citation_ratio):''}</span><button class="btn sec" type="button" data-src="${esc(k)}" style="min-height:32px;padding:4px 10px">Usar</button></li>`).join('')}</ul><p class="small" style="margin:6px 0 0">Use una sola fuente. También puede cambiarla en el desplegable «Fuente única de citación» del formulario.</p>`:''})()}</section>
+   <section class="imp-card"><h4>Acceso abierto y depósito</h4><dl><div><dt>Estado:</dt> <dd>${esc(OAST[oas.st]||oas.st||'—')}${oas.license?' · '+esc(oas.license):''}</dd></div></dl>
+    ${oas.journal?`<p class="small" style="margin:6px 0 0">Publicada en abierto en la propia revista${oas.license?' con licencia '+esc(oas.license):''}.</p>`:''}
+    ${L.length?`<p class="small" style="margin:8px 0 2px">Copias en repositorios: marque todas las que quiera citar.</p><ul class="alist">${L.map((x,i)=>`<li><input type="checkbox" name="imp-loc" value="${i}" checked aria-label="Citar ${esc(x.repo)}"><span><strong>${esc(x.repo)}</strong>${x.handle?' · Handle '+esc(x.handle):''}<br><span class="hint">${esc([VERS[x.version]||x.version,lic(x.license),'vía '+x.from].filter(Boolean).join(' · '))}</span><br><select class="acc-sel" data-acc="${i}" aria-label="Acceso de esta copia">${ACCOPT.map(([k,t])=>`<option value="${k}" ${accSel(x.acc)===k?'selected':''}>${t}</option>`).join('')}</select><br><a href="${esc(x.url)}">${esc(x.url)}</a></span></li>`).join('')}</ul>`:'<p class="small">OpenAlex no registra copias en repositorios. Compruébelo en OpenAIRE, que también recoge depósitos embargados o solo de metadatos.</p>'}
+    ${rl.preprints.length||rl.data.length?`<p class="small" style="margin:8px 0 0">${rl.preprints.length?'Preprint enlazado: '+rl.preprints.map(esc).join(', ')+'. ':''}${rl.data.length?'Datos o materiales vinculados: '+rl.data.map(esc).join(', ')+'.':''}</p>`:''}
+    <div class="imp-actions"><button class="btn sec" data-openaire="1">Comprobar en OpenAIRE</button><a class="small" href="https://www.base-search.net/Search/Results?lookfor=${encodeURIComponent(IMP.doi)}">Buscar en BASE</a><a class="small" href="https://explore.openaire.eu/search/find?fv0=${encodeURIComponent(IMP.doi)}&f0=q">Ver en OpenAIRE Explore</a></div>
+    <p class="small" id="oaire-st" style="margin:6px 0 0"></p>
+    <button class="btn sec" data-apply="oa">Aplicar al formulario</button></section>
+   <section class="imp-card"><h4>Atención social (Altmetric)</h4>${IMP.alt?`<dl>${ALTF.map(([k,t])=>{const v=k==='mendeley'?+(IMP.alt.readers?.mendeley||0):+(IMP.alt[k]||0);return v?`<div><dt>${t}:</dt> <dd>${v}</dd></div>`:''}).join('')||'<div>Sin menciones registradas.</div>'}</dl>
+    <p class="small" style="margin:8px 0 0">Recuentos públicos de Altmetric. Las menciones en políticas y patentes son las más relevantes para el impacto social; identifique después los documentos concretos.</p>
+    ${IMP.alt.details_url?`<p class="small" style="margin:4px 0 0"><a href="${esc(IMP.alt.details_url)}">Ver la ficha en Altmetric</a></p>`:''}<button class="btn sec" data-apply="alt">Aplicar al formulario</button>`:`<p class="small">Desde noviembre de 2025 la API de Altmetric exige una clave, así que sus datos no pueden importarse. Esta es su insignia oficial con el desglose de menciones (políticas, patentes, noticias, Wikipedia, lectores): traslade a mano lo relevante a «Impacto social».</p><div class="altmetric-embed" data-badge-type="donut" data-badge-details="right" data-doi="${esc(IMP.doi)}" data-hide-no-mentions="false"></div><p class="small" style="margin:6px 0 0"><a href="https://www.altmetric.com/details/doi/${esc(IMP.doi)}">Abrir en Altmetric</a></p>`}</section>
+   <section class="imp-card"><h4>Buscar la aportación en otras fuentes</h4><p class="small" style="margin:0 0 8px">Abra la fuente que vaya a usar en su defensa; algunas requieren suscripción institucional.</p>
+    <div class="imp-actions" style="margin-top:0"><a class="small" href="https://www.scopus.com/results/results.uri?src=s&sot=b&sdt=b&s=${encodeURIComponent('DOI('+IMP.doi+')')}">Scopus</a><a class="small" href="https://www.webofscience.com/wos/woscc/basic-search">Web of Science</a><button class="btn sec" type="button" data-copydoi="1" style="min-height:32px;padding:4px 10px">Copiar DOI</button><a class="small" href="https://app.dimensions.ai/discover/publication?search_mode=content&search_type=kws&search_field=doi&search_text=${encodeURIComponent(IMP.doi)}">Dimensions</a><a class="small" href="https://www.lens.org/lens/search/scholar/list?q=${encodeURIComponent('"'+IMP.doi+'"')}">The Lens (citas desde patentes)</a><a class="small" href="https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO=${encodeURIComponent(m.title||IMP.doi)}">Dialnet</a><a class="small" href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+(m.title||IMP.doi)+'"')}">Google Académico</a></div>
+    <p class="small" style="margin:8px 0 0">En Web of Science, pegue el DOI en la búsqueda con el campo «DOI».</p></section>
+   <section class="imp-card"><h4>Análisis cualitativo de las citas</h4><p class="small" style="margin:0 0 8px">Quién cita (países, instituciones, disciplinas y revistas, según OpenAlex) y cómo cita (función de la cita, citas influyentes y fragmentos de contexto, según Semantic Scholar).</p>
+    <div id="cit-out">${IMP.cit?citHTML():''}</div><div class="imp-actions" style="margin-top:6px"><button class="btn sec" data-cit="1">Analizar las citas</button>${IMP.cit?'<button class="btn sec" data-apply="cit">Aplicar al formulario</button>':''}</div><p class="small" id="cit-st" style="margin:6px 0 0"></p></section>
+   ${issns.length?`<section class="imp-card"><h4>Revista: indexación y métricas</h4><dl><div><dt>Revista:</dt> <dd>${esc(m.venue||'—')}</dd></div><div><dt>ISSN:</dt> <dd>${esc(issns.join(', '))}</dd></div>${src.is_in_doaj?'<div><dt>DOAJ:</dt> <dd>incluida</dd></div>':''}</dl>
+    <p class="small" style="margin:8px 0">MIAR, SJR, JCR y Dialnet Métricas no permiten consultar sus datos desde otra web: ábralos con estos enlaces y anote el dato del año de publicación (${esc(m.year||'—')}). Son indicadores del medio de difusión: complementarios, nunca sustitutos de los de la aportación.</p>
+    <div class="imp-actions"><a class="small" href="https://miar.ub.edu/issn/${esc(issns[0])}">MIAR</a><a class="small" href="https://www.scimagojr.com/journalsearch.php?q=${esc(issns[0])}">SJR (Scimago)</a><a class="small" href="https://jcr.clarivate.com/">JCR (Clarivate)</a><a class="small" href="https://dialnet.unirioja.es/metricas/">Dialnet Métricas</a></div><p class="small" style="margin:6px 0 0">En JCR y Dialnet Métricas, busque la revista por su título o ISSN.</p></section>`:''}
+  </div>
+  ${m.abs?`<details class="imp-card" style="margin-top:14px"><summary>Resumen de la obra (abstract), como punto de partida</summary><p class="small" style="margin:8px 0">Úselo para inspirarse al redactar el avance y la originalidad, no para copiarlo: el «Breve resumen» de la convocatoria no es el abstract, sino una explicación con sus palabras de la contribución y de su papel en ella.</p><div class="abs">${esc(m.abs)}</div></details>`:'<p class="small" style="margin-top:12px">No hay abstract disponible en Crossref ni en OpenAlex para esta obra.</p>'}
+  <div class="imp-actions"><label class="inline"><input type="checkbox" id="imp-over"> Sustituir los campos que ya tienen texto</label><button class="btn" data-apply="all">Aplicar todo</button><span class="small" id="imp-applied"></span></div>`;
+  altBadge();
+}
+const ALTF=[['cited_by_policies_count','Documentos de políticas'],['cited_by_patents_count','Patentes'],['cited_by_msm_count','Noticias'],['cited_by_wikipedia_count','Wikipedia'],['cited_by_feeds_count','Blogs'],['cited_by_posts_count','Publicaciones en redes'],['mendeley','Lectores en Mendeley']];
+const INTENT={methodology:'metodología',result:'resultados',background:'antecedentes o marco'};
+const top=(arr,n)=>{const m=new Map();arr.forEach(x=>{if(x)m.set(x,(m.get(x)||0)+1)});return[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n)};
+async function analyzeCites(){
+  const st=$('#cit-st');st.textContent='Analizando las citas…';const out={};
+  if(IMP.oa&&IMP.oa.cited_by_count){
+    try{const j=await getJSON(`https://api.openalex.org/works?filter=cites:${short(IMP.oa.id)}&per_page=200&select=authorships,primary_location,primary_topic,publication_year`);
+      const W=j.results||[];out.n=W.length;out.total=j.meta?.count??W.length;
+      out.countries=top(W.flatMap(w=>[...new Set((w.authorships||[]).flatMap(a=>a.countries||[]))]),6);
+      out.inst=top(W.flatMap(w=>[...new Set((w.authorships||[]).flatMap(a=>(a.institutions||[]).map(i=>i.display_name)))]),5);
+      out.fields=top(W.map(w=>w.primary_topic?.field?.display_name),5);
+      out.venues=top(W.map(w=>w.primary_location?.source?.display_name),5);
+    }catch(e){out.oaErr=true}
+  }
+  try{const j=await getJSON(`https://api.semanticscholar.org/graph/v1/paper/DOI:${encodeURI(IMP.doi)}/citations?fields=intents,contexts,isInfluential,title,year&limit=100`);
+    const C=j.data||[];out.s2n=C.length;out.infl=C.filter(c=>c.isInfluential).length;
+    out.intents=top(C.flatMap(c=>c.intents||[]),3);
+    out.ctx=C.filter(c=>(c.contexts||[]).length&&((c.intents||[]).some(i=>i!=='background')||c.isInfluential)).slice(0,4).map(c=>({t:c.citingPaper?.title||'',y:c.citingPaper?.year||'',x:c.contexts[0],i:(c.intents||[]).map(i=>INTENT[i]||i).join(', ')}));
+  }catch(e){out.s2Err=e.status===429?'Semantic Scholar ha limitado temporalmente las consultas; inténtelo en un minuto.':'Semantic Scholar no respondió o no tiene este DOI.'}
+  IMP.cit=out;renderImport();$('#cit-st').textContent=out.s2Err||'';
+}
+const lst=a=>a.map(([k,v])=>`${esc(k)} (${v})`).join(', ');
+function citHTML(){const c=IMP.cit;if(!c)return'';const R2=x=>x.map(([k,v])=>[REG.of(k),v]);
+  return`<dl>${c.n?`<div><dt>Citas analizadas:</dt> <dd>${c.n} de ${c.total} (OpenAlex)</dd></div>`:''}${c.countries&&c.countries.length?`<div><dt>Países:</dt> <dd>${lst(R2(c.countries))}</dd></div>`:''}${c.inst&&c.inst.length?`<div><dt>Instituciones:</dt> <dd>${lst(c.inst)}</dd></div>`:''}${c.fields&&c.fields.length?`<div><dt>Disciplinas:</dt> <dd>${lst(c.fields)}</dd></div>`:''}${c.venues&&c.venues.length?`<div><dt>Revistas:</dt> <dd>${lst(c.venues)}</dd></div>`:''}
+  ${c.s2n?`<div><dt>Función de la cita:</dt> <dd>${lst(c.intents.map(([k,v])=>[INTENT[k]||k,v]))||'sin clasificar'} · ${c.infl} influyente${c.infl===1?'':'s'} (Semantic Scholar, ${c.s2n} citas)</dd></div>`:''}</dl>
+  ${c.ctx&&c.ctx.length?`<p class="small" style="margin:8px 0 4px">Fragmentos de contexto para leer y verificar:</p><ul class="alist">${c.ctx.map(x=>`<li><span>«${esc(x.x.slice(0,260))}${x.x.length>260?'…':''}»<br><span class="hint">${esc(x.t)}${x.y?' ('+x.y+')':''}${x.i?' · '+esc(x.i):''}</span></span></li>`).join('')}</ul>`:''}`}
+function setF(id,val,over,src){
+  if(val==null||val==='')return 0;const el=$('#'+id);
+  if(el.value.trim()&&!over&&el.value.trim()!==String(val))return 0;
+  el.value=val;el.classList.add('imported');el.title='Importado de '+src+' el '+IMP.date;return 1;
+}
+function applyBlock(k){
+  const over=$('#imp-over').checked;let c=0;const m=meta(),o=IMP.oa||{};
+  if(k==='bib'||k==='all'){
+    c+=setF('titulo',[m.title,[m.venue,m.year].filter(Boolean).join(', ')].filter(Boolean).join('. '),over,'Crossref');
+    c+=setF('pid',IMP.doi,over,'Crossref');c+=setF('anio',m.year,over,'Crossref');c+=setF('lengua',m.lang,over,'OpenAlex');
+    if(m.type)c+=setF('tipo',m.type,over,'Crossref');
+    if(m.funders.length)c+=setF('origen','Financiación: '+m.funders.join('; ')+'.',over,'Crossref');
+    if(m.sdg.length)c+=setF('prioridad','Se vincula con '+m.sdg.join(', ')+'.',over,'OpenAlex');
+  }
+  if(k==='aut'||k==='all'){
+    const sel=document.querySelector('input[name=imp-me]:checked');const i=sel?+sel.value:IMP.me;const A=IMP.authors,n=A.length;
+    if(n)c+=setF('autoria',n===1?'unica':'co',over,'Crossref');
+    if(i>=0&&n>1){const a=A[i];c+=setF('posicion',`firmante ${ord(i+1)} de ${n}${a.corr?', autor/a de correspondencia':''}`,over,'Crossref')}
+    const cs=[...new Set(A.flatMap(a=>a.countries))];
+    if(cs.length>1)c+=setF('autjust',`Colaboración internacional entre equipos de ${yjoin(cs.map(x=>REG.of(x)))}.`,over,'OpenAlex');
+    if(i!==IMP.me){IMP.me=i;selfCites().then(renderImport)}
+  }
+
+  if((k==='alt'||k==='all')&&IMP.alt){const a=IMP.alt;const parts=[['cited_by_policies_count','documento','documentos de políticas públicas'],['cited_by_patents_count','patente','patentes'],['cited_by_msm_count','noticia','noticias en medios'],['cited_by_wikipedia_count','artículo de Wikipedia','artículos de Wikipedia']].filter(([f])=>+a[f]).map(([f,s1,pl])=>`${a[f]} ${+a[f]===1?s1.replace('documento','documento de políticas públicas'):pl}`);
+    if(parts.length)c+=setF('social',`Según Altmetric (consulta ${IMP.date}), la aportación aparece citada en ${yjoin(parts)}. [Completar: identifique los documentos o agentes más relevantes y qué uso hacen de ella.]`,over,'Altmetric');
+    const md=+(a.readers?.mendeley||0);if(md)c+=setF('otros',`${md} lectores la han guardado en Mendeley.`,over,'Altmetric')}
+  if((k==='cit'||k==='all')&&IMP.cit){const x=IMP.cit;const ps=[];
+    if(x.countries&&x.countries.length)ps.push(`Las citas proceden de trabajos de ${x.countries.length>4?'investigadores de '+x.countries.length+' países, entre ellos ':''}${yjoin(x.countries.slice(0,4).map(([k])=>REG.of(k)))}`);
+    if(x.fields&&x.fields.length>1)ps.push(`y de disciplinas como ${yjoin(x.fields.slice(0,3).map(([k])=>k))}`);
+    let t=ps.join(', ');if(t)t+='.';
+    if(x.s2n){const meth=(x.intents.find(([k])=>k==='methodology')||[0,0])[1],res=(x.intents.find(([k])=>k==='result')||[0,0])[1];
+      const pl=n=>n===1;const bits=[meth?`${meth} ${pl(meth)?'la utiliza':'la utilizan'} por su metodología`:'',res?`${res} por sus resultados`:'',x.infl?`${x.infl} ${pl(x.infl)?'se considera influyente':'se consideran influyentes'}`:''].filter(Boolean);
+      if(bits.length)t+=` Según Semantic Scholar, de ${x.s2n} citas analizadas, ${yjoin(bits)}.`}
+    if(t)c+=setF('contexto',t.trim()+' [Completar: lea las citas clave y describa cómo usan su trabajo.]',over,'OpenAlex y Semantic Scholar')}
+  if((k==='ind'||k==='all')&&IMP.oa){
+    const o2=IMP.oa;c+=useSource('OpenAlex');
+    if(o2.primary_location?.source?.is_in_doaj)c+=setF('medio','La revista está incluida en DOAJ.',over,'OpenAlex');
+  }
+  if(k==='oa'||k==='all'){
+    const L=IMP.L||locations();const sel=[...document.querySelectorAll('input[name=imp-loc]:checked')].map(i=>L[+i.value]).filter(Boolean);
+    const s=oaState(sel);if(s.ap)c+=setF('apertura',s.ap,over,'OpenAlex');if(s.license)c+=setF('licencia',s.license,over,'OpenAlex');
+    if(sel.length)c+=setF('repo',yjoin(sel.map(x=>`${x.repo} (${[VERS[x.version]||'',x.acc.k==='open'?'':x.acc.t,x.handle?'Handle '+x.handle:x.url].filter(Boolean).join(', ')})`)),over,sel[0].from);
+    const rl=related();const dd=[rl.preprints.length?`El preprint está disponible en abierto (${rl.preprints.join(', ')}).`:'',rl.data.length?`Los datos o materiales vinculados están disponibles en abierto (${rl.data.join(', ')}).`:''].filter(Boolean).join(' ');
+    if(dd)c+=setF('datos',dd,over,'Crossref');
+  }
+  update();$('#imp-applied').textContent=c?`${c} campo${c===1?'':'s'} rellenado${c===1?'':'s'}, marcados en el formulario.`:'Ningún campo cambiado: ya tenían texto. Marque «Sustituir» si quiere reemplazarlos.';
+}
+async function checkOpenAire(){
+  const st=$('#oaire-st');st.textContent='Consultando OpenAIRE…';
+  try{
+    const j=await getJSON(`https://api.openaire.eu/graph/v3/research-products?pid=${encodeURIComponent(IMP.doi)}`);
+    const res=j.results||j.response?.results||[];const out=[];
+    res.forEach(r=>(r.instances||r.instance||[]).forEach(ins=>{
+      const host=ins.hostedBy||ins.hostedby||{};const name=host.value||host.name||'';
+      const urls=ins.urls||ins.url||[];const ar=ins.accessRight||ins.accessright||{};const acc=accessOf(ar.label,ar.code,ins.embargoEndDate||r.embargoEndDate);
+      const venue=(meta().venue||'').toLowerCase();
+      urls.forEach(u=>{const h=handleOf(u);if(!/doi\.org\//i.test(u)&&(h||name.toLowerCase()!==venue))out.push({repo:name||'Repositorio',url:u,handle:h,version:/preprint/i.test(ins.type||'')?'submittedVersion':'',acc,license:ins.license||'',from:'OpenAIRE'})});
+    }));
+    IMP.openaire=out;
+    const msg=out.length?`OpenAIRE registra ${out.length} copia${out.length===1?'':'s'} en repositorio.`:'OpenAIRE no registra copias en repositorio para este DOI. La ausencia no prueba que no exista el depósito: compruébelo en su repositorio o en BASE.';
+    renderImport();$('#oaire-st').textContent=msg;
+  }catch(e){st.textContent=e.status?`OpenAIRE respondió con un error (${e.status}). Pruebe más tarde o use los enlaces.`:'No se pudo conectar con OpenAIRE. Use los enlaces para comprobarlo.'}
+}
+function setMode(m){$('#imp').hidden=m==='simple';try{localStorage.setItem('bn-mode',m)}catch(e){}}
+$$('input[name=mode]').forEach(r=>r.addEventListener('change',()=>setMode(r.value)));
+try{const m=localStorage.getItem('bn-mode');if(m){const r=document.querySelector(`input[name=mode][value=${m}]`);if(r){r.checked=true;setMode(m)}}}catch(e){}
+$('#imp-form').addEventListener('submit',runImport);
+$('#imp-out').addEventListener('change',e=>{const s2=e.target.closest('[data-acc]');if(s2&&IMP.L){IMP.L[+s2.dataset.acc].acc=ACCMAP[s2.value]}});
+$('#fuente').addEventListener('change',()=>{const v=$('#fuente').value;if(!IMP.date)return;const D=srcData();
+  if(D[v]){useSource(v);update();return}
+  let cl=0;for(const f of['citas','norm','pct']){const el=$('#'+f);if(el.classList.contains('imported')){el.value='';el.classList.remove('imported');cl++}}
+  if(cl){$('#sinauto').checked=false;update();const st=document.getElementById('imp-applied');if(st)st.textContent=`Ha elegido ${v||'otra fuente'}: se han vaciado las cifras importadas. Introduzca las de esa fuente.`}});
+$('#imp-out').addEventListener('click',e=>{const us=e.target.closest('[data-src]');if(us){const n=useSource(us.dataset.src);update();$('#imp-applied').textContent=`Fuente: ${us.dataset.src}. ${n} campo${n===1?'':'s'} actualizado${n===1?'':'s'}.`;return}if(e.target.closest('[data-cit]')){analyzeCites();return}const cd=e.target.closest('[data-copydoi]');if(cd){navigator.clipboard?.writeText(IMP.doi).then(()=>cd.textContent='DOI copiado',()=>cd.textContent=IMP.doi);return}const a=e.target.closest('[data-apply]');if(a){applyBlock(a.dataset.apply);return}if(e.target.closest('[data-openaire]'))checkOpenAire()});
+$('#form').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('imported')});
+try{$('#imp-orcid').value=localStorage.getItem('bn-orcid')||''}catch(e){}
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener noreferrer'}},true);
 /* restaurar borrador */
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(saved)write(saved);else update();

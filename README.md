@@ -15,9 +15,7 @@ Guía y generador para redactar los indicios de relevancia e impacto de las apor
 - **Errores frecuentes y casos comentados**, con datos simulados.
 - **Generador.** Compone el «Breve resumen» y los «Indicios de calidad e impacto» en el orden exigido por la convocatoria, con contador de caracteres y revisión automática de problemas habituales. Los borradores se guardan solo en el navegador de cada persona.
 
-## Versión 2.0 (en pruebas)
-
-**Acceso:** https://adelvaz.github.io/bibliometria-narrativa/v2/
+## Novedades de la versión 2.0
 
 Añade la importación de datos desde el DOI de la aportación:
 
@@ -45,7 +43,7 @@ La aplicación es un único archivo HTML sin dependencias de servidor. Basta con
 
 | Convocatoria | Normativa de referencia |
 | --- | --- |
-| 2025 | Resolución de la CNEAI de 10 de diciembre de 2025 (criterios); Resolución de 11 de diciembre de 2025, BOE-A-2025-26119 (convocatoria); baremo de ANECA de diciembre de 2025 |
+| 2025 (versiones 1.0 y 2.0) | Resolución de la CNEAI de 10 de diciembre de 2025 (criterios); Resolución de 11 de diciembre de 2025, BOE-A-2025-26119 (convocatoria); baremo de ANECA de diciembre de 2025 |
 
 El recurso se actualizará con cada nueva convocatoria. Consulte el historial de versiones del repositorio para conocer los cambios.
 
