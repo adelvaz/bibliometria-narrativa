@@ -43,6 +43,7 @@ La aplicación es un único archivo HTML sin dependencias de servidor. Basta con
 
 | Convocatoria | Normativa de referencia |
 | --- | --- |
+| 2026 (versión 2.1) | Resolución de la CNEAI de 4 de diciembre de 2026 (criterios aprobados por el Pleno el 3 de diciembre y enviados al BOE; [noticia de ANECA](https://www.aneca.es/en/-/criterios-sexenios-2026)). Novedades: discapacidad igual o superior al 33 % entre los supuestos de conciliación y hasta cinco extraordinarias en el subcampo 6.2. Baremo de 2026 pendiente: se aplican provisionalmente los pesos de 2025. |
 | 2025 (versiones 1.0 y 2.0) | Resolución de la CNEAI de 10 de diciembre de 2025 (criterios); Resolución de 11 de diciembre de 2025, BOE-A-2025-26119 (convocatoria); baremo de ANECA de diciembre de 2025 |
 
 El recurso se actualizará con cada nueva convocatoria. Consulte el historial de versiones del repositorio para conocer los cambios.
