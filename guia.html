@@ -23,7 +23,7 @@
 <figure>
 <svg class="flow" viewBox="0 0 760 1180" role="img" aria-labelledby="ft fd" xmlns="http://www.w3.org/2000/svg">
 <title id="ft">Flujograma de uso del formulario</title>
-<desc id="fd">Para cada aportación: si tiene DOI, modo con captura de datos (consultar, revisar y aplicar tarjetas, elegir la fuente de citas); si no, formulario simple (rellenar a mano e indicar fuente y fecha). Después, redactar el avance, completar CRediT, impacto social y ciencia abierta, leer las alertas y corregir hasta que no queden pendientes; copiar, verificar y pegar en la aplicación de ANECA, vaciar el formulario y pasar a la siguiente aportación.</desc>
+<desc id="fd">Para cada aportación: si tiene DOI, modo con captura de datos o con Dialnet CRIS (consultar el DOI o cargar el Excel de Dialnet CRIS, revisar y aplicar tarjetas e indicadores del medio, elegir una sola fuente de citas); si no, formulario simple (rellenar a mano e indicar fuente y fecha). Después, redactar el avance, completar CRediT, impacto social y ciencia abierta, leer las alertas y corregir hasta que no queden pendientes; copiar, verificar y pegar en la aplicación de ANECA, vaciar el formulario y pasar a la siguiente aportación.</desc>
 <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker></defs>
 <style>
 text{font:14px 'Public Sans',system-ui,sans-serif;fill:var(--ink)}
@@ -47,19 +47,20 @@ text{font:14px 'Public Sans',system-ui,sans-serif;fill:var(--ink)}
 <path d="M480,132 L570,132 L570,186" class="ar" marker-end="url(#h)"/>
 <text x="542" y="124" class="lab">No</text>
 <rect x="55.0" y="186.0" width="270" height="56" rx="8" class="mode"/>
-<text x="190" y="219.0" text-anchor="middle">Modo «Con captura de datos»</text>
+<text x="190" y="210.0" text-anchor="middle">Modo «Con captura de datos»</text>
+<text x="190" y="228.0" text-anchor="middle">o «Con Dialnet CRIS»</text>
 <path d="M190,242 L190,276" class="ar" marker-end="url(#h)"/>
 <rect x="55.0" y="276.0" width="270" height="56" rx="8" class="step"/>
-<text x="190" y="300.0" text-anchor="middle">Escribir el DOI y el ORCID</text>
-<text x="190" y="318.0" text-anchor="middle">y pulsar «Consultar»</text>
+<text x="190" y="300.0" text-anchor="middle">Consultar el DOI o, en modo CRIS,</text>
+<text x="190" y="318.0" text-anchor="middle">cargar el Excel y elegir la obra</text>
 <path d="M190,332 L190,366" class="ar" marker-end="url(#h)"/>
 <rect x="55.0" y="366.0" width="270" height="56" rx="8" class="step"/>
 <text x="190" y="390.0" text-anchor="middle">Revisar las tarjetas y aplicar</text>
-<text x="190" y="408.0" text-anchor="middle">cada bloque o «Aplicar todo»</text>
+<text x="190" y="408.0" text-anchor="middle">bloques e indicadores del medio</text>
 <path d="M190,422 L190,456" class="ar" marker-end="url(#h)"/>
 <rect x="55.0" y="456.0" width="270" height="56" rx="8" class="step"/>
-<text x="190" y="480.0" text-anchor="middle">Elegir la fuente de citas</text>
-<text x="190" y="498.0" text-anchor="middle">en el desplegable</text>
+<text x="190" y="480.0" text-anchor="middle">Elegir una sola fuente de citas</text>
+<text x="190" y="498.0" text-anchor="middle">(abiertas, Dialnet CRIS o enlaces)</text>
 <rect x="435.0" y="186.0" width="270" height="56" rx="8" class="mode"/>
 <text x="570" y="219.0" text-anchor="middle">Modo «Formulario simple»</text>
 <path d="M570,242 L570,276" class="ar" marker-end="url(#h)"/>
@@ -111,7 +112,7 @@ text{font:14px 'Public Sans',system-ui,sans-serif;fill:var(--ink)}
 </figure>
 
 <h2>1. Elegir el modo</h2>
-<p>El selector situado bajo el título del generador ofrece tres modos. Ambos alimentan el mismo formulario y producen el mismo texto, y se puede cambiar de uno a otro sin perder lo escrito.</p>
+<p>El selector situado bajo el título del generador ofrece tres modos. Los tres alimentan el mismo formulario y producen el mismo texto, y se puede cambiar de uno a otro sin perder lo escrito.</p>
 <ul>
 <li><b>Con captura de datos.</b> Recomendado cuando la aportación tiene DOI. Muestra el panel «Importar desde DOI» y consulta solo fuentes abiertas.</li>
 <li><b>Con Dialnet CRIS.</b> Para quien dispone de la exportación en Excel de su portal de producción científica: se elige la obra en la lista, se consultan primero las fuentes abiertas y se añaden las citas de Web of Science, Scopus y Dialnet Métricas y los indicadores del medio del año de publicación.</li>
