@@ -15,6 +15,13 @@ Guía y generador para redactar los indicios de relevancia e impacto de las apor
 - **Errores frecuentes y casos comentados**, con datos simulados.
 - **Generador.** Compone el «Breve resumen» y los «Indicios de calidad e impacto» en el orden exigido por la convocatoria, con contador de caracteres y revisión automática de problemas habituales. Los borradores se guardan solo en el navegador de cada persona.
 
+## Novedades de la versión 2.2
+
+- **Exportación de Dialnet CRIS:** en el modo de captura se puede cargar la exportación de documentos en Excel (.xlsx) de los portales de producción científica Dialnet CRIS. Se lee en el navegador, sin enviarse a ningún servidor.
+- **Orden de preferencia:** primero las fuentes abiertas (Crossref, OpenAlex, OpenAIRE, Dimensions, OpenCitations, Semantic Scholar), después la exportación de Dialnet CRIS (Web of Science, Scopus, Dialnet Métricas e indicadores del medio del año de publicación) y, para lo que falte, enlaces de búsqueda.
+- **Indicadores del medio:** JIF, JCI, SJR, CiteScore, IDR, Sello FECYT, CIRC y CARHUS Plus, con categoría y posición, redactados en la narrativa; se proponen dos según el campo.
+- **Avisos de mezcla de fuentes:** la revisión avisa cuando la citación normalizada procede de otra base que las citas y cuando se usan fuentes distintas en aportaciones diferentes.
+
 ## Novedades de la versión 2.0
 
 Añade la importación de datos desde el DOI de la aportación:

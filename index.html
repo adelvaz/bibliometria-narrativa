@@ -199,7 +199,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 <header class="hero">
   <div class="wrap">
-    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.1 · <span id="upd">actualizada el <time datetime="2026-12-04T15:27+01:00">4/12/2026, 15:27</time></span> · <a href="https://forms.cloud.microsoft/e/aBiss0emcH" style="color:inherit">Valore la herramienta</a></div>
+    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.2 · <span id="upd">actualizada el <time datetime="2026-12-08T12:35+01:00">8/12/2026, 12:35</time></span> · <a href="https://forms.cloud.microsoft/e/aBiss0emcH" style="color:inherit">Valore la herramienta</a></div>
     <h1>Bibliometría narrativa para sexenios de investigación</h1>
     <p class="lead">Guía y generador para redactar los indicios de relevancia e impacto de cada aportación conforme a los criterios CNEAI de la convocatoria 2026 y al baremo ANECA vigente.</p>
     <div class="ruler" aria-label="Baremo de cada aportación">
@@ -380,7 +380,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     <div class="imp-panel" id="imp">
       <div class="imp-head">
         <h3>Importar desde DOI</h3>
-        <p class="note" style="margin:8px 0">Los indicadores de citación que se importan proceden de OpenAlex y, como alternativas, de Dimensions y OpenCitations. Si su defensa se apoya en otra fuente (Web of Science, Scopus, Dialnet Métricas, Google Académico…), consúltela directamente y sustituya las cifras. La elección debe atender al campo de evaluación, a la tipología de la aportación y a la fuente cuya cobertura represente con mayor fidelidad la comunidad científica en la que se inscribe.</p>
+        <p class="note" style="margin:8px 0">Los indicadores de citación que se importan proceden de OpenAlex y, como alternativas, de Dimensions y OpenCitations. Si su defensa se apoya en otra fuente, use por este orden: la exportación de Dialnet CRIS de su universidad (Web of Science, Scopus, Dialnet Métricas), si dispone de ella, y los enlaces de búsqueda para el resto (Google Académico…). La elección debe atender al campo de evaluación, a la tipología de la aportación y a la fuente cuya cobertura represente con mayor fidelidad la comunidad científica en la que se inscribe.</p>
         <p class="small">Consulta Crossref, OpenAlex, Dimensions y OpenCitations, muestra la insignia de Altmetric y, si lo pide, OpenAIRE y Semantic Scholar. Se envía el DOI y el identificador público del autor en OpenAlex; el ORCID se compara en su navegador y lo que escribe no sale de él. Solo funciona en la versión web con conexión.</p>
       </div>
       <form id="imp-form" class="imp-row" autocomplete="off">
@@ -388,6 +388,11 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
         <div class="f"><label for="imp-orcid">Su ORCID <span class="hint">opcional</span></label><input id="imp-orcid" placeholder="0000-0000-0000-0000"></div>
         <div class="f imp-go"><button class="btn" type="submit" id="imp-btn">Consultar</button></div>
       </form>
+      <div class="cris-box" style="border-top:1px dashed var(--line);margin-top:10px;padding-top:10px">
+        <label for="cris-file" class="small" style="display:block;margin-bottom:6px"><strong>¿Su universidad usa Dialnet CRIS?</strong> Cargue la exportación de documentos de su perfil en Excel (.xlsx) para añadir Web of Science, Scopus, Dialnet Métricas y los indicadores del medio del año de publicación. El archivo se lee en su navegador y no se envía a ningún sitio.</label>
+        <input type="file" id="cris-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"> <span class="small" id="cris-msg" role="status" aria-live="polite"></span>
+        <div id="cris-list"></div>
+      </div>
       <p class="small" id="imp-status" role="status" aria-live="polite"></p>
       <div id="imp-out"></div>
     </div>
@@ -821,6 +826,12 @@ function audit(d,o){
     if(d.citas&&!d.norm&&!d.pct&&!d.contexto)add('warn','Cita sin contexto: añada percentil, citación normalizada o quién cita y para qué.');
   }else if(!d.fuente)add('warn','Elija una fuente única de citación o indique que aún no hay citas.');
   {const AL=parseAlt(d.social);if(AL){add('info','Se han interpretado los datos pegados de Altmetric: las menciones en redes, prensa, políticas o patentes van al impacto social; los lectores de Mendeley, al uso académico.');if(AL.dim&&d.fuente!=='Dimensions')add('warn',`Altmetric muestra ${AL.dim} citas de Dimensions: no se han incluido para no mezclar fuentes de citación.`)}}
+  {const nm=(d.norm||'').match(/\b(CNCI|FWCI|FCR|RCR)\b/);const exp={CNCI:'Web of Science / InCites',FWCI:/OpenAlex/.test(d.norm)?'OpenAlex':'Scopus / SciVal',FCR:'Dimensions',RCR:'Dimensions'};
+   if(nm&&d.fuente&&d.fuente!=='ninguna'&&exp[nm[1]]!==d.fuente)add('warn',`La citación normalizada (${nm[1]}) procede de ${exp[nm[1]]}, pero las citas son de ${d.fuente}: no mezcle fuentes en el mismo indicio.`)}
+  {let H={};try{H=JSON.parse(localStorage.getItem('bn-fuentes')||'{}')}catch(e){}const id=(d.pid||d.titulo||'').trim().toLowerCase();
+   if(id&&d.fuente&&d.fuente!=='ninguna'){
+     const otras=[...new Set(Object.entries(H).filter(([k,v])=>k!==id&&v!==d.fuente).map(([k,v])=>v))];
+     if(otras.length)add('warn',`En otras aportaciones de este navegador usó ${otras.join(', ')} como fuente de citas: conviene emplear la misma en las cinco.`)}}
   if(/\b(índice|indice)\s*h\b|\bh[- ]?index\b/i.test(free+d.medio))add('bad','El índice h es un indicador de autor: no procede para defender una aportación.');
   if(/\b(q[1-4]|cuartil|jif|factor de impacto|sjr|citescore)\b/i.test(free+d.medio)&&!(d.pct||d.norm||d.contexto))add('warn','El impacto de la revista solo es complementario: acompáñelo de evidencias de la propia aportación.');
   if(/\b(colegas|compañer[oa]s|del departamento|más citad[oa] de)\b/i.test(free))add('bad','Evite comparaciones individuales o listas autoelaboradas.');
@@ -857,7 +868,7 @@ function clearAll(){write({rotulos:true});$$('.imported').forEach(e=>{e.classLis
   if(window.IMP){for(const k in IMP)delete IMP[k]}const o=document.getElementById('imp-out');if(o){o.innerHTML='';$('#imp-status').textContent='';$('#imp-doi').value=''}}
 $$('.clear-all').forEach(b=>b.addEventListener('click',clearAll));
 $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const c=CASES[b.dataset.preset];write({...c.f,campo:c.campo,tipo:c.tipo,rotulos:true});$('#form').scrollIntoView({block:'start'})}));
-$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$('#'+b.dataset.copy).textContent,old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado: pulse Ctrl+C'}setTimeout(()=>b.textContent=old,2200);const f=$('#fb');if(f&&!f.dataset.seen){f.dataset.seen=1;f.classList.add('hl');setTimeout(()=>f.classList.remove('hl'),2600)}}));
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$('#'+b.dataset.copy).textContent,old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado: pulse Ctrl+C'}setTimeout(()=>b.textContent=old,2200);{const d=read();const id=(d.pid||d.titulo||'').trim().toLowerCase();if(id&&!/ejemplo/.test(id)&&d.fuente&&d.fuente!=='ninguna'){try{const H=JSON.parse(localStorage.getItem('bn-fuentes')||'{}');H[id]=d.fuente;localStorage.setItem('bn-fuentes',JSON.stringify(H))}catch(e){}}}const f=$('#fb');if(f&&!f.dataset.seen){f.dataset.seen=1;f.classList.add('hl');setTimeout(()=>f.classList.remove('hl'),2600)}}));
 
 /* casos */
 $('#case-tabs').innerHTML=Object.entries(CASES).map(([k,c],i)=>`<button class="chip" data-case="${k}" aria-pressed="${i===0}">${c.label}</button>`).join('');
@@ -902,12 +913,13 @@ async function runImport(e){
   const enc=encodeURIComponent(doi);
   const [cr,oa,dm,am,oc]=await Promise.allSettled([getJSON(`https://api.crossref.org/works/${enc}`),getJSON(`https://api.openalex.org/works/doi:${encodeURI(doi)}?${oaKey().slice(1)}`),getJSON(`https://metrics-api.dimensions.ai/doi/${encodeURI(doi)}`),Promise.reject(new Error('key')),getJSON(`https://api.opencitations.net/index/v2/citation-count/doi:${encodeURI(doi)}`)]);
   IMP.dim=dm.status==='fulfilled'&&dm.value&&dm.value.times_cited!=null?dm.value:null;IMP.alt=am.status==='fulfilled'?am.value:null;IMP.altErr=am.status==='rejected'?(am.reason&&am.reason.message==='timeout'?'no respondió a tiempo':'rechazó la consulta o no tiene datos'):'';IMP.cit=null;
-  IMP.oc=oc.status==='fulfilled'&&Array.isArray(oc.value)&&oc.value[0]?+oc.value[0].count:null;
+  IMP.oc=oc.status==='fulfilled'&&Array.isArray(oc.value)&&oc.value[0]?+oc.value[0].count:null;IMP.cris=typeof crisFind==='function'?crisFind(doi):null;
   $('#imp-btn').disabled=false;
   IMP.doi=doi;IMP.cr=cr.status==='fulfilled'?cr.value.message:null;IMP.oa=oa.status==='fulfilled'?oa.value:null;IMP.date=today();IMP.self=null;IMP.openaire=null;
   if(!IMP.cr&&!IMP.oa){
     const net=[cr,oa].some(r=>r.reason&&!r.reason.status);
     st.textContent=net?'No se pudo conectar con Crossref ni con OpenAlex. La importación solo funciona en la versión web publicada y con conexión; puede rellenar el formulario a mano.':'Ni Crossref ni OpenAlex tienen un registro para ese DOI. Compruébelo o rellene el formulario a mano.';
+    if(IMP.cris){st.textContent+=' Se muestran los datos de Dialnet CRIS.';$('#imp-out').innerHTML=crisCard(IMP.cris,true)}
     return;
   }
   st.textContent=`Datos obtenidos el ${IMP.date} de ${[IMP.cr&&'Crossref',IMP.oa&&'OpenAlex'].filter(Boolean).join(' y ')}. Revise cada bloque y aplíquelo al formulario.`;
@@ -983,7 +995,7 @@ function srcData(){const D={},o=IMP.oa;
   if(IMP.oc!=null)D['OpenCitations']={citas:String(IMP.oc),sin:false,norm:'',pct:''};
   return D}
 function useSource(name){const d=srcData()[name];if(!d)return 0;let c=0;$('#fuente').value=name;$('#fuente').classList.add('imported');
-  c+=setF('fecha',IMP.date,true,name);for(const f of['citas','norm','pct']){const el=$('#'+f);if(d[f]){c+=setF(f,d[f],true,name)}else if(el.classList.contains('imported')){el.value='';el.classList.remove('imported')}}
+  c+=setF('fecha',d.date||IMP.date,true,d.from||name);for(const f of['citas','norm','pct']){const el=$('#'+f);if(d[f]){c+=setF(f,d[f],true,name)}else if(el.classList.contains('imported')){el.value='';el.classList.remove('imported')}}
   $('#sinauto').checked=d.sin;return c}
 function altBadge(){if(IMP.alt||!document.querySelector('.altmetric-embed'))return;
   if(window._altmetric_embed_init){try{window._altmetric_embed_init()}catch(e){}return}
@@ -1014,7 +1026,7 @@ function renderImport(){
     ${age<=2?'<p class="small" style="margin:8px 0 0">Obra reciente: el FWCI y el percentil aún no son estables.</p>':''}
     <p class="small" style="margin:8px 0 0">OpenAlex enlaza menos referencias que las bases comerciales: su recuento suele ser más conservador. Si aplica estos datos, OpenAlex pasa a ser su fuente única.</p>
     <button class="btn sec" data-apply="ind">Aplicar OpenAlex al formulario</button>`:'<p class="small">OpenAlex no tiene este DOI.</p>'}
-    ${(()=>{const D=srcData();const ks=Object.keys(D);return ks.length>1?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0 10px"><h4 style="font-size:16px">Otras fuentes de citas</h4><ul class="alist">${ks.map(k=>`<li><span style="flex:1"><strong>${esc(k)}</strong>: ${esc(D[k].citas)} citas${D[k].sin?' sin autocitas':''}${D[k].norm?' · '+esc(D[k].norm.replace(/ \((OpenAlex|Dimensions)\)/,'')):''}${k==='Dimensions'&&IMP.dim.relative_citation_ratio!=null?' · RCR '+num(IMP.dim.relative_citation_ratio):''}</span><button class="btn sec" type="button" data-src="${esc(k)}" style="min-height:32px;padding:4px 10px">Usar</button></li>`).join('')}</ul><p class="small" style="margin:6px 0 0">Use una sola fuente. También puede cambiarla en el desplegable «Fuente única de citación» del formulario.</p>`:''})()}</section>
+    ${(()=>{const D=srcData();const ks=Object.keys(D);return ks.length>1?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0 10px"><h4 style="font-size:16px">Otras fuentes de citas</h4><ul class="alist">${ks.map(k=>`<li><span style="flex:1"><strong>${esc(k)}</strong>${D[k].from?' <span class="hint">vía Dialnet CRIS</span>':''}: ${esc(D[k].citas)} citas${D[k].sin?' sin autocitas':''}${D[k].norm?' · '+esc(D[k].norm.replace(/ \((OpenAlex|Dimensions)\)/,'')):''}${k==='Dimensions'&&IMP.dim&&IMP.dim.relative_citation_ratio!=null?' · RCR '+num(IMP.dim.relative_citation_ratio):''}</span><button class="btn sec" type="button" data-src="${esc(k)}" style="min-height:32px;padding:4px 10px">Usar</button></li>`).join('')}</ul><p class="small" style="margin:6px 0 0">Use una sola fuente. También puede cambiarla en el desplegable «Fuente única de citación» del formulario.</p>`:''})()}</section>
    <section class="imp-card"><h4>Acceso abierto y depósito</h4><dl><div><dt>Estado:</dt> <dd>${esc(OAST[oas.st]||oas.st||'—')}${oas.license?' · '+esc(oas.license):''}</dd></div></dl>
     ${oas.journal?`<p class="small" style="margin:6px 0 0">Publicada en abierto en la propia revista${oas.license?' con licencia '+esc(oas.license):''}.</p>`:''}
     ${L.length?`<p class="small" style="margin:8px 0 2px">Copias en repositorios: marque todas las que quiera citar.</p><ul class="alist">${L.map((x,i)=>`<li><input type="checkbox" name="imp-loc" value="${i}" checked aria-label="Citar ${esc(x.repo)}"><span><strong>${esc(x.repo)}</strong>${x.handle?' · Handle '+esc(x.handle):''}<br><span class="hint">${esc([VERS[x.version]||x.version,lic(x.license),'vía '+x.from].filter(Boolean).join(' · '))}</span><br><select class="acc-sel" data-acc="${i}" aria-label="Acceso de esta copia">${ACCOPT.map(([k,t])=>`<option value="${k}" ${accSel(x.acc)===k?'selected':''}>${t}</option>`).join('')}</select><br><a href="${esc(x.url)}">${esc(x.url)}</a></span></li>`).join('')}</ul>`:'<p class="small">OpenAlex no registra copias en repositorios. Compruébelo en OpenAIRE, que también recoge depósitos embargados o solo de metadatos.</p>'}
@@ -1139,6 +1151,132 @@ $('#fuente').addEventListener('change',()=>{const v=$('#fuente').value;$('#norm'
 $('#imp-out').addEventListener('click',e=>{const us=e.target.closest('[data-src]');if(us){const n=useSource(us.dataset.src);update();$('#imp-applied').textContent=`Fuente: ${us.dataset.src}. ${n} campo${n===1?'':'s'} actualizado${n===1?'':'s'}.`;return}if(e.target.closest('[data-cit]')){analyzeCites();return}const cd=e.target.closest('[data-copydoi]');if(cd){navigator.clipboard?.writeText(IMP.doi).then(()=>cd.textContent='DOI copiado',()=>cd.textContent=IMP.doi);return}const a=e.target.closest('[data-apply]');if(a){applyBlock(a.dataset.apply);return}if(e.target.closest('[data-openaire]'))checkOpenAire()});
 $('#form').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('imported')});
 try{$('#imp-orcid').value=localStorage.getItem('bn-orcid')||''}catch(e){}
+
+/* ---------- Dialnet CRIS: exportación «descarga de documentos» (.xlsx) ---------- */
+const CRIS=window.CRIS={recs:[],date:'',file:''};
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('zip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};const dec=new TextDecoder();
+  for(let i=0;i<n;i++){
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),fl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+fl));p+=46+fl+xl+cl;
+    out[name]=async()=>{const lf=dv.getUint16(off+26,true),lx=dv.getUint16(off+28,true);const data=u8.subarray(off+30+lf+lx,off+30+lf+lx+csz);
+      if(meth===0)return dec.decode(data);
+      const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()};
+  }
+  return out;
+}
+async function readXlsx(file){
+  const z=await unzip(await file.arrayBuffer());const P=new DOMParser();
+  const xml=async n=>z[n]?P.parseFromString(await z[n](),'application/xml'):null;
+  const ss=await xml('xl/sharedStrings.xml');const S=ss?[...ss.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  const sheetName=Object.keys(z).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];
+  const sh=await xml(sheetName);if(!sh)throw new Error('sheet');
+  const col=r=>{const m=r.match(/^[A-Z]+/)[0];let c=0;for(const ch of m)c=c*26+ch.charCodeAt(0)-64;return c-1};
+  const rows=[...sh.getElementsByTagName('row')].map(row=>{const a=[];for(const c of row.getElementsByTagName('c')){const t=c.getAttribute('t');let v='';
+    if(t==='s'){const x=c.getElementsByTagName('v')[0];v=x?S[+x.textContent]||'':''}
+    else if(t==='inlineStr'){v=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('')}
+    else{const x=c.getElementsByTagName('v')[0];v=x?x.textContent:''}
+    a[col(c.getAttribute('r'))]=v.trim()}return a});
+  const h=rows.shift()||[];return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])));
+}
+const crisNum=v=>{if(v==null||v==='')return null;const n=+String(v).replace(',','.');return isNaN(n)?null:n};
+const crisInt=v=>{const n=crisNum(v);return n==null?'':String(Math.round(n))};
+const crisDec=(v,d=2)=>{const n=crisNum(v);return n==null?'':n.toLocaleString('es-ES',{maximumFractionDigits:d})};
+const CRISTIPO={ARTICLE:'articulo',REVIEW:'articulo',BOOK:'libro',BOOK_CHAPTER:'capitulo',CONFERENCE_PAPER:'congreso',PROCEEDINGS_PAPER:'congreso'};
+const CRISLANG={spa:'Español',eng:'Inglés',cat:'Catalán',glg:'Gallego',eus:'Euskera',por:'Portugués',fra:'Francés',ita:'Italiano',deu:'Alemán'};
+function crisFind(doi){doi=(doi||'').toLowerCase();return doi?CRIS.recs.find(r=>(r.doi||'').toLowerCase()===doi)||null:null}
+function crisDateFrom(file){const m=(file.name||'').match(/(20\d\d)(\d\d)(\d\d)(\d\d)?(\d\d)?/);if(m)return`${m[3]}/${m[2]}/${m[1]}`;return new Date(file.lastModified||Date.now()).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'})}
+/* Indicadores del medio: cada opción es indicador + categoría */
+function crisAreas(str){return(str||'').split(/\s*\|\s*/).filter(Boolean).map(s=>{
+  const g=k=>{const m=s.match(new RegExp(k+':\\s*([^:]+?)(?=\\s+(Área|Cuartil|Percentil|Posición|Puntuación|Categoría)\\b|\\s*\\(|$)'));return m?m[1].trim():''};
+  const pos=(s.match(/Posición en (?:el área|la categoría):\s*(\d+)(?:\/(\d+))?/)||[]);
+  return{area:g('Área')||g('Categoría'),q:g('Cuartil'),pct:g('Percentil'),score:g('Puntuación'),pos:pos[1]||'',tot:pos[2]||'',ed:(s.match(/Edición:\s*([^)]+)/)||[])[1]||''}})}
+const capArea=a=>/^[A-ZÁÉÍÓÚÑ ,&\-]+$/.test(a)?a.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase()).replace(/\b(And|Of|De|Y|La|El|In)\b/g,w=>w.toLowerCase()):a;
+function crisMedia(r){const O=[];const qn=q=>q?(/^\d$/.test(q)?'C'+q:q):'';const pos=a=>a.pos?`la posición ${a.pos}${a.tot?' de '+a.tot:''} en ${capArea(a.area)}`:'';
+  const add=(ind,year,val,areas,mk)=>{areas=areas.length?areas:[{}];areas.forEach(a=>O.push({ind,year,val,a,txt:mk(a)}))};
+  if(r.jifIF)add('JIF',r.jifYear,crisDec(r.jifIF,3),crisAreas(r.posicionAreaJIF),a=>`${a.pos?'ocupaba '+pos(a):'figuraba'} del Journal Citation Reports${r.jifYear?' '+r.jifYear:''} (${[a.q,'JIF '+crisDec(r.jifIF,3),a.ed].filter(Boolean).join('; ')})`);
+  if(r.jci)add('JCI',r.jciYear,crisDec(r.jci),crisAreas(r.posicionAreaJCI),a=>`${a.pos?'ocupaba '+pos(a):'figuraba'} según el Journal Citation Indicator${r.jciYear?' '+r.jciYear:''} (${[a.q,a.pct&&'percentil '+crisDec(a.pct,1),'JCI '+crisDec(r.jci)].filter(Boolean).join('; ')})`);
+  if(r.sjrIF)add('SJR',r.sjrYear,crisDec(r.sjrIF,3),crisAreas(r.posicionAreaSJR),a=>`${a.pos?'ocupaba '+pos(a):'figuraba'} de SCImago Journal Rank${r.sjrYear?' '+r.sjrYear:''} (${[a.q,'SJR '+crisDec(r.sjrIF,3)].filter(Boolean).join('; ')})`);
+  if(r.citeScore)add('CiteScore','',crisDec(r.citeScore,1),crisAreas(r.posicionAreaCiteScore),a=>`se situaba${a.pct?' en el percentil '+a.pct:''}${a.area?' de '+a.area:''} según CiteScore (Scopus${a.pos?'; posición '+a.pos+(a.tot?' de '+a.tot:''):''}; CiteScore ${crisDec(r.citeScore,1)})`);
+  if(r.idr)add('IDR',r.idrYear,crisDec(r.idr),crisAreas(r.posicionAreaIDR),a=>`${a.pos?'ocupaba '+pos(a):'figuraba'} en Dialnet Métricas (${[r.idrYear&&'IDR '+r.idrYear,a.q&&qn(a.q),'IDR '+crisDec(r.idr)].filter(Boolean).join('; ').replace(/^IDR (\d{4}); (.*); IDR /,'$2; IDR $1: ')})`);
+  if(r.sellofecytBestQuartile)add('Sello FECYT',r.sellofecytYear,r.sellofecytBestQuartile,crisAreas(r.sellofecytPosicionCategoria),a=>`contaba con el Sello de Calidad FECYT${r.sellofecytYear?' '+r.sellofecytYear:''} (${[a.q||r.sellofecytBestQuartile,a.pos&&'posición '+a.pos+(a.area?' en '+a.area:'')].filter(Boolean).join(', ')})`);
+  if(r.circSociales||r.circHumanidades)add('CIRC','',[r.circSociales,r.circHumanidades].filter(Boolean).join('/'),[{}],()=>`figuraba en ${[r.circSociales&&'el grupo '+r.circSociales+' de CIRC en Ciencias Sociales',r.circHumanidades&&'el grupo '+r.circHumanidades+' en Humanidades'].filter(Boolean).join(' y ')}`);
+  if(r.carhusPlusBestValue)add('CARHUS Plus','',r.carhusPlusBestValue,[{}],()=>`figuraba en el grupo ${r.carhusPlusBestValue} de CARHUS Plus`);
+  return O}
+const crisTok=a=>new Set((a||'').toLowerCase().replace(/&/g,' ').split(/[^a-záéíóúñ]+/).filter(w=>w.length>3&&!/^(and|science|sciences)$/.test(w)).map(w=>w.slice(0,6)));
+function crisDefaults(O,campo){
+  const ssh=/^(7|8|9|10|11|0)/.test(campo||'');const pri=ssh?['JIF','SJR','IDR','Sello FECYT','JCI','CiteScore','CIRC','CARHUS Plus']:['JIF','SJR','JCI','CiteScore','IDR','Sello FECYT','CIRC','CARHUS Plus'];
+  const rank=o=>{const a=o.a;return a.pos&&a.tot?a.pos/a.tot:(a.pct?1-(+a.pct)/100:1)};
+  const pick=[];for(const ind of pri){if(pick.length>=2)break;const c=O.filter(o=>o.ind===ind);if(!c.length)continue;
+    const T=pick.length?crisTok(pick[0].a.area):null;const ov=o=>T?[...crisTok(o.a.area)].filter(w=>T.has(w)).length:0;
+    pick.push(c.sort((x,y)=>(ov(y)-ov(x))||(rank(x)-rank(y)))[0])}
+  return new Set(pick)}
+function crisCard(r,standalone){
+  const year=r.anualidad||(r.fechaPublicacion||'').slice(0,4);const O=crisMedia(r);IMP.crisMed=O;const def=crisDefaults(O,$('#campo').value);
+  const cit=[['Web of Science',r.wosCitedByCount],['Scopus',r.scopusCitedByCount],['Dimensions',r.dimensionsCitedByCount],['OpenCitations',r.openCitationsCitedByCount],['Dialnet Métricas',r.dialnetMetricasCitedByCount]].filter(x=>x[1]!=='');
+  const miss=[!r.wosCitedByCount&&'Web of Science',!r.scopusCitedByCount&&'Scopus',!r.dialnetMetricasCitedByCount&&'Dialnet Métricas'].filter(Boolean);
+  const D=srcData();const ks=Object.keys(D);
+  return`<section class="imp-card" style="margin-top:14px"><h4>Dialnet CRIS <span class="hint">exportación del ${esc(CRIS.date)}</span></h4>
+  <p class="small" style="margin:4px 0 8px">Datos de su portal de producción científica. Completan, no sustituyen, a las fuentes abiertas: úselos para Web of Science, Scopus, Dialnet Métricas y los indicadores del medio del año de publicación.</p>
+  ${standalone?`<dl><div><dt>Obra:</dt> <dd>${esc(r.titulo)}</dd></div><div><dt>Medio:</dt> <dd>${esc([r.sourceTitle,year].filter(Boolean).join(', '))}</dd></div>${r.handle?`<div><dt>Handle:</dt> <dd>${esc(r.handle)}</dd></div>`:''}</dl><div class="imp-actions"><button class="btn sec" data-crisapply="bib">Aplicar datos bibliográficos</button></div>`:''}
+  <h4 style="font-size:16px;margin-top:12px">Citas recogidas</h4>
+  <p class="small" style="margin:2px 0 6px">${cit.length?cit.map(x=>`${esc(x[0])}: ${esc(crisInt(x[1]))}`).join(' · '):'La exportación no trae citas para esta obra.'}${r.dimensionsFCR?` · FCR ${esc(crisDec(r.dimensionsFCR))}`:''}${r.dimensionsRecentCitations?` · ${esc(crisInt(r.dimensionsRecentCitations))} citas recientes en Dimensions`:''}</p>
+  ${standalone&&ks.length?`<ul class="alist" style="max-height:none">${ks.map(k=>`<li><span style="flex:1"><strong>${esc(k)}</strong>: ${esc(D[k].citas)} citas${D[k].norm?' · '+esc(D[k].norm):''}</span><button class="btn sec" type="button" data-src="${esc(k)}" style="min-height:32px;padding:4px 10px">Usar</button></li>`).join('')}</ul>`:''}
+  <p class="small" style="margin:4px 0 0">Estos recuentos incluyen autocitas. Si elige una de estas fuentes, use la misma en todas sus aportaciones.${miss.length?' Sin dato de '+esc(miss.join(', '))+': use los enlaces de búsqueda para consultarlos.':''}</p>
+  ${O.length?`<h4 style="font-size:16px;margin-top:14px">Calidad e impacto del medio (${esc(year||'año no indicado')})</h4>
+  <p class="small" style="margin:2px 0 6px">Marque uno o dos indicadores; se proponen los más adecuados para el campo seleccionado y la mejor categoría de cada uno.</p>
+  <ul class="alist" style="max-height:none">${O.map((o,i)=>{const off=o.year&&year&&o.year!==year;return`<li><input type="checkbox" name="cris-med" value="${i}" ${def.has(o)?'checked':''} aria-label="Usar ${esc(o.ind)}"><span><strong>${esc(o.ind)}</strong>${o.year?' '+esc(o.year):''}${o.a.area?' · '+esc(capArea(o.a.area)):''}${o.a.pos?' · '+esc(o.a.pos)+(o.a.tot?'/'+esc(o.a.tot):''):''}${o.a.q?' · '+esc(/^\d$/.test(o.a.q)?'C'+o.a.q:o.a.q):''}${o.a.pct?' · percentil '+esc(crisDec(o.a.pct,1)):''}${off?` <span class="hint">⚠ el dato es de ${esc(o.year)}, no del año de publicación</span>`:''}${!o.year&&['CiteScore'].includes(o.ind)?' <span class="hint">año no indicado en la exportación</span>':''}</span></li>`}).join('')}</ul>
+  <div class="imp-actions"><button class="btn sec" data-crisapply="medio">Aplicar al campo «Calidad e impacto del medio»</button><span class="small" id="cris-med-msg"></span></div>`:''}
+  ${standalone?`<div class="imp-actions"><label class="inline"><input type="checkbox" id="imp-over"> Sustituir los campos que ya tienen texto</label><span class="small" id="imp-applied"></span></div>`:''}
+  </section>`}
+function crisMedioText(){
+  const sel=[...document.querySelectorAll('input[name=cris-med]:checked')].map(x=>IMP.crisMed[+x.value]);if(!sel.length)return'';const r=IMP.cris;
+  const year=r.anualidad||(r.fechaPublicacion||'').slice(0,4);const same=sel.every(o=>!o.year||o.year===year);
+  const subj=/^(ARTICLE|REVIEW)$/.test(r.tipo)||r.issn?'la revista':'el medio';const t=sel.map((o,i)=>i&&o.txt.startsWith('ocupaba ')&&sel[i-1].txt.startsWith('ocupaba ')?o.txt.slice(8):o.txt);
+  return`Complementariamente, ${same&&year?`en el año de publicación (${year}) `:''}${subj} ${t.length>1?t.slice(0,-1).join('; ')+' y '+t.at(-1):t[0]}.`}
+function crisApply(k){
+  const r=IMP.cris;if(!r)return;const over=$('#imp-over')?$('#imp-over').checked:false;let c=0;const src='Dialnet CRIS';
+  if(k==='bib'){const year=r.anualidad||(r.fechaPublicacion||'').slice(0,4);
+    c+=setF('titulo',[r.titulo,[r.sourceTitle,year].filter(Boolean).join(', ')].filter(Boolean).join('. '),over,src);
+    c+=setF('pid',r.doi||r.handle,over,src);c+=setF('anio',year,over,src);c+=setF('lengua',CRISLANG[r.idioma]||r.idioma,over,src);
+    if(CRISTIPO[r.tipo])c+=setF('tipo',CRISTIPO[r.tipo],over,src);
+    const n=crisNum(r.numeroAutores);if(n)c+=setF('autoria',n===1?'unica':'co',over,src);
+    if(r.handle)c+=setF('repo',r.handle,over,src)}
+  if(k==='medio'){const t=crisMedioText();const n=document.querySelectorAll('input[name=cris-med]:checked').length;
+    if(t)c+=setF('medio',t,true,src);const m=$('#cris-med-msg');if(m)m.textContent=t?(n>2?'Aplicado. Ha marcado más de dos indicadores: seleccione los que mejor sostengan el argumento.':'Aplicado.'):'Marque al menos un indicador.'}
+  update();const st=$('#imp-applied');if(st&&k==='bib')st.textContent=`${c} campo${c===1?'':'s'} actualizado${c===1?'':'s'} desde Dialnet CRIS.`}
+function crisLoad(i){
+  const r=CRIS.recs[i];if(!r)return;
+  if(r.doi&&/^10\./.test(r.doi)){$('#imp-doi').value=r.doi;$('#imp-form').requestSubmit();return}
+  for(const k in IMP)delete IMP[k];IMP.cris=r;IMP.date=CRIS.date;IMP.doi='';
+  $('#imp-status').textContent='Obra sin DOI: se muestran solo los datos de Dialnet CRIS.';
+  $('#imp-out').innerHTML=crisCard(r,true)}
+function crisList(){
+  const el=$('#cris-list');if(!CRIS.recs.length){el.innerHTML='';return}
+  el.innerHTML=`<p class="small" style="margin:8px 0 4px">${CRIS.recs.length} obra${CRIS.recs.length===1?'':'s'} en la exportación del ${esc(CRIS.date)}. Elija una: si tiene DOI, se consultan primero las fuentes abiertas y después se añaden los datos de Dialnet CRIS.</p>
+  <ul class="alist">${CRIS.recs.map((r,i)=>`<li><span style="flex:1"><strong>${esc(r.titulo||'Sin título')}</strong><br><span class="hint">${esc([r.sourceTitle,r.anualidad,r.doi||(r.handle?'Handle':'sin DOI')].filter(Boolean).join(' · '))}</span></span><button class="btn sec" type="button" data-crisload="${i}" style="min-height:32px;padding:4px 10px">Cargar</button></li>`).join('')}</ul>`}
+$('#cris-file').addEventListener('change',async e=>{
+  const f=e.target.files[0];const msg=$('#cris-msg');if(!f)return;msg.textContent='Leyendo el archivo en su navegador…';
+  try{const recs=await readXlsx(f);if(!recs.length||!('titulo' in recs[0])||!('wosCitedByCount' in recs[0]||'scopusCitedByCount' in recs[0]))throw new Error('formato');
+    CRIS.recs=recs;CRIS.date=crisDateFrom(f);CRIS.file=f.name;msg.textContent='';crisList();
+    if(IMP.doi){IMP.cris=crisFind(IMP.doi);if(IMP.cris)renderImport()}
+  }catch(err){CRIS.recs=[];crisList();msg.textContent=err.message==='formato'?'El archivo no parece una exportación de documentos de Dialnet CRIS (faltan las columnas de título y citas).':'No se pudo leer el archivo. Debe ser la exportación en Excel (.xlsx) de Dialnet CRIS.'}});
+$('#cris-list').addEventListener('click',e=>{const b=e.target.closest('[data-crisload]');if(b)crisLoad(+b.dataset.crisload)});
+/* Integración con la importación por DOI: primero fuentes abiertas, después CRIS */
+{const _sd=srcData;srcData=function(){const D=_sd();const r=IMP.cris;if(!r)return D;const x={date:CRIS.date,from:'Dialnet CRIS',sin:false,pct:''};
+  if(r.wosCitedByCount!=='')D['Web of Science / InCites']={...x,citas:crisInt(r.wosCitedByCount),norm:''};
+  if(r.scopusCitedByCount!=='')D['Scopus / SciVal']={...x,citas:crisInt(r.scopusCitedByCount),norm:''};
+  if(!D['Dimensions']&&r.dimensionsCitedByCount!=='')D['Dimensions']={...x,citas:crisInt(r.dimensionsCitedByCount),norm:r.dimensionsFCR?`FCR (Dimensions) de ${crisDec(r.dimensionsFCR)}`:''};
+  if(!D['OpenCitations']&&r.openCitationsCitedByCount!=='')D['OpenCitations']={...x,citas:crisInt(r.openCitationsCitedByCount),norm:''};
+  if(r.dialnetMetricasCitedByCount!=='')D['Dialnet Métricas']={...x,citas:crisInt(r.dialnetMetricasCitedByCount),norm:''};
+  return D}}
+{const _l=locations;locations=function(){const L=_l();const r=IMP.cris;if(r&&r.handle){const h=handleOf(r.handle);if(!L.find(x=>lkey(x)===lkey({handle:h,url:r.handle})||(h&&x.handle===h)))L.push({repo:'Repositorio institucional (según Dialnet CRIS)',url:r.handle,handle:h,version:'',acc:r.fechaEmbargo?{k:'closed',t:'embargado'}:{k:'unknown',t:'acceso no indicado'},license:'',from:'Dialnet CRIS'})}return L}}
+{const _ri=renderImport;renderImport=function(){_ri();if(IMP.cris){const a=document.querySelector('#imp-out > .imp-actions:last-of-type');const h=crisCard(IMP.cris,false);if(a)a.insertAdjacentHTML('beforebegin',h);else $('#imp-out').insertAdjacentHTML('beforeend',h)}}}
+{const _ab=applyBlock;applyBlock=function(k){_ab(k);if(k==='all'&&IMP.cris&&document.querySelector('input[name=cris-med]:checked'))crisApply('medio')}}
+$('#imp-out').addEventListener('click',e=>{const b=e.target.closest('[data-crisapply]');if(b)crisApply(b.dataset.crisapply)});
 
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener noreferrer'}},true);
 /* restaurar borrador */
