@@ -78,4 +78,4 @@ Distribuido bajo licencia [Creative Commons Atribución 4.0 Internacional (CC BY
 
 ## Valoración y contacto
 
-Si la herramienta le resulta útil, puede valorarla en un [cuestionario anónimo de unos 4 minutos](https://forms.cloud.microsoft/e/aBiss0emcH). Las respuestas orientan las próximas versiones. Contacto: amdelvaz@gmail.com.
+Si la herramienta le resulta útil, puede valorarla en un [cuestionario anónimo de unos 4 minutos](https://forms.cloud.microsoft/e/aBiss0emcH). Las respuestas orientan las próximas versiones. Contacto: adelvaz@upo.es.
