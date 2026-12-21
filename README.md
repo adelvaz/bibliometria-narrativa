@@ -11,9 +11,15 @@ Guía y generador para redactar los indicios de relevancia e impacto de las apor
 - **Concepto.** Definición de bibliometría narrativa, principios de la bibliometría evaluativa y reglas de redacción.
 - **Las cinco narrativas.** Posición, contexto, agentes, audiencia y ciencia abierta.
 - **Catálogo de indicadores.** Fichas con qué mide cada indicador, cómo leerlo, sus cautelas y su uso en la narrativa, organizadas según la taxonomía del Apéndice de la Resolución CNEAI; orientaciones según la antigüedad de la aportación y para elegir la fuente única.
-- **Baremo y criterios CNEAI.** Dimensiones y pesos, circunstancias reductoras, requisitos generales, aportaciones ordinarias, extraordinarias y preferentes, y síntesis por campos y subcampos.
+- **Baremo y criterios CNEAI.** Dimensiones y pesos, circunstancias reductoras, requisitos generales, aportaciones ordinarias, extraordinarias y preferentes, síntesis por campos y subcampos, y selección de las preguntas frecuentes de ANECA.
 - **Errores frecuentes y casos comentados**, con datos simulados.
 - **Generador.** Compone el «Breve resumen» y los «Indicios de calidad e impacto» en el orden exigido por la convocatoria, con contador de caracteres y revisión automática de problemas habituales. Los borradores se guardan solo en el navegador de cada persona.
+
+## Novedades de la versión 2.4
+
+- **Convocatoria 2026 completa:** referencias al BOE de los criterios (12/12/2026) y de la convocatoria (19/12/2026), plazo de solicitud y baremo de 2026, que confirma los pesos 10/60/10/10/10.
+- **Preguntas frecuentes de ANECA:** selección de las respuestas que afectan a la redacción de los indicios y al depósito (orden de la defensa, puntos necesarios, sustitutorias, repositorios válidos, fechas de depósito obligatorio, PDF, Campo 0, conflicto editorial y vinculación).
+- **Revisión automática:** avisa si el repositorio indicado es ResearchGate, Academia.edu o Dialnet, si el año es posterior a 2026 y si el depósito no es obligatorio por la fecha y la tipología.
 
 ## Novedades de las versiones 2.2 y 2.3
 
@@ -51,7 +57,7 @@ La aplicación es un único archivo HTML sin dependencias de servidor. Basta con
 
 | Convocatoria | Normativa de referencia |
 | --- | --- |
-| 2026 (versión 2.1) | Resolución de la CNEAI de 4 de diciembre de 2026 (criterios aprobados por el Pleno el 3 de diciembre y enviados al BOE; [noticia de ANECA](https://www.aneca.es/en/-/criterios-sexenios-2026)). Novedades: discapacidad igual o superior al 33 % entre los supuestos de conciliación y hasta cinco extraordinarias en el subcampo 6.2. Baremo de 2026 pendiente: se aplican provisionalmente los pesos de 2025. |
+| 2026 (versiones 2.1 a 2.4) | Resolución de la CNEAI de 4 de diciembre de 2026, BOE-A-2026-26168 (criterios, BOE de 12 de diciembre); Resolución de la Secretaría General de Universidades de 10 de diciembre de 2026, BOE-A-2026-26651 (convocatoria, BOE de 19 de diciembre; plazo del 8 al 29 de enero de 2027); [baremo](https://www.aneca.es/documents/d/guest/baremo_convocatoria_2026_web) y [preguntas frecuentes](https://www.aneca.es/preguntas-frecuentes-sexenios-2026) de ANECA. Novedades: discapacidad igual o superior al 33 % entre los supuestos de conciliación y hasta cinco extraordinarias en el subcampo 6.2; el baremo conserva los pesos de 2025. |
 | 2025 (versiones 1.0 y 2.0) | Resolución de la CNEAI de 10 de diciembre de 2025 (criterios); Resolución de 11 de diciembre de 2025, BOE-A-2025-26119 (convocatoria); baremo de ANECA de diciembre de 2025 |
 
 El recurso se actualizará con cada nueva convocatoria. Consulte el historial de versiones del repositorio para conocer los cambios.

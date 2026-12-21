@@ -96,6 +96,7 @@ th{font-size:13.5px;color:var(--muted);font-weight:700;border-bottom:2px solid v
 td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--muted);white-space:normal}.stack td:empty{display:none}}
 /* baremo */
+.faq{display:grid;gap:8px;margin:12px 0 18px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0}
 .weights{display:grid;gap:14px}
 .w-row{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px 12px;align-items:center}
 .w-row .bar{grid-column:1/-1;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
@@ -201,7 +202,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 <header class="hero">
   <div class="wrap">
-    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.3 · <span id="upd">actualizada el <time datetime="2026-12-08T13:06+01:00">8/12/2026, 13:06</time></span> · <a href="https://forms.cloud.microsoft/e/aBiss0emcH" style="color:inherit">Valore la herramienta</a></div>
+    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.4 · <span id="upd">actualizada el <time datetime="2026-12-21T12:30+01:00">21/12/2026, 12:30</time></span> · <a href="https://forms.cloud.microsoft/e/aBiss0emcH" style="color:inherit">Valore la herramienta</a></div>
     <h1>Bibliometría narrativa para sexenios de investigación</h1>
     <p class="lead">Guía y generador para redactar los indicios de relevancia e impacto de cada aportación conforme a los criterios CNEAI de la convocatoria 2026 y al baremo ANECA vigente.</p>
     <div class="ruler" aria-label="Baremo de cada aportación">
@@ -212,12 +213,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
         <a class="seg" style="flex:10" href="#baremo"><b>10 %</b><span>4 · Ciencia abierta</span></a>
         <a class="seg out" style="flex:10" href="#baremo"><b>10 %</b><span>Aportación preferente</span></a>
       </div>
-      <div class="ruler-legend"><span>Los bloques 1 a 4 son el orden obligatorio de los indicios (base 5.2.b de la convocatoria).</span><span>La aportación preferente se deriva de la tipología y el campo: no se narra.</span></div>
+      <div class="ruler-legend"><span>Los bloques 1 a 4 son el orden obligatorio de los indicios (convocatoria y preguntas frecuentes de ANECA, 2026).</span><span>La aportación preferente se deriva de la tipología y el campo: no se narra.</span></div>
     </div>
     <div class="facts">
       <div class="fact"><b>5 aportaciones</b>+ 2 sustitutorias, cada una puntuada de 0 a 10</div>
       <div class="fact"><b>30 de 50 puntos</b>para la evaluación positiva; 24 con 4 aportaciones en supuestos de conciliación</div>
       <div class="fact"><b>2 × 4.000 caracteres</b>«Breve resumen» e «Indicios de calidad e impacto» por aportación</div>
+      <div class="fact"><b>8–29 de enero de 2027</b>plazo de solicitud para el profesorado funcionario (convocatoria 2026)</div>
     </div>
   </div>
 </header>
@@ -227,7 +229,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 </aside>
 <nav class="nav" aria-label="Secciones">
   <div class="wrap" id="navlinks">
-    <a href="#concepto">Concepto</a><a href="#narrativas">Cinco narrativas</a><a href="#indicadores">Indicadores</a><a href="#baremo">Baremo y criterios</a><a href="#errores">Errores frecuentes</a><a href="#casos">Casos</a><a href="#generador">Generador</a><a href="guia.html">Guía de uso</a><a href="articulo.html">Artículo</a><a href="#fuentes">Fuentes</a>
+    <a href="#concepto">Concepto</a><a href="#narrativas">Cinco narrativas</a><a href="#indicadores">Indicadores</a><a href="#baremo">Baremo y criterios</a><a href="#faq">Preguntas frecuentes</a><a href="#errores">Errores frecuentes</a><a href="#casos">Casos</a><a href="#generador">Generador</a><a href="guia.html">Guía de uso</a><a href="articulo.html">Artículo</a><a href="#fuentes">Fuentes</a>
   </div>
 </nav>
 
@@ -312,13 +314,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
   <div class="wrap">
     <h2>Baremo y criterios CNEAI 2026</h2>
     <p class="lead">Cada aportación se puntúa de 0 a 10. El juicio técnico del comité se basa en la narrativa presentada.</p>
-    <div class="note"><strong>Convocatoria 2026.</strong> Los criterios fueron aprobados por el Pleno de la CNEAI el 3 de diciembre de 2026 y están pendientes de publicación en el BOE. Mantienen el modelo de 2025 con dos ajustes: la discapacidad igual o superior al 33 % se suma a los supuestos de conciliación, y en el subcampo 6.2 se admiten hasta cinco aportaciones extraordinarias si las adicionales son artículos completos en congresos de primer nivel. ANECA publicará próximamente el baremo de 2026; hasta entonces, los pesos que se muestran son los del baremo de 2025. <a href="https://www.aneca.es/en/-/criterios-sexenios-2026">Noticia de ANECA</a>.</div>
+    <div class="note"><strong>Convocatoria 2026.</strong> Los criterios se publicaron en el BOE el 12 de diciembre de 2026 (<a href="https://www.boe.es/boe/dias/2026/12/12/pdfs/BOE-A-2026-26168.pdf">BOE-A-2026-26168</a>) y la convocatoria, el 19 de diciembre (<a href="https://www.boe.es/boe/dias/2026/12/19/pdfs/BOE-A-2026-26651.pdf">BOE-A-2026-26651</a>). <strong>Plazo para el profesorado funcionario: del 8 al 29 de enero de 2027</strong>, solo por la <a href="https://sede.aneca.es">sede electrónica de ANECA</a>; el personal contratado depende de la convocatoria de su universidad. Los criterios mantienen el modelo de 2025 con dos ajustes: la discapacidad igual o superior al 33 % se suma a los supuestos de conciliación, y en el subcampo 6.2 se admiten hasta cinco aportaciones extraordinarias si las adicionales son artículos completos en congresos de primer nivel. El <a href="https://www.aneca.es/documents/d/guest/baremo_convocatoria_2026_web">baremo de 2026</a> conserva los pesos de 2025 (10/60/10/10/10) y las mismas circunstancias reductoras. <a href="https://www.aneca.es/web/guest/sexenios-de-investigacion-2026">Página de la convocatoria en ANECA</a>.</div>
     <div class="grid" style="align-items:start">
       <div class="card"><h3>Dimensiones del baremo</h3><div class="weights" id="weights"></div></div>
       <div>
         <div class="card"><h3>Circunstancias reductoras</h3>
           <div class="scroll"><table class="stack"><thead><tr><th>Circunstancia</th><th>Efecto</th></tr></thead><tbody>
-            <tr><td>Reiteración: 3 o más de las 5 aportaciones en el mismo medio, sin justificar</td><td>Exclusión de las reiteradas</td></tr>
+            <tr><td>Reiteración: 3 o más de las 5 aportaciones en el mismo medio</td><td>Reducción; sin justificar, no se evalúan las reiteradas peor valoradas</td></tr>
             <tr><td>Conflicto de interés editorial no justificado</td><td>Exclusión</td></tr>
             <tr><td>Malas prácticas (duplicación, plagio, retractación…)</td><td>Exclusión</td></tr>
             <tr><td>Revisión por pares no contrastable</td><td>−25 % a −100 %</td></tr>
@@ -344,7 +346,23 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     <h3>Campos y subcampos</h3>
     <div class="f" style="max-width:420px"><label for="campo-f">Mostrar</label><select id="campo-f"></select></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Campo</th><th>Ordinarias preferentes</th><th>Extraordinarias preferentes o admitidas</th><th>Máx. extraord.</th></tr></thead><tbody id="campos"></tbody></table></div>
-    <p class="small" style="margin-top:10px">Síntesis de la Sección II de la Resolución CNEAI de 4/12/2026 (texto aprobado por el Pleno y enviado al BOE). Compruebe siempre el texto del campo antes de presentar la solicitud.</p>
+    <p class="small" style="margin-top:10px">Síntesis de la Sección II de la Resolución CNEAI de 4/12/2026 (BOE de 12/12/2026). Compruebe siempre el texto del campo antes de presentar la solicitud.</p>
+    <h3 id="faq">Preguntas frecuentes de ANECA (convocatoria 2026)</h3>
+    <p class="small">Selección de las respuestas que afectan a la redacción de los indicios y al depósito. Texto completo en las <a href="https://www.aneca.es/preguntas-frecuentes-sexenios-2026">preguntas frecuentes de ANECA</a> (<a href="https://www.aneca.es/documents/d/guest/faq_convocatoria_2026_web">PDF</a>); para otras dudas, <a href="https://ayuda.aneca.es/hc/es">ANECA Responde</a>.</p>
+    <div class="faq">
+      <details open><summary>¿En qué orden se redacta la defensa de cada aportación?</summary><p>En el del baremo: contribución al progreso del conocimiento, impacto científico, impacto social y contribución a la ciencia abierta; la condición de preferente se deriva de la tipología y el campo. Es el orden que sigue el generador.</p></details>
+      <details><summary>¿Hay que aportar indicios en todas las dimensiones y con todas las herramientas?</summary><p>No. Basta con los indicadores que mejor muestren la relevancia en una o varias dimensiones, y no es necesario usar todas las herramientas del Apéndice: solo las que defiendan adecuadamente la aportación. Por eso la revisión del generador avisa, pero no bloquea, cuando falta un bloque.</p></details>
+      <details><summary>¿Cuántos puntos hacen falta?</summary><p>30 con cinco aportaciones y 24 con cuatro. Se admiten cuatro solo por relevancia extraordinaria con alto impacto o por permisos, excedencias, bajas de larga duración (más de seis meses) o discapacidad igual o superior al 33 % en el periodo, acreditados documentalmente.</p></details>
+      <details><summary>¿Qué se pide de las sustitutorias?</summary><p>Como máximo dos, con datos breves (título, autores, Handle…) en un campo de 1.000 caracteres y sin PDF. No llevan narrativa de indicios.</p></details>
+      <details><summary>¿El acceso abierto en la revista sustituye al depósito?</summary><p>No. El depósito en un repositorio es obligatorio aunque el artículo sea abierto en la revista, y el mero depósito no puntúa: lo que se valora como ciencia abierta es el acceso abierto al contenido. El repositorio debe ser accesible, aunque el texto esté embargado o restringido.</p></details>
+      <details><summary>¿Qué repositorios son válidos?</summary><p>Los institucionales y los temáticos o disciplinares con mantenimiento a largo plazo (arXiv, RePEc, Europe PMC…); Zenodo, si no hay repositorio institucional. No valen bases de datos, catálogos, redes sociales académicas (ResearchGate, Academia.edu), agregadores como Dialnet ni plataformas dependientes de la editorial. Si un coautor ya lo depositó, basta su identificador persistente.</p></details>
+      <details><summary>¿Desde cuándo es obligatorio el depósito?</summary><p>Para artículos publicados después del 2 de diciembre de 2011 y para el resto de aportaciones después del 7 de septiembre de 2022. Para libros o capítulos con derechos cedidos basta el depósito de los metadatos, sin escanear la obra.</p></details>
+      <details><summary>¿Hay que adjuntar los PDF?</summary><p>No para las aportaciones ordinarias. Solo se suben las extraordinarias y las patentes (con el título de concesión y, en su caso, el contrato de explotación), en la última pestaña; el comité puede pedir otros documentos durante la evaluación.</p></details>
+      <details><summary>¿Y una aportación con DOI de 2026 e impresa en 2027?</summary><p>Puede presentarse en la convocatoria de 2026 si el DOI y el acceso en línea son de 2026.</p></details>
+      <details><summary>¿Cuándo elegir el Campo 0?</summary><p>Cuando hay integración clara de conocimientos, métodos y datos de varias disciplinas o es difícil asignar las aportaciones a un campo. En casos multidisciplinares hacen falta al menos dos aportaciones en dos disciplinas distintas; con dos aportaciones en Derecho y tres en Informática, por ejemplo, conviene el Campo 0, porque en un campo concreto se aplican solo sus criterios.</p></details>
+      <details><summary>¿Qué cuenta como conflicto de interés editorial?</summary><p>Ser miembro de los consejos que deciden la publicación y gestionan la evaluación, no de los comités científicos. Ser editor o coordinador de un volumen y autor en él también es conflicto: justifíquelo en la narrativa.</p></details>
+      <details><summary>¿Qué vinculación exige cada año del tramo?</summary><p>Al menos ocho meses de vinculación con un centro docente o de investigación (también extranjero), acreditada normalmente con la hoja de servicios. Los años sin vinculación acreditada no se evalúan.</p></details>
+    </div>
     <div class="note"><strong>Acreditación (ANECA-ACADEMIA).</strong> El RD 678/2023 (art. 21.6) obliga a ANECA a garantizar la coherencia de méritos y criterios entre procedimientos, y su anexo valora publicaciones, datos, código, software, creaciones artísticas, patentes y congresos según calidad, difusión e impacto científico y social. La narrativa de esta guía sirve, por tanto, para defender méritos concretos en ACADEMIA. El baremo específico de acreditación no figura en las fuentes que sustentan esta guía.</div>
   </div>
 </section>
@@ -487,11 +505,11 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     <h2>Fuentes</h2>
     <p class="lead">Documentos del cuaderno «Conceptos e indicadores bibliométricos» en los que se basa esta guía.</p>
     <ul class="refs">
-      <li>CNEAI. Resolución de 4 de diciembre de 2026, por la que se publican los criterios para la evaluación de la actividad investigadora. Texto aprobado por el Pleno el 3 de diciembre de 2026 y enviado al BOE. <a href="https://www.aneca.es/en/-/criterios-sexenios-2026">ANECA</a>.</li>
+      <li>CNEAI. Resolución de 4 de diciembre de 2026, por la que se publican los criterios para la evaluación de la actividad investigadora. BOE núm. 308, de 12 de diciembre de 2026. <a href="https://www.boe.es/boe/dias/2026/12/12/pdfs/BOE-A-2026-26168.pdf">BOE-A-2026-26168</a>.</li>
+      <li>Secretaría General de Universidades. Resolución de 10 de diciembre de 2026, por la que se aprueba la convocatoria de evaluación de la actividad investigadora. BOE de 19 de diciembre de 2026. <a href="https://www.boe.es/boe/dias/2026/12/19/pdfs/BOE-A-2026-26651.pdf">BOE-A-2026-26651</a>.</li>
+      <li>ANECA. Sexenios de investigación. Convocatoria 2026: <a href="https://www.aneca.es/documents/d/guest/baremo_convocatoria_2026_web">baremo de aplicación</a> y <a href="https://www.aneca.es/preguntas-frecuentes-sexenios-2026">preguntas frecuentes</a> (diciembre de 2026).</li>
       <li>CNEAI. Resolución de 10 de diciembre de 2025, por la que se publican los criterios de evaluación (criterios generales, Sección II por campos y Apéndice de métricas).</li>
-      <li>Secretaría General de Universidades. Resolución de 11 de diciembre de 2025, convocatoria de evaluación de la actividad investigadora. <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26119">BOE-A-2025-26119</a>.</li>
-      <li>ANECA. Sexenios de investigación. Convocatoria 2025. Baremo de aplicación en la evaluación de la actividad investigadora por los comités asesores (diciembre de 2025).</li>
-      <li>Torres-Salinas, D.; Orduña-Malea, E.; Delgado-Vázquez, Á.; Arroyo-Machado, W. (2024). <em>Fundamentos de Bibliometría Narrativa</em>. <a href="https://doi.org/10.5281/zenodo.10512837">doi:10.5281/zenodo.10512837</a>.</li>
+            <li>Torres-Salinas, D.; Orduña-Malea, E.; Delgado-Vázquez, Á.; Arroyo-Machado, W. (2024). <em>Fundamentos de Bibliometría Narrativa</em>. <a href="https://doi.org/10.5281/zenodo.10512837">doi:10.5281/zenodo.10512837</a>.</li>
       <li>Torres-Salinas, D. (2023). Entre métricas y narraciones: definición y aplicaciones de la «Bibliometría Narrativa». <a href="https://doi.org/10.5281/zenodo.8399905">doi:10.5281/zenodo.8399905</a>.</li>
       <li>Hicks, D. et al. (2015). The Leiden Manifesto for research metrics. <em>Nature</em>, 520, 429–431. <a href="https://doi.org/10.1038/520429a">doi:10.1038/520429a</a>.</li>
       <li>Gusenbauer, M. (2024). Beyond Google Scholar, Scopus, and Web of Science: An evaluation of the backward and forward citation coverage of 59 databases' citation indices. <em>Research Synthesis Methods</em>, 15(5), 802–817. <a href="https://doi.org/10.1002/jrsm.1729">doi:10.1002/jrsm.1729</a>.</li>
@@ -840,9 +858,12 @@ function audit(d,o){
   if(/\b(colegas|compañer[oa]s|del departamento|más citad[oa] de)\b/i.test(free))add('bad','Evite comparaciones individuales o listas autoelaboradas.');
   if(d.uso&&!/\bpa[ií]s|pa[ií]ses|ciudad|instituci|universidad/i.test(d.uso))add('warn','El uso necesita contexto: países, ciudades o instituciones desde donde se consulta.');
   if(!d.social)add('warn','Sin indicios de impacto social: el bloque 3 vale un 10 %.');
-  if(!d.apertura&&!d.repo)add('bad','Falta el depósito con identificador persistente: es requisito de la convocatoria.');
-  else if(['embargo','metadatos'].includes(d.apertura))add('warn','Depósito válido, pero el mero depósito no puntúa en ciencia abierta: destaque datos, preprint o licencia si los hay.');
-  else if(d.apertura)add('ok','Grado de apertura declarado.');
+  {const yrD=parseInt(d.anio,10),noObl=yrD&&(d.tipo==='articulo'?yrD<=2011:(d.tipo&&yrD<2022));
+   if(!d.apertura&&!d.repo)add(noObl?'warn':'bad',noObl?'Sin depósito: para esta fecha y tipología es recomendable, no obligatorio (artículos posteriores al 2/12/2011; resto, posteriores al 7/9/2022).':'Falta el depósito con identificador persistente: es requisito de la convocatoria.');}
+  if(/researchgate|academia\.edu|dialnet\.unirioja/i.test(d.repo||''))add('bad','ResearchGate, Academia.edu o Dialnet no son repositorios válidos para el depósito: use el institucional, uno temático o, si no hay institucional, Zenodo (preguntas frecuentes de ANECA, 2026).');
+  if(parseInt(d.anio,10)>2026)add('warn','Año posterior a 2026: en esta convocatoria solo se admite si el DOI y el acceso en línea son de 2026, aunque la edición impresa sea de 2027.');
+  if(!(!d.apertura&&!d.repo)){if(['embargo','metadatos'].includes(d.apertura))add('warn','Depósito válido, pero el mero depósito no puntúa en ciencia abierta: destaque datos, preprint o licencia si los hay.');
+  else if(d.apertura)add('ok','Grado de apertura declarado.');}
   if(!d.pid)add('warn','Añada el identificador persistente (DOI, Handle, ARK, SWHID).');
   const yr=parseInt(d.anio,10),age=new Date().getFullYear()-yr;
   if(yr&&age<=2&&(d.norm||d.pct))add('warn',`Aportación de ${yr}: la citación normalizada y los percentiles aún fluctúan porque sus universos de comparación no se han cerrado. Adviértalo en el texto o apóyese en uso, lectores y citas en contexto.`);
