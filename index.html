@@ -202,7 +202,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 <header class="hero">
   <div class="wrap">
-    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.4 · <span id="upd">actualizada el <time datetime="2026-12-21T12:30+01:00">21/12/2026, 12:30</time></span> · <a href="https://forms.cloud.microsoft/e/aBiss0emcH" style="color:inherit">Valore la herramienta</a></div>
+    <div class="org">Ángel M. Delgado-Vázquez · Versión 2.5 · <span id="upd">actualizada el <time datetime="2026-12-21T13:00+01:00">21/12/2026, 13:00</time></span> · <a href="https://forms.cloud.microsoft/e/aBiss0emcH" style="color:inherit">Valore la herramienta</a></div>
     <h1>Bibliometría narrativa para sexenios de investigación</h1>
     <p class="lead">Guía y generador para redactar los indicios de relevancia e impacto de cada aportación conforme a los criterios CNEAI de la convocatoria 2026 y al baremo ANECA vigente.</p>
     <div class="ruler" aria-label="Baremo de cada aportación">
@@ -402,7 +402,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
       <div class="imp-head">
         <h3 id="imp-h">Importar desde DOI</h3>
         <p class="note" style="margin:8px 0">Los indicadores de citación que se importan proceden de OpenAlex y, como alternativas, de Dimensions y OpenCitations. Si su defensa se apoya en otra fuente, use por este orden: la exportación de Dialnet CRIS de su universidad (Web of Science, Scopus, Dialnet Métricas), si dispone de ella, y los enlaces de búsqueda para el resto (Google Académico…). La elección debe atender al campo de evaluación, a la tipología de la aportación y a la fuente cuya cobertura represente con mayor fidelidad la comunidad científica en la que se inscribe.</p>
-        <p class="small">Consulta Crossref, OpenAlex, Dimensions y OpenCitations, muestra la insignia de Altmetric y, si lo pide, OpenAIRE y Semantic Scholar. Se envía el DOI y el identificador público del autor en OpenAlex; el ORCID se compara en su navegador y lo que escribe no sale de él. Solo funciona en la versión web con conexión.</p>
+        <p class="small">Consulta Crossref, OpenAlex, Dimensions y OpenCitations, muestra las insignias de Altmetric y PlumX y, si lo pide, OpenAIRE y Semantic Scholar. Se envía el DOI y el identificador público del autor en OpenAlex; el ORCID se compara en su navegador y lo que escribe no sale de él. Solo funciona en la versión web con conexión.</p>
       </div>
       <form id="imp-form" class="imp-row" autocomplete="off">
         <div class="f"><label for="imp-doi">DOI</label><input id="imp-doi" placeholder="10.xxxx/xxxxx o https://doi.org/…" required></div>
@@ -466,7 +466,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
           <div class="f"><label for="otros">Otros indicios <span class="hint">premios, reseñas, traducciones, presencia en bibliotecas</span></label><textarea id="otros" style="min-height:60px"></textarea></div>
         </fieldset>
         <fieldset><legend>3 · Impacto social</legend>
-          <div class="f"><label for="social">Menciones y usos no académicos <span class="hint">políticas públicas, normas, guías, patentes, prensa, entidades; puede pegar tal cual la ficha de Altmetric y se separará lo que es impacto social</span></label><textarea id="social"></textarea></div>
+          <div class="f"><label for="social">Menciones y usos no académicos <span class="hint">políticas públicas, normas, guías, patentes, prensa, entidades; puede pegar tal cual la ficha de Altmetric o el resumen de PlumX y se separará lo que es impacto social</span></label><textarea id="social"></textarea><p class="small" id="soc-links" style="margin:4px 0 0"></p></div>
         </fieldset>
         <fieldset><legend>4 · Ciencia abierta</legend>
           <div class="f2">
@@ -774,7 +774,7 @@ function parseMedio(t){
   let out=p.length?S('Según MIAR, el medio de difusión '+p.join(' y ')+(icds?', con un ICDS de '+icds.replace('.',','):'')):'';
   if(rest)out+=(out?' ':'')+S(rest);return out}
 const ALTMAP=[[/X users?|tweeters?|Twitter users?/i,'usuarios de X',1],[/news outlets?/i,'medios de comunicación',1],[/blogs?/i,'blogs',1],[/policy sources?/i,'documentos de políticas públicas',1],[/patents?/i,'patentes',1],[/Wikipedia pages?/i,'páginas de Wikipedia',1],[/Facebook pages?/i,'páginas de Facebook',1],[/Bluesky users?/i,'usuarios de Bluesky',1],[/Mastodon users?/i,'usuarios de Mastodon',1],[/Redditors?/i,'usuarios de Reddit',1],[/video uploaders?|YouTube creators?/i,'canales de vídeo',1],[/syllab(i|us)/i,'programas docentes',1],[/Q&A threads?/i,'foros de preguntas y respuestas',1],[/LinkedIn users?/i,'usuarios de LinkedIn',1],[/peer review sites?/i,'plataformas de revisión por pares',0],[/research highlight platforms?/i,'plataformas de selección de investigación',0]];
-function parseAlt(t){
+function parseAltOnly(t){
   if(!/Mentioned by|Attention Score|Readers on|scored by Altmetric/i.test(t||''))return null;
   const x=t.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');const soc=[],acad=[];
   ALTMAP.forEach(([re,es,isSoc])=>{const m=x.match(new RegExp('(\\d[\\d.,]*)\\s+(?:'+re.source+')','i'));if(m)(isSoc?soc:acad).push(m[1]+' '+es)});
@@ -787,6 +787,15 @@ function parseAlt(t){
   const uso=[mend&&`${mend} lectores la han guardado en Mendeley`,...acad.map(a=>'mencionada en '+a)].filter(Boolean);
   if(!social&&!uso.length)return null;
   return{social,uso:uso.length?LIST(uso):'',dim}}
+const PLUMMAP=[[/Policy Citations?/i,'documentos de políticas públicas',1],[/Clinical Citations?/i,'guías clínicas',1],[/Patent Family Citations?/i,'familias de patentes',1],[/News Mentions?/i,'noticias en medios',1],[/Blog Mentions?/i,'entradas de blog',1],[/References/i,'referencias en Wikipedia u obras de referencia',1],[/Q&A Site Mentions?/i,'menciones en foros de preguntas y respuestas',1],[/Shares,? Likes (?:&|and) Comments/i,'interacciones en Facebook',1],[/Tweets|Posts on X/i,'publicaciones en X',1],[/Readers/i,'lectores en Mendeley',0],[/Abstract Views/i,'visualizaciones del resumen',0],[/Full Text Views/i,'visualizaciones del texto completo',0],[/Link-?outs/i,'accesos al texto desde otras plataformas',0],[/Downloads/i,'descargas',0],[/Exports-?Saves/i,'exportaciones o guardados en gestores',0],[/Bookmarks/i,'marcadores',0]];
+function parsePlum(t){
+  if(!/PlumX|Plum Print|Citation Indexes|Abstract Views|Shares,? Likes|Exports-?Saves|Link-?outs/i.test(t||''))return null;
+  const num=re=>{const m=t.match(new RegExp('(?:'+re.source+')\\s*[:\\n]?\\s*(\\d[\\d.,]*)','i'));return m?m[1]:null};
+  const soc=[],acad=[];PLUMMAP.forEach(([re,es,isSoc])=>{const v=num(re);if(v&&v!=='0')(isSoc?soc:acad).push(v+' '+es)});
+  const cit=num(/Citation Indexes/i);
+  if(!soc.length&&!acad.length&&!cit)return null;
+  return{social:soc.length?'la aportación registra '+LIST(soc):'',uso:acad.length?'la aportación registra '+LIST(acad):'',cit}}
+function parseAlt(t){const a=parseAltOnly(t),p=parsePlum(t);if(!a&&!p)return null;const parts=[];if(a)parts.push({src:'Altmetric',social:a.social,uso:a.uso});if(p)parts.push({src:'PlumX',social:p.social,uso:p.uso});return{parts,dim:a&&a.dim,plumCit:p&&p.cit}}
 const FN=f=>f.split(' / ')[0].replace(' (depurado)','').replace(' (Cited-by)',' (Cited-by)');
 function build(d){
   const R=d.rotulos;
@@ -816,8 +825,8 @@ function build(d){
   }else if(d.fuente==='ninguna')cit=S(`Por su reciente publicación${d.fecha?' (consulta '+d.fecha+')':''}, su recepción se acredita mediante el uso y la adopción`);
   const AL=parseAlt(d.social),MD=parseMedio(d.medio),FD=d.fecha?' (consulta '+d.fecha+')':'';
   const med=MD!=null?(MD?'Complementariamente, '+low(MD):''):(d.medio&&S('Complementariamente, '+low(d.medio)));
-  const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),AL&&AL.uso&&S(`Según Altmetric${FD}, ${AL.uso}`),med,S(d.otros)].filter(Boolean).join(' ');
-  const b3=AL?(AL.social?S(`Según Altmetric${FD}, ${AL.social}`):''):S(d.social);
+  const b2=[cit,S(d.contexto),d.uso&&S('Uso: '+low(d.uso)),AL&&AL.parts.filter(x=>x.uso).map(x=>S(`Según ${x.src}${FD}, ${x.uso}`)).join(' '),med,S(d.otros)].filter(Boolean).join(' ');
+  const b3=AL?AL.parts.filter(x=>x.social).map(x=>S(`Según ${x.src}${FD}, ${x.social}`)).join(' '):S(d.social);
   let oa='';
   const rp=d.repo?(/^(el|la|los|las) /i.test(d.repo)?low(d.repo):d.repo):'',lc=d.licencia?', bajo licencia '+d.licencia:'';
   if(['final','diamante'].includes(d.apertura))oa=S(APER[d.apertura]+lc)+(rp?' '+S('Además, está depositada en '+rp):'');
@@ -846,7 +855,7 @@ function audit(d,o){
     if(d.citas&&!d.sinauto)add('warn','Confirme que el recuento excluye las autocitas de la persona solicitante.');
     if(d.citas&&!d.norm&&!d.pct&&!d.contexto)add('warn','Cita sin contexto: añada percentil, citación normalizada o quién cita y para qué.');
   }else if(!d.fuente)add('warn','Elija una fuente única de citación o indique que aún no hay citas.');
-  {const AL=parseAlt(d.social);if(AL){add('info','Se han interpretado los datos pegados de Altmetric: las menciones en redes, prensa, políticas o patentes van al impacto social; los lectores de Mendeley, al uso académico.');if(AL.dim&&d.fuente!=='Dimensions')add('warn',`Altmetric muestra ${AL.dim} citas de Dimensions: no se han incluido para no mezclar fuentes de citación.`)}}
+  {const AL=parseAlt(d.social);if(AL){const srcs=AL.parts.map(x=>x.src).join(' y ');add('info',`Se han interpretado los datos pegados de ${srcs}: las menciones en redes, prensa, políticas, guías clínicas o patentes van al impacto social; los lectores, visualizaciones y descargas, al uso académico.`);if(AL.parts.length>1)add('warn','Ha pegado datos de Altmetric y de PlumX: recogen menciones distintas y no deben sumarse. Valore quedarse con uno o presentarlos por separado, como hace el texto.');if(AL.plumCit)add('warn',`PlumX muestra ${AL.plumCit} citas (Citation Indexes): no se han incluido para no mezclar fuentes de citación.`);if(AL.dim&&d.fuente!=='Dimensions')add('warn',`Altmetric muestra ${AL.dim} citas de Dimensions: no se han incluido para no mezclar fuentes de citación.`)}}
   {const nm=(d.norm||'').match(/\b(CNCI|FWCI|FCR|RCR)\b/);const exp={CNCI:'Web of Science / InCites',FWCI:/OpenAlex/.test(d.norm)?'OpenAlex':'Scopus / SciVal',FCR:'Dimensions',RCR:'Dimensions'};
    if(nm&&d.fuente&&d.fuente!=='ninguna'&&exp[nm[1]]!==d.fuente)add('warn',`La citación normalizada (${nm[1]}) procede de ${exp[nm[1]]}, pero las citas son de ${d.fuente}: no mezcle fuentes en el mismo indicio.`)}
   {let H={};try{H=JSON.parse(localStorage.getItem('bn-fuentes')||'{}')}catch(e){}const id=(d.pid||d.titulo||'').trim().toLowerCase();
@@ -877,6 +886,7 @@ function audit(d,o){
 function meter(id,txt){const n=txt.length,p=Math.min(100,n/40);$('#c-'+id).textContent=`${n.toLocaleString('es-ES')} / 4.000 caracteres`;$('#m-'+id).classList.toggle('over',n>4000);$('#m-'+id+' i').style.width=p+'%'}
 function update(){
   const d=read(),o=build(d);
+  {const m=(d.pid||'').match(/10\.\d{4,9}\/[^\s"<>]+/);const sl=$('#soc-links');if(sl)sl.innerHTML=m?`Consultar por DOI: <a href="https://www.altmetric.com/details/doi/${esc(m[0])}">Altmetric</a> · <a href="https://plu.mx/plum/a/?doi=${encodeURIComponent(m[0])}">PlumX</a>. Copie la ficha o el resumen y péguelo aquí.`:'Con un DOI en «Identificador persistente» aparecerán aquí los enlaces a Altmetric y PlumX.'}
   $('#o-res').textContent=o.resumen||'Escriba el avance que aporta para empezar.';
   $('#o-ind').textContent=o.ind||'Los indicios aparecerán aquí, en el orden de los cuatro bloques.';
   meter('res',o.resumen);meter('ind',o.ind);
@@ -1021,6 +1031,17 @@ function srcData(){const D={},o=IMP.oa;
 function useSource(name){const d=srcData()[name];if(!d)return 0;let c=0;$('#fuente').value=name;$('#fuente').classList.add('imported');
   c+=setF('fecha',d.date||IMP.date,true,d.from||name);for(const f of['citas','norm','pct']){const el=$('#'+f);if(d[f]){c+=setF(f,d[f],true,name)}else if(el.classList.contains('imported')){el.value='';el.classList.remove('imported')}}
   $('#sinauto').checked=d.sin;return c}
+function plumHTML(){const u='https://plu.mx/plum/a/?doi='+encodeURIComponent(IMP.doi);
+  return `<h5 style="margin:14px 0 4px">PlumX</h5><p class="small" style="margin:0 0 6px">Resumen de PlumX Metrics (Elsevier): uso, capturas, menciones y redes sociales. Pulse «Leer los datos de PlumX» para llevarlos a «Menciones y usos no académicos»; las citas de PlumX no se usan.</p><div id="plumx-box"><a href="${esc(u)}" class="plumx-summary" data-site="plum" data-orientation="vertical" data-hide-when-empty="false" data-hide-print="true">PlumX Metrics</a></div><div class="imp-actions" style="margin-top:6px"><button class="btn sec" type="button" data-plum="1">Leer los datos de PlumX</button><a class="small" href="${esc(u)}">Abrir en PlumX</a></div><p class="small" id="plum-msg" style="margin:4px 0 0"></p>`}
+function plumBadge(){if(!document.getElementById('plumx-box'))return;
+  const go=()=>{try{window.__plumX&&window.__plumX.widgets&&window.__plumX.widgets.init&&window.__plumX.widgets.init()}catch(e){}};
+  if(document.getElementById('plum-js')){go();return}
+  const sc=document.createElement('script');sc.id='plum-js';sc.src='https://cdn.plu.mx/widget-all.js';sc.onload=go;document.head.appendChild(sc)}
+function readPlum(){const box=$('#plumx-box'),msg=$('#plum-msg');const t=(box?box.innerText:'').trim();const p=t&&parsePlum('PlumX\n'+t);
+  if(!p||(!p.social&&!p.uso)){msg.textContent='No se han podido leer datos de PlumX: el widget no ha cargado, el navegador lo bloquea o no hay métricas para este DOI. Abra la ficha en PlumX, copie el resumen y péguelo en «Menciones y usos no académicos».';return}
+  const el=$('#social'),raw='PlumX\n'+t.replace(/\n{2,}/g,'\n');if(!el.value.includes(raw)){el.value=(el.value.trim()?el.value.trim()+'\n\n':'')+raw;el.classList.add('imported')}
+  if(!$('#fecha').value)$('#fecha').value=IMP.date;update();
+  msg.textContent=`Datos de PlumX añadidos a «Menciones y usos no académicos»${p.cit?`; sus ${p.cit} citas no se usan para no mezclar fuentes`:''}. Revise el texto generado.`}
 function altBadge(){if(IMP.alt||!document.querySelector('.altmetric-embed'))return;
   if(window._altmetric_embed_init){try{window._altmetric_embed_init()}catch(e){}return}
   if(!document.getElementById('alt-js')){const sc=document.createElement('script');sc.id='alt-js';sc.src='https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js';document.head.appendChild(sc)}}
@@ -1058,9 +1079,9 @@ function renderImport(){
     <div class="imp-actions"><button class="btn sec" data-openaire="1">Comprobar en OpenAIRE</button><a class="small" href="https://www.base-search.net/Search/Results?lookfor=${encodeURIComponent(IMP.doi)}">Buscar en BASE</a><a class="small" href="https://explore.openaire.eu/search/find?fv0=${encodeURIComponent(IMP.doi)}&f0=q">Ver en OpenAIRE Explore</a></div>
     <p class="small" id="oaire-st" style="margin:6px 0 0"></p>
     <button class="btn sec" data-apply="oa">Aplicar al formulario</button></section>
-   <section class="imp-card"><h4>Atención social (Altmetric)</h4>${IMP.alt?`<dl>${ALTF.map(([k,t])=>{const v=k==='mendeley'?+(IMP.alt.readers?.mendeley||0):+(IMP.alt[k]||0);return v?`<div><dt>${t}:</dt> <dd>${v}</dd></div>`:''}).join('')||'<div>Sin menciones registradas.</div>'}</dl>
+   <section class="imp-card"><h4>Atención social (Altmetric y PlumX)</h4>${IMP.alt?`<dl>${ALTF.map(([k,t])=>{const v=k==='mendeley'?+(IMP.alt.readers?.mendeley||0):+(IMP.alt[k]||0);return v?`<div><dt>${t}:</dt> <dd>${v}</dd></div>`:''}).join('')||'<div>Sin menciones registradas.</div>'}</dl>
     <p class="small" style="margin:8px 0 0">Recuentos públicos de Altmetric. Las menciones en políticas y patentes son las más relevantes para el impacto social; identifique después los documentos concretos.</p>
-    ${IMP.alt.details_url?`<p class="small" style="margin:4px 0 0"><a href="${esc(IMP.alt.details_url)}">Ver la ficha en Altmetric</a></p>`:''}<button class="btn sec" data-apply="alt">Aplicar al formulario</button>`:`<p class="small">Desde noviembre de 2025 la API de Altmetric exige una clave, así que sus datos no pueden importarse. Esta es su insignia oficial con el desglose de menciones (políticas, patentes, noticias, Wikipedia, lectores): traslade a mano lo relevante a «Impacto social».</p><div class="altmetric-embed" data-badge-type="donut" data-badge-details="right" data-doi="${esc(IMP.doi)}" data-hide-no-mentions="false"></div><p class="small" style="margin:6px 0 0"><a href="https://www.altmetric.com/details/doi/${esc(IMP.doi)}">Abrir en Altmetric</a></p>`}</section>
+    ${IMP.alt.details_url?`<p class="small" style="margin:4px 0 0"><a href="${esc(IMP.alt.details_url)}">Ver la ficha en Altmetric</a></p>`:''}<button class="btn sec" data-apply="alt">Aplicar al formulario</button>`:`<p class="small">Desde noviembre de 2025 la API de Altmetric exige una clave, así que sus datos no pueden importarse. Esta es su insignia oficial con el desglose de menciones (políticas, patentes, noticias, Wikipedia, lectores): traslade a mano lo relevante a «Impacto social».</p><div class="altmetric-embed" data-badge-type="donut" data-badge-details="right" data-doi="${esc(IMP.doi)}" data-hide-no-mentions="false"></div><p class="small" style="margin:6px 0 0"><a href="https://www.altmetric.com/details/doi/${esc(IMP.doi)}">Abrir en Altmetric</a></p>`}${plumHTML()}</section>
    <section class="imp-card"><h4>Buscar la aportación en otras fuentes</h4><p class="small" style="margin:0 0 8px">Abra la fuente que vaya a usar en su defensa; algunas requieren suscripción institucional.</p>
     ${(()=>{const C=IMP.cris||{};const has=k=>C[k]!=null&&C[k]!=='';const got=[has('wosCitedByCount')&&'Web of Science',has('scopusCitedByCount')&&'Scopus',has('dialnetMetricasCitedByCount')&&'Dialnet Métricas',!IMP.dim&&has('dimensionsCitedByCount')&&'Dimensions'].filter(Boolean);return got.length?`<p class="small" style="margin:0 0 8px">Las citas de ${esc(yjoin(got))} ya vienen en la exportación de Dialnet CRIS (${esc(CRIS.date)}).</p>`:''})()}<div class="imp-actions" style="margin-top:0">${IMP.cris&&IMP.cris.scopusCitedByCount!==''?'':`<a class="small" href="https://www.scopus.com/results/results.uri?src=s&sot=b&sdt=b&s=${encodeURIComponent('DOI('+IMP.doi+')')}">Scopus</a>`}${IMP.cris&&IMP.cris.wosCitedByCount!==''?'':'<a class="small" href="https://www.webofscience.com/wos/woscc/basic-search">Web of Science</a><button class="btn sec" type="button" data-copydoi="1" style="min-height:32px;padding:4px 10px">Copiar DOI</button>'}${IMP.dim||(IMP.cris&&IMP.cris.dimensionsCitedByCount!=='')?'':`<a class="small" href="https://app.dimensions.ai/discover/publication?search_mode=content&search_type=kws&search_field=doi&search_text=${encodeURIComponent(IMP.doi)}">Dimensions</a>`}<a class="small" href="https://www.lens.org/lens/search/scholar/list?q=ids.doi:${encodeURIComponent(IMP.doi)}">The Lens (citas desde patentes)</a>${IMP.cris&&IMP.cris.dialnetMetricasCitedByCount!==''?'':`<a class="small" href="https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO=${encodeURIComponent(m.title?'"'+m.title+'"':IMP.doi)}">Dialnet</a>`}<a class="small" href="https://scholar.google.com/scholar?q=${encodeURIComponent('"'+(m.title||IMP.doi)+'"')}">Google Académico</a></div>
     ${IMP.cris&&IMP.cris.wosCitedByCount!==''?'':'<p class="small" style="margin:8px 0 0">En Web of Science, pegue el DOI en la búsqueda con el campo «DOI».</p>'}</section>
@@ -1073,7 +1094,7 @@ function renderImport(){
   </div>
   ${m.abs?`<details class="imp-card" style="margin-top:14px"><summary>Resumen de la obra (abstract), como punto de partida</summary><p class="small" style="margin:8px 0">Úselo para inspirarse al redactar el avance y la originalidad, no para copiarlo: el «Breve resumen» de la convocatoria no es el abstract, sino una explicación con sus palabras de la contribución y de su papel en ella.</p><div class="abs">${esc(m.abs)}</div></details>`:'<p class="small" style="margin-top:12px">No hay abstract disponible en Crossref ni en OpenAlex para esta obra.</p>'}
   <div class="imp-actions"><label class="inline"><input type="checkbox" id="imp-over"> Sustituir los campos que ya tienen texto</label><button class="btn" data-apply="all">Aplicar todo</button><span class="small" id="imp-applied"></span></div>`;
-  altBadge();
+  altBadge();plumBadge();
 }
 const ALTF=[['cited_by_policies_count','Documentos de políticas'],['cited_by_patents_count','Patentes'],['cited_by_msm_count','Noticias'],['cited_by_wikipedia_count','Wikipedia'],['cited_by_feeds_count','Blogs'],['cited_by_posts_count','Publicaciones en redes'],['mendeley','Lectores en Mendeley']];
 const INTENT={methodology:'metodología',result:'resultados',background:'antecedentes o marco'};
@@ -1174,7 +1195,7 @@ $('#fuente').addEventListener('change',()=>{const v=$('#fuente').value;$('#norm'
   if(D[v]){useSource(v);update();return}
   let cl=0;for(const f of['citas','norm','pct']){const el=$('#'+f);if(el.classList.contains('imported')){el.value='';el.classList.remove('imported');cl++}}
   if(cl){$('#sinauto').checked=false;update();const st=document.getElementById('imp-applied');if(st)st.textContent=`Ha elegido ${v||'otra fuente'}: se han vaciado las cifras importadas. Introduzca las de esa fuente.`}});
-$('#imp-out').addEventListener('click',e=>{const us=e.target.closest('[data-src]');if(us){const n=useSource(us.dataset.src);update();$('#imp-applied').textContent=`Fuente: ${us.dataset.src}. ${n} campo${n===1?'':'s'} actualizado${n===1?'':'s'}.`;return}if(e.target.closest('[data-cit]')){analyzeCites();return}const cd=e.target.closest('[data-copydoi]');if(cd){navigator.clipboard?.writeText(IMP.doi).then(()=>cd.textContent='DOI copiado',()=>cd.textContent=IMP.doi);return}const a=e.target.closest('[data-apply]');if(a){applyBlock(a.dataset.apply);return}if(e.target.closest('[data-openaire]'))checkOpenAire()});
+$('#imp-out').addEventListener('click',e=>{const us=e.target.closest('[data-src]');if(us){const n=useSource(us.dataset.src);update();$('#imp-applied').textContent=`Fuente: ${us.dataset.src}. ${n} campo${n===1?'':'s'} actualizado${n===1?'':'s'}.`;return}if(e.target.closest('[data-cit]')){analyzeCites();return}if(e.target.closest('[data-plum]')){readPlum();return}const cd=e.target.closest('[data-copydoi]');if(cd){navigator.clipboard?.writeText(IMP.doi).then(()=>cd.textContent='DOI copiado',()=>cd.textContent=IMP.doi);return}const a=e.target.closest('[data-apply]');if(a){applyBlock(a.dataset.apply);return}if(e.target.closest('[data-openaire]'))checkOpenAire()});
 $('#form').addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('imported')});
 try{$('#imp-orcid').value=localStorage.getItem('bn-orcid')||''}catch(e){}
 

@@ -15,6 +15,12 @@ Guía y generador para redactar los indicios de relevancia e impacto de las apor
 - **Errores frecuentes y casos comentados**, con datos simulados.
 - **Generador.** Compone el «Breve resumen» y los «Indicios de calidad e impacto» en el orden exigido por la convocatoria, con contador de caracteres y revisión automática de problemas habituales. Los borradores se guardan solo en el navegador de cada persona.
 
+## Novedades de la versión 2.5
+
+- **PlumX junto a Altmetric:** la tarjeta «Atención social» muestra el resumen de PlumX Metrics del DOI y un botón que lleva sus datos (uso, capturas, menciones y redes sociales) a «Menciones y usos no académicos». Las citas de PlumX no se usan, para no mezclar fuentes.
+- **Enlaces en cualquier modo:** con un DOI en el formulario aparecen enlaces a las fichas de Altmetric y PlumX; el resumen copiado de PlumX se interpreta igual que la ficha de Altmetric, separando impacto social y uso académico.
+- Al mostrar el resumen se envía el DOI a PlumX (Elsevier), como ya ocurre con la insignia de Altmetric.
+
 ## Novedades de la versión 2.4
 
 - **Convocatoria 2026 completa:** referencias al BOE de los criterios (12/12/2026) y de la convocatoria (19/12/2026), plazo de solicitud y baremo de 2026, que confirma los pesos 10/60/10/10/10.
@@ -57,7 +63,7 @@ La aplicación es un único archivo HTML sin dependencias de servidor. Basta con
 
 | Convocatoria | Normativa de referencia |
 | --- | --- |
-| 2026 (versiones 2.1 a 2.4) | Resolución de la CNEAI de 4 de diciembre de 2026, BOE-A-2026-26168 (criterios, BOE de 12 de diciembre); Resolución de la Secretaría General de Universidades de 10 de diciembre de 2026, BOE-A-2026-26651 (convocatoria, BOE de 19 de diciembre; plazo del 8 al 29 de enero de 2027); [baremo](https://www.aneca.es/documents/d/guest/baremo_convocatoria_2026_web) y [preguntas frecuentes](https://www.aneca.es/preguntas-frecuentes-sexenios-2026) de ANECA. Novedades: discapacidad igual o superior al 33 % entre los supuestos de conciliación y hasta cinco extraordinarias en el subcampo 6.2; el baremo conserva los pesos de 2025. |
+| 2026 (versiones 2.1 a 2.5) | Resolución de la CNEAI de 4 de diciembre de 2026, BOE-A-2026-26168 (criterios, BOE de 12 de diciembre); Resolución de la Secretaría General de Universidades de 10 de diciembre de 2026, BOE-A-2026-26651 (convocatoria, BOE de 19 de diciembre; plazo del 8 al 29 de enero de 2027); [baremo](https://www.aneca.es/documents/d/guest/baremo_convocatoria_2026_web) y [preguntas frecuentes](https://www.aneca.es/preguntas-frecuentes-sexenios-2026) de ANECA. Novedades: discapacidad igual o superior al 33 % entre los supuestos de conciliación y hasta cinco extraordinarias en el subcampo 6.2; el baremo conserva los pesos de 2025. |
 | 2025 (versiones 1.0 y 2.0) | Resolución de la CNEAI de 10 de diciembre de 2025 (criterios); Resolución de 11 de diciembre de 2025, BOE-A-2025-26119 (convocatoria); baremo de ANECA de diciembre de 2025 |
 
 El recurso se actualizará con cada nueva convocatoria. Consulte el historial de versiones del repositorio para conocer los cambios.
